@@ -1835,6 +1835,16 @@ function myPlanOf(m, st) {
   const s = st.myPlanTerm ? Object.assign({}, st, { subsTerm: st.myPlanTerm }) : st;
   return planList(m, s).find(p => planKey(p) === st.myPlanKey) || null;
 }
+// 새로고침 뒤에도 표시해 둔 '내 현재 조건'이 계산에 들어가게 맞춥니다.
+function restoreMyPlan() {
+  syncMyPlan();
+  if (state.myPlanKey.indexOf("subs:") === 0) {
+    state.subs = "ai_club";
+    state.subsTerm = String(state.myPlanTerm || "24");
+    state.hold = state.subsTerm;
+    state.buy = "unlocked";
+  }
+}
 // 카드의 '이미 가입한 상품으로 표시' 버튼 — 같은 상품을 다시 누르면 해제됩니다.
 function toggleMyPlan(k) {
   let key = "";
@@ -3329,6 +3339,7 @@ function downloadCsv() {
 loadSubscriptionClub();
 state.myPlans = loadMyPlans();   // 이 브라우저에 저장해 둔 '내 현재 조건'(기종별)
 applyHash();
+restoreMyPlan();
 render();
 renderLogs();
 try {
