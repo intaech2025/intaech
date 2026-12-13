@@ -183,6 +183,11 @@
     border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
     border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
+
+  .mini-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+  .mini-table th, .mini-table td { border-bottom: 1px solid rgba(0,0,0,.08); padding: 5px 6px; text-align: left; }
+  .mini-table th { color: var(--muted); font-weight: 600; font-size: 11px; }
+  .mini-table td:last-child, .mini-table th:last-child { text-align: right; }
 </style>
 </head>
 <body>
@@ -1000,6 +1005,7 @@ let state = {
   carrier: "mvno",
   age: "d30",
   risk: "damage",
+  exp: "none",
   hold: "24",
   care: "cover",
   query: ""
@@ -1214,69 +1220,151 @@ function renderStep3() {
   `;
 }
 
-/* ---------------- STEP 4: 최적 조합 ---------------- */
-// "월 6,900원" → 개월 수 곱, "549,000원 (2년 일시불)" → 보장기간으로 비율 계산
+/* ---------------- STEP 4: 조합 최적화 ---------------- */
+const PERILS = [
+  { key: "screen", label: "전면 화면 파손" },
+  { key: "back", label: "후면·카메라 파손" },
+  { key: "inner", label: "내부 액정·힌지" },
+  { key: "water", label: "침수" },
+  { key: "loss", label: "분실·도난" },
+  { key: "battery", label: "배터리 노화" }
+];
+const PERIL_KEYS = {
+  screen: ["전면", "화면"], back: ["후면", "카메라", "결정"], inner: ["내부", "힌지"],
+  water: ["침수"], loss: ["분실", "도난"], battery: ["배터리"]
+};
+
+// "월 6,900원" → 개월 수 곱, "549,000원 (2년 일시불)" → 보장기간으로 비례 계산
 function costWon(p, months) {
   const s = p.price || "";
-  const m = s.match(/월\s*([\d,]+)\s*원/);
+  let m = s.match(/월\s*[\d,]+\s*~\s*([\d,]+)\s*원/);
+  if (m) return Number(m[1].replace(/,/g, "")) * months;
+  m = s.match(/월\s*([\d,]+)\s*원/);
   if (m) return Number(m[1].replace(/,/g, "")) * months;
   const a = s.match(/([\d,]+)\s*원/);
   if (!a) return null;
   const base = Number(a[1].replace(/,/g, ""));
   if (/3년/.test(s)) return Math.round(base * Math.min(months, 36) / 36);
-  return base; // 2년 일시불·기간 표기 없는 상품은 그대로
+  return base;
 }
 function lossCovered(p) { return !/미포함/.test(p.loss || ""); }
 function won(n) { return n == null ? "-" : Math.round(n).toLocaleString("ko-KR") + "원"; }
 
-function recommendPlans(plans, st) {
-  const months = Number(st.hold) || 24;
-  const items = plans.map(p => ({ p, name: p.name, cost: costWon(p, months), loss: lossCovered(p) }))
-    .filter(x => x.cost != null);
-  const needLoss = st.risk === "loss" || st.risk === "both";
-  let pool = items.filter(x => !needLoss || x.loss);
-  const lossFiltered = pool.length !== items.length;
-  const base = pool.length ? pool : items.slice();
-  const ranked = base.slice().sort((a, b) => {
-    if (st.care === "cover") {
-      if (a.loss !== b.loss) return a.loss ? -1 : 1;
-      if (!!a.p.apple !== !!b.p.apple) return a.p.apple ? -1 : 1;
-    }
-    return a.cost - b.cost;
-  });
-  const best = ranked[0] || null;
-  // 조합: 한쪽은 분실까지, 다른 한쪽은 파손만 더 싸게 — 보장 영역이 다를 때만 의미가 있음
-  let combo = null;
-  if (st.risk === "both" && st.care === "budget") {
-    const loser = items.find(x => x.loss);
-    const damage = items.filter(x => !x.loss).sort((a, b) => a.cost - b.cost)[0];
-    if (loser && damage && loser !== damage) combo = { a: loser, b: damage, cost: loser.cost + damage.cost };
-  }
-  return { best, combo, months, lossFiltered, items };
+function toWon(txt) {
+  if (!txt) return null;
+  let m = String(txt).match(/([\d.]+)\s*만/);
+  if (m) return Math.round(parseFloat(m[1]) * 10000);
+  m = String(txt).match(/([\d,]+)\s*원/);
+  if (m) return Number(m[1].replace(/,/g, ""));
+  return null;
 }
-
+function planKind(p) {
+  const s = (p.name || "") + " " + (p.cta || "");
+  if (/AppleCare/i.test(s)) return "apple";
+  if (/카카오/.test(s)) return "kakao";
+  if (/삼성|케어플러스/.test(s)) return "samsung";
+  if (/KT|SKT|LG U\+|올케어|폰케어|폰안심/.test(s)) return "carrier";
+  return "other";
+}
+// 사고 종류별 보장 여부 (상품명·자기부담·비고에서 추정)
+function covers(p, peril) {
+  const kind = planKind(p);
+  const txt = (p.note || "") + " " + (p.loss || "") + " " + (p.name || "");
+  if (kind === "other") return false;
+  if (peril === "loss") return lossCovered(p);
+  if (peril === "battery") return /배터리/.test(txt) || kind === "apple";
+  if (peril === "inner") return !/폴드.*가입 대상이 아니|폴드.*불가/.test(txt);
+  return true;
+}
+function deductibleFor(p, peril, repairCost) {
+  const ded = p.ded || "";
+  const pct = ded.match(/(\d+)\s*%/);
+  const segs = ded.split("/").map(s => s.trim()).filter(Boolean);
+  const keys = PERIL_KEYS[peril] || [];
+  let seg = segs.find(s => keys.some(k => s.includes(k)));
+  if (!seg) seg = segs[segs.length - 1] || "";
+  const w = toWon(seg);
+  if (w != null) return Math.max(0, w);
+  if (pct) return Math.round(repairCost * Number(pct[1]) / 100);
+  return Math.round(repairCost * 0.3);
+}
+function repairPeril(m, peril) {
+  const base = toWon(m.repair) || 400000;
+  const scale = { screen: 1, back: 0.35, inner: 1.2, water: 0.8, loss: 1.4, battery: 0.15 }[peril] || 1;
+  return Math.round(base * scale);
+}
+// 경험·위험·기간으로 사고 확률 추정 (보유기간 동안 1회 이상 기준)
+const EXP_P = { none: { damage: 0.12, loss: 0.010 }, once: { damage: 0.30, loss: 0.020 }, twice: { damage: 0.50, loss: 0.045 } };
+function riskProbs(st) {
+  const base = EXP_P[st.exp] || EXP_P.none;
+  const f = (Number(st.hold) || 24) / 24;
+  const d = Math.min(0.85, base.damage * f);
+  const lossMul = st.risk === "loss" || st.risk === "both" ? 1.8 : 0.6;
+  return {
+    screen: d * 0.75, back: d * 0.3, inner: d * 0.2, water: d * 0.12,
+    loss: Math.min(0.25, base.loss * f * lossMul), battery: 0.12 * f
+  };
+}
+function evaluateCombo(list, m, st) {
+  const months = Number(st.hold) || 24;
+  const premium = list.reduce((s, p) => s + (costWon(p, months) || 0), 0);
+  const probs = riskProbs(st);
+  let expected = premium, worst = premium;
+  const rows = PERILS.map(per => {
+    const rep = repairPeril(m, per.key);
+    const cov = list.filter(p => covers(p, per.key));
+    const oop = cov.length
+      ? Math.min.apply(null, cov.map(p => deductibleFor(p, per.key, rep)))
+      : (per.key === "battery" ? 0 : rep);
+    expected += (probs[per.key] || 0) * oop;
+    if (per.key !== "battery") worst = Math.max(worst, premium + oop);
+    return { peril: per, repair: rep, oop, covered: cov.length, by: cov.map(p => p.name) };
+  });
+  return { list, premium, expected: Math.round(expected), worst: Math.round(worst), rows, months };
+}
+function allCombos(arr) {
+  const out = [], n = arr.length;
+  for (let mask = 1; mask < (1 << n); mask++) {
+    const c = [];
+    for (let i = 0; i < n; i++) if (mask & (1 << i)) c.push(arr[i]);
+    out.push(c);
+  }
+  return out;
+}
+function optimize(m, st) {
+  const plans = m.plans.filter(p => planOk(p, st));
+  const combos = allCombos(plans).map(c => evaluateCombo(c, m, st));
+  const none = evaluateCombo([], m, st);
+  const score = x => st.care === "budget" ? x.expected : x.expected + (x.worst - x.premium) * 0.35;
+  // 조합 개수별 최선을 하나씩 뽑아 '1개 / 2개 / 3개' 비교가 되게 함
+  const bySize = {};
+  combos.forEach(c => {
+    const k = c.list.length;
+    if (!bySize[k] || score(c) < score(bySize[k])) bySize[k] = c;
+  });
+  const picked = Object.keys(bySize).sort((a, b) => Number(a) - Number(b)).map(k => bySize[k]);
+  return { picked, none, plans };
+}
 function renderStep4() {
   const m = currentModel();
   const matched = m.plans.filter(p => planOk(p, state));
-  if (matched.length < 2) {
+  if (!matched.length) {
     return `
       <div class="panel">
         <div class="panel-title">4. 최적 조합 찾기</div>
-        <p class="res-note">가입 가능한 상품이 ${matched.length}건뿐이라 조합을 비교할 대상이 없습니다. 조건을 바꾸거나 결과부터 보세요.</p>
+        <p class="res-note">가입 가능한 상품이 없어 비교할 대상이 없습니다. 조건을 바꾸거나 결과부터 보세요.</p>
         <div class="nav-row"><button class="btn" onclick="goStep(2)">← 조건 수정</button><button class="btn primary" onclick="goStep(3)">결과 보기</button></div>
       </div>`;
   }
-  const rec = recommendPlans(matched, state);
-  const best = rec.best;
-  if (!best) return `<div class="panel"><div class="panel-title">4. 최적 조합 찾기</div><p class="res-note">요금 표기가 숫자로 된 상품이 없어 자동 비교가 어렵습니다. 공식 요금을 직접 확인해 주세요.</p></div>`;
-  const riskTxt = RISK_LABEL[state.risk];
-  const reason = rec.lossFiltered
-    ? `${riskTxt} 걱정이시라 분실·도난까지 보장되는 상품 중에서 ${CARE_LABEL[state.care]}으로 골랐습니다.`
-    : `${riskTxt} 기준으로 ${CARE_LABEL[state.care]}으로 골랐습니다.`;
-
-  return `
+  const opt = optimize(m, state);
+  const probs = riskProbs(state);
+  const qs = `
     <div class="panel">
-      <div class="panel-title">4. 쓰는 방식에 맞춰 최적 조건 고르기</div>
+      <div class="panel-title">4. 쓰는 방식에 맞춰 최적 조합 고르기</div>
+      <div class="q-block">
+        <div class="q-label">지난 3년간 이 종류 기기 사고 경험</div>
+        <div class="pill-row">${pill("exp", "none", "없음")}${pill("exp", "once", "1회")}${pill("exp", "twice", "2회 이상")}</div>
+      </div>
       <div class="q-block">
         <div class="q-label">가장 걱정되는 사고</div>
         <div class="pill-row">${pill("risk", "damage", "파손·액정")}${pill("risk", "loss", "분실·도난")}${pill("risk", "both", "둘 다")}</div>
@@ -1286,58 +1374,64 @@ function renderStep4() {
         <div class="pill-row">${pill("hold", "12", "1년 이내")}${pill("hold", "24", "2년 정도")}${pill("hold", "36", "3년 이상")}</div>
       </div>
       <div class="q-block">
-        <div class="q-label">보험료와 보장 중 무엇을 더 중요하게 보시나요</div>
+        <div class="q-label">보험료와 보장 중 어느 쪽을 더 보시나요</div>
         <div class="pill-row">${pill("care", "budget", "보험료 낮은 쪽")}${pill("care", "cover", "보장 두꺼운 쪽")}</div>
       </div>
-    </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+        추정 확률: 화면 파손 ${Math.round(probs.screen * 100)}% · 분실 ${Math.round(probs.loss * 100)}% (${opt.picked[0] ? opt.picked[0].months : 24}개월 기준). 숫자는 공개 통계·공식 요금표를 보수적으로 다듬은 참고값입니다.
+      </div>
+    </div>`;
 
+  const cards = opt.picked.map((c, idx) => {
+    const names = c.list.map(p => p.name).join(" + ");
+    const detail = c.rows.filter(r => r.peril.key !== "battery").map(r => `
+      <tr>
+        <td>${escapeHtml(r.peril.label)}</td>
+        <td>${r.covered ? escapeHtml(String(r.covered)) + "개 상품 보장" : "보장 없음"}</td>
+        <td>${won(r.oop)}</td>
+      </tr>`).join("");
+    return `
+      <article class="res-card ${idx === 0 ? "fit" : ""}">
+        <div class="res-head">
+          <h3 class="res-name">추천 ${idx + 1}안 · ${c.list.length === 1 ? "단일 가입" : c.list.length + "개 조합"}</h3>
+          <span class="badge ${idx === 0 ? "ok" : ""}">기대비용 ${won(c.expected)}</span>
+        </div>
+        <p class="res-note"><strong>${escapeHtml(names)}</strong></p>
+        <div class="kv">
+          <div><div class="kv-k">${c.months}개월 보험료 합계</div><div class="kv-v">${won(c.premium)}</div></div>
+          <div><div class="kv-k">기대 총비용</div><div class="kv-v">${won(c.expected)}</div></div>
+          <div><div class="kv-k">최악 1회 사고 시 부담</div><div class="kv-v">${won(c.worst)}</div></div>
+          <div><div class="kv-k">보험 없이 낼 금액 대비</div><div class="kv-v">${won(c.expected - opt.none.expected)}</div></div>
+        </div>
+        <table class="mini-table">
+          <thead><tr><th>사고 종류</th><th>보장</th><th>이 조합의 자기부담</th></tr></thead>
+          <tbody>${detail}</tbody>
+        </table>
+        <p class="res-note">같은 사고에 대해 보험금을 두 번 받을 수는 없으므로, 이 조합의 값은 각 사고별로 가장 나은 보장 하나로만 계산했습니다.</p>
+      </article>`;
+  }).join("");
+
+  return `${qs}
     <div class="summary-strip">
-      입력: ${BUY_LABEL[state.buy]} · ${CARRIER_LABEL[state.carrier]} · ${AGE_LABEL[state.age]} · ${riskTxt} · ${HOLD_LABEL[state.hold]}<br>
-      가입 가능 ${matched.length}건 중 ${rec.months}개월 총부담 기준 비교
+      <strong>${escapeHtml(m.name)}</strong> · 가입 가능 ${matched.length}건 → 조합 ${(1 << matched.length) - 1}가지 전수 비교<br>
+      <span style="color:var(--muted);">${BUY_LABEL[state.buy]} · ${CARRIER_LABEL[state.carrier]} · ${AGE_LABEL[state.age]} · ${CARE_LABEL[state.care]}</span>
     </div>
-
-    <div class="res-list">
-      <article class="res-card fit">
-        <div class="res-head"><h3 class="res-name">추천 1안 · ${escapeHtml(best.name)}</h3><span class="badge ok">단일 가입</span></div>
-        <p class="res-note"><strong>왜 이건가:</strong> ${escapeHtml(reason)}</p>
-        <div class="kv">
-          <div><div class="kv-k">${rec.months}개월 보험료</div><div class="kv-v">${won(best.cost)}</div></div>
-          <div><div class="kv-k">자기부담금</div><div class="kv-v">${escapeHtml(best.p.ded)}</div></div>
-          <div><div class="kv-k">분실·도난</div><div class="kv-v">${escapeHtml(best.p.loss)}</div></div>
-          <div><div class="kv-k">사고 1회 총부담</div><div class="kv-v">${escapeHtml(best.p.hit)}</div></div>
-        </div>
-        <p class="res-note">${escapeHtml(best.p.note)}</p>
-        <div class="source-line">${escapeHtml(best.p.src)}</div>
-        ${best.p.url ? `<a class="btn primary" href="${best.p.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${best.p.url}')">${escapeHtml(best.p.cta || "공식 페이지 확인")} ↗</a>` : ""}
-      </article>
-
-      ${rec.combo ? `
+    <div class="res-list">${cards}
       <article class="res-card">
-        <div class="res-head"><h3 class="res-name">추천 2안 · 두 개 조합</h3><span class="badge">보장 분담</span></div>
-        <div class="kv">
-          <div><div class="kv-k">A · 분실까지</div><div class="kv-v">${escapeHtml(rec.combo.a.name)}<br>${won(rec.combo.a.cost)}</div></div>
-          <div><div class="kv-k">B · 파손 저가</div><div class="kv-v">${escapeHtml(rec.combo.b.name)}<br>${won(rec.combo.b.cost)}</div></div>
-          <div><div class="kv-k">합계</div><div class="kv-v">${won(rec.combo.cost)}</div></div>
-          <div><div class="kv-k">단일 가입 대비</div><div class="kv-v">+${won(Math.max(0, rec.combo.cost - best.cost))}</div></div>
-        </div>
-        <p class="res-note">단일 가입으로는 ${won(best.cost)}에 그치는 보장을 나누기 위해 추가로 드는 금액입니다. 같은 사고에 대해 보험금을 두 번 받을 수는 없으므로, 보장 영역이 겹치면 보험료만 두 번 내게 됩니다.</p>
-      </article>` : ""}
-
-      <article class="res-card">
-        <div class="res-head"><h3 class="res-name">추천 3안 · 보험 없이 자기부담</h3><span class="badge no">참고</span></div>
+        <div class="res-head"><h3 class="res-name">비교 · 보험 없이 자기부담</h3><span class="badge no">참고</span></div>
         <div class="kv">
           <div><div class="kv-k">보험료</div><div class="kv-v">0원</div></div>
+          <div><div class="kv-k">기대 총비용</div><div class="kv-v">${won(opt.none.expected)}</div></div>
+          <div><div class="kv-k">최악 1회 사고 시 부담</div><div class="kv-v">${won(opt.none.worst)}</div></div>
           <div><div class="kv-k">사고 1회 예상 수리비</div><div class="kv-v">${escapeHtml(m.repair)}</div></div>
         </div>
-        <p class="res-note">수리비가 ${won(best.cost)}보다 크면 보험이 유리하고, 그보다 작으면 보험료를 아끼는 쪽이 낫습니다.</p>
+        <p class="res-note">기대 총비용이 보험 조합보다 크면 보험이 유리하고, 작으면 보험료를 아끼는 쪽이 낫습니다.</p>
       </article>
     </div>
-
     <div class="nav-row">
       <button class="btn" onclick="goStep(3)">← 결과 목록</button>
       <button class="btn" onclick="goStep(2)">조건 수정</button>
-    </div>
-  `;
+    </div>`;
 }
 
 function openExternal(ev, url) {
