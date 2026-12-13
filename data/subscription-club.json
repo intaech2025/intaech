@@ -1,0 +1,77 @@
+{
+  "programName": "갤럭시 AI 구독클럽",
+  "status": "closed",
+  "statusChecked": "2026-12-14",
+  "note": "기존 가입자는 약정 조건이 그대로 유지됩니다. 신규 신청은 현재 받지 않습니다(재개 시 업데이트).",
+  "targets": [
+    {
+      "model": "galaxy_fold8",
+      "modelName": "갤럭시 Z 폴드8 / 폴드8 울트라",
+      "terms": [
+        {
+          "months": 12,
+          "monthlyKrw": 9900,
+          "residualPct": 50
+        },
+        {
+          "months": 24,
+          "monthlyKrw": 9900,
+          "residualPct": 40
+        },
+        {
+          "months": 36,
+          "monthlyKrw": 14500,
+          "residualPct": 25
+        }
+      ],
+      "src": "삼성닷컴 New 갤럭시 AI 구독클럽 안내·FAQ",
+      "checked": "2026-12-14"
+    },
+    {
+      "model": "galaxy_flip8",
+      "modelName": "갤럭시 Z 플립8",
+      "terms": [
+        {
+          "months": 12,
+          "monthlyKrw": 8900,
+          "residualPct": 50
+        },
+        {
+          "months": 24,
+          "monthlyKrw": 8900,
+          "residualPct": 50
+        },
+        {
+          "months": 36,
+          "monthlyKrw": 11500,
+          "residualPct": 25
+        }
+      ],
+      "src": "삼성닷컴 New 갤럭시 AI 구독클럽 안내·FAQ",
+      "checked": "2026-12-14"
+    },
+    {
+      "model": "galaxy_s26fe",
+      "modelName": "갤럭시 S26 FE",
+      "terms": [
+        {
+          "months": 12,
+          "monthlyKrw": 6900,
+          "residualPct": 50
+        },
+        {
+          "months": 24,
+          "monthlyKrw": 6900,
+          "residualPct": 40
+        },
+        {
+          "months": 36,
+          "monthlyKrw": 8900,
+          "residualPct": 25
+        }
+      ],
+      "src": "삼성닷컴 New 갤럭시 AI 구독클럽 안내·FAQ",
+      "checked": "2026-12-14"
+    }
+  ]
+}
