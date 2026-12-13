@@ -1688,8 +1688,6 @@ let state = {
   myPlanTerm: "",
   query: ""
 }
-state.myPlans = loadMyPlans();
-syncMyPlan();
 
 const RISK_LABEL = { damage: "파손·액정", loss: "분실·도난", both: "파손 + 분실 둘 다" };
 const HOLD_LABEL = { 12: "1년 이내 교체", 24: "2년 정도", 36: "3년 이상" };
@@ -3329,6 +3327,7 @@ function downloadCsv() {
 }
 
 loadSubscriptionClub();
+state.myPlans = loadMyPlans();   // 이 브라우저에 저장해 둔 '내 현재 조건'(기종별)
 applyHash();
 render();
 renderLogs();
