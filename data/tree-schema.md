@@ -46,3 +46,12 @@
 `domestic-models.json`의 항목을 `EXTRA_MODELS`와 같은 형태
 (`[id, cat, brand, series, name, sub]`)로 옮기면 트리에 자동으로 붙습니다.
 출고가·수리비가 확인된 항목은 `META`에 `{ msrp, est }`로 넣습니다.
+
+## 구독클럽 데이터 (`data/subscription-club.json`)
+
+`{ programName, status: "closed"|"open", statusChecked, note, targets: [{ model, modelName, terms: [{months, monthlyKrw, residualPct}], src, checked }] }`
+
+- `status: "open"` 으로 바꾸면 그 기종의 구독이 '신규 가입 가능'으로 바뀌고 계산 기본 안에 들어갑니다.
+- `targets` 에 없는 기종 id 를 추가하면 페이지가 기종 스텁(이름·브랜드·시리즈)을 만들어 트리에 자동으로 올립니다(출고가·수리비는 '확인 필요').
+- `status: "closed"` 는 카드에 `신규 가입 종료` 배지를 붙이고 STEP 4 기본 계산에서 빼며, '기존 가입자 조건으로 비교' 토글로만 계산에 넣습니다.
+- 페이지는 이 파일을 GET 으로 한 번 읽어 내장 사본을 덮어쓰고, 실패하면 내장 사본으로 동작합니다(사용자 정보 전송 없음).
