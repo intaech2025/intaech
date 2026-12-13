@@ -999,7 +999,8 @@ let state = {
 
 const AGE_LABEL = { d30: "30일 이내", d60: "31~60일 이내", over60: "60일 초과" };
 const BUY_LABEL = { unlocked: "자급제", kt: "KT 개통", skt: "SKT 개통", lgu: "LG U+ 개통" };
-const CARRIER_LABEL = { mvno: "알뜰폰", kt: "KT", skt: "SKT", lgu: "LG U+" };
+const CARRIER_LABEL = { mvno: "알뜰폰", kt: "KT", skt: "SKT", lgu: "LG U+", none: "회선 없음 (Wi-Fi 전용)" };
+const NO_LINE_CATS = ["노트북", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블"];
 
 function currentModel() { return MODELS.find(m => m.id === state.modelId) || MODELS[0]; }
 function matchedPlans() { const m = currentModel(); return m.plans.filter(p => p.ok(state)); }
@@ -1095,11 +1096,13 @@ function renderStep2() {
       <div class="q-block">
         <div class="q-label">현재 사용 중인 회선</div>
         <div class="pill-row">
+          ${pill("carrier", "none", "회선 없음 (Wi-Fi 전용)")}
           ${pill("carrier", "mvno", "알뜰폰 (MVNO)")}
           ${pill("carrier", "kt", "KT")}
           ${pill("carrier", "skt", "SKT")}
           ${pill("carrier", "lgu", "LG U+")}
         </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">노트북·태블릿 Wi-Fi 모델·카메라·게임기처럼 통신 요금제 없이 쓰는 기기는 ‘회선 없음’을 고르세요. 통신사 전용 상품은 자동으로 제외됩니다.</div>
       </div>
       <div class="q-block">
         <div class="q-label">구매·개통 후 경과일</div>
@@ -1206,7 +1209,13 @@ function setCond(key, val) {
   if (key === "buy" && val !== "unlocked") state.carrier = val;
   render();
 }
-function selectModel(id) { state.modelId = id; state.customModel = ""; render(); }
+function selectModel(id) {
+  state.modelId = id;
+  state.customModel = "";
+  const m = MODELS.find(x => x.id === id);
+  if (m && NO_LINE_CATS.indexOf(m.cat) >= 0) state.carrier = "none";
+  render();
+}
 function setCat(c) { state.cat = c; render(); }
 function onSearch(v) {
   state.query = v; render();
