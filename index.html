@@ -188,18 +188,99 @@
   .mini-table th, .mini-table td { border-bottom: 1px solid rgba(0,0,0,.08); padding: 5px 6px; text-align: left; }
   .mini-table th { color: var(--muted); font-weight: 600; font-size: 11px; }
   .mini-table td:last-child, .mini-table th:last-child { text-align: right; }
+
+  /* 서브 탭(스마트폰: 아이폰/갤럭시/그 외) */
+  .sub-tabs { display: flex; gap: 6px; margin: -2px 0 10px; }
+  .sub-tab {
+    flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: transparent; color: var(--muted);
+    border-radius: 9px; padding: 6px 4px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sub-tab.active { background: var(--surface-2); color: var(--ink); border-color: var(--accent); }
+
+  /* 구매 방식 · 구독 */
+  .pill.disabled { opacity: 0.45; cursor: not-allowed; }
+  .tiny { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .subs-box { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 11px; margin-top: 8px; background: var(--surface-2); }
+  .subs-head { font-size: 12px; font-weight: 700; }
+  .subs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .subs-fact { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 10.5px; color: var(--muted); }
+  .subs-fact b { display: block; font-size: 12px; color: var(--ink); font-family: var(--mono); margin-top: 1px; }
+
+  /* 실질비용 표 · 그래프 */
+  .cost-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+  .cost-table th, .cost-table td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: right; }
+  .cost-table th:first-child, .cost-table td:first-child { text-align: left; }
+  .cost-table th { color: var(--muted); font-weight: 600; font-size: 10.5px; }
+  .cost-table td.num { font-family: var(--mono); }
+  .cost-table tr.sum td { font-weight: 700; }
+  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .chart-title { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
+  .chart-sub { font-size: 11px; color: var(--muted); margin: 0 0 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 10.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+  .assume { font-size: 10.5px; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 6px; line-height: 1.5; }
+  .verdict { font-size: 12.5px; font-weight: 700; }
+
+  /* 탐색 트리: 브랜드 칩 · 시리즈 묶음 · 브레드크럼 */
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); margin: 2px 0 8px; }
+  .crumb { border: 0; background: transparent; color: var(--accent-ink); font-family: inherit; font-size: 11px; font-weight: 700; padding: 2px 3px; cursor: pointer; }
+  .crumb.now { color: var(--ink); font-weight: 700; cursor: default; }
+  .crumb-sep { color: var(--muted); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .brand-chip {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+    border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .brand-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .brand-chip.active { color: #082f2c; } }
+  .chip-n { font-family: var(--mono); font-size: 10px; opacity: 0.75; margin-left: 4px; }
+  .series-wrap { display: grid; gap: 8px; }
+  .series-group { border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px 9px; }
+  .series-head {
+    width: 100%; display: flex; align-items: center; gap: 6px; background: transparent; border: 0;
+    color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 2px; cursor: pointer; text-align: left;
+  }
+  .series-name { flex: 1 1 auto; }
+  .series-n { font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 400; }
+  .series-arrow { color: var(--muted); font-size: 10px; }
+  .series-group .model-grid { margin-top: 4px; }
+  .m-price { display: block; font-size: 10.5px; color: var(--accent-ink); margin-top: 3px; font-family: var(--mono); }
+
+  /* 전 상품 목록 표 */
+  .all-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 8px; table-layout: fixed; }
+  .all-table th, .all-table td { border-bottom: 1px solid var(--line); padding: 6px 4px; vertical-align: top; text-align: left; }
+  .all-table th { color: var(--muted); font-weight: 600; font-size: 10px; }
+  .all-table .col-name { width: 46%; }
+  .all-table .col-fee { width: 18%; }
+  .all-table .col-ded { width: 18%; }
+  .all-table .col-cond { width: 18%; }
+  .all-table b { font-size: 11px; }
+  .all-table .src { color: var(--muted); font-size: 9.5px; margin-top: 2px; line-height: 1.35; }
+  .all-table .ok { color: var(--accent-ink); font-weight: 700; }
+  .all-table .no { color: var(--bad); font-weight: 700; }
+
+  /* 계산식 공개 · 고지 */
+  .calc-details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface); }
+  .calc-details summary { font-size: 12px; font-weight: 700; cursor: pointer; }
+  .calc-body { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .calc-body code { font-family: var(--mono); font-size: 10.5px; color: var(--ink); background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+  .legal { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .legal strong { color: var(--ink); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="notice-top">
-    <strong>정보 제공 안내</strong> · 본 페이지는 보험 모집·중개·청약 대리가 아니며, 각 사 공식 공개 상품표와 약관 조건을 기종별로 대조해 보여주는 참고용 도구입니다.
+    <strong>정보 제공 안내</strong> · 보험 모집·중개·청약 대리가 아닙니다. <strong>최종 업데이트: 2026-12-14</strong> · 모든 상품을 같은 기준으로 비교합니다.<br>
+    각 사 공식 공개 상품표와 약관 조건을 기종별로 대조해 보여주는 참고용 도구입니다.
   </div>
 
   <header>
-    <div class="kicker">DEVICE CARE SPEC CHECKER · 2026.12</div>
-    <h1>IT 기기 케어·보험 조건 대조표</h1>
-    <p class="sub">기종과 구매 경로를 고르면 공식 상품표 기준으로 가입 가능 여부와 예상 부담액을 대조해 드립니다.</p>
+    <div class="kicker">DEVICE BUY GUIDE · 2026.12</div>
+    <h1>IT 기기 구매 가이드 · 구독과 보험 조건 대조</h1>
+    <p class="sub">지금 사려는 기기를 고르면, AI 구독클럽과 단말보험의 예상 비용을 같은 기준으로 3분 안에 비교합니다.</p>
   </header>
 
   <div class="stepper">
@@ -217,7 +298,7 @@
     </button>
     <button class="step-tab" id="tab4" onclick="goStep(4)">
       <span class="step-num">STEP 4</span>
-      <span class="step-name">최적 조합</span>
+      <span class="step-name">조건별 비용</span>
     </button>
   </div>
 
@@ -225,29 +306,44 @@
 
   <div class="log-panel">
     <div class="log-head">
-      <span class="log-title">조회 기록 (익명 · 이 브라우저)</span>
+      <span class="log-title">조회 기록 (이 브라우저에만 저장 · 서버 전송 없음)</span>
       <button class="mini-btn" onclick="downloadCsv()">로그 CSV 다운로드</button>
     </div>
     <div class="log-stats" id="logStats"></div>
     <ul class="log-list" id="logList"></ul>
   </div>
 
+  <div class="legal" style="margin-top:4px;">
+    <strong>이 서비스의 성격</strong><br>
+    • 보험 모집·중개·대리가 아니며, 가입 신청·상담 연결을 하지 않습니다. 각 사 공식 안내 페이지만 링크합니다.<br>
+    • 제휴 수수료를 받지 않습니다. 비교 결과는 입력한 조건에 따른 계산값이며 특정 상품을 권하지 않습니다.<br>
+    • 조건에 부합하지 않는 상품도 사유와 함께 모두 표시합니다.
+  </div>
+
   <footer>
     <strong>면책 및 이용 고지</strong><br>
-    • 본 서비스는 개인정보(전화번호, IMEI, 주민등록번호 등)를 수집하지 않으며, 특정 보험 상품 가입을 권유하거나 알선하지 않습니다. 조회 기록에는 기종·구매경로·회선·경과일만 익명으로 남습니다.<br>
-    • 표기된 요금·자기부담금·모집 기한은 각 제조사·통신사·보험사 공식 공개 자료(2026년 10~12월 확인)를 바탕으로 정리했으나, 정책 변경에 따라 달라질 수 있습니다.<br>
-    • 실제 가입 가능 여부와 최종 약관은 반드시 각 카드의 공식 사이트 링크에서 직접 확인하시기 바랍니다. 본 페이지는 공식 상품표 기준 조건 대조 정보만 제공합니다.
+    • 표시된 보험료·보장·수리비·출고가·잔존가는 공개 자료 기준 참고값이며, 실제 조건은 각 사 약관과 가입 시점 심사에 따릅니다. 최종 판단과 가입은 이용자 본인의 선택입니다.<br>
+    • 자료 기준일 2026-12-14 · 각 상품 카드에 출처와 확인일을 함께 표시합니다. 자료가 바뀌면 갱신합니다.<br>
+    • 개인정보: 조회 기록(기종·구매경로·회선·경과일·구매방식)은 이 브라우저의 localStorage에만 저장되고 서버로 전송되지 않습니다. 전화번호·IMEI·주민등록번호 등 개인을 식별하는 정보는 수집하지 않습니다.<br>
+    • <a href="#" onclick="return false;">개인정보 처리방침</a> (준비 중) · <a href="#" onclick="return false;">이용약관</a> (준비 중)<br>
+    • 사업자 정보: 상호 인태크 주식회사 · 대표 (채울 자리) · 사업자등록번호 (채울 자리) · 주소 (채울 자리) · 문의 (채울 자리)
   </footer>
+
+  <!-- 광고·상업 정보 자리: 비교 정보보다 아래·뒤에만 둡니다. 지금은 아무것도 넣지 않습니다. -->
+  <div id="ad-slot" data-ad-slot="bottom" aria-hidden="true"></div>
 </div>
 
 <script>
 /* =========================================================
-   1) 로그 전송 설정
-   - Apps Script 웹앱 배포 후 아래 WEBHOOK_URL 에 /exec 주소를 넣으면
-     STEP 3 조회 때마다 구글시트 '조회_입력_로그DB' 탭에 1행씩 쌓입니다.
-   - 비워 두어도 이 브라우저(localStorage)에 익명 기록이 남고 CSV로 내려받을 수 있습니다.
+   1) 조회 로그 설정 — 서버 전송은 꺼 두었습니다.
+   ⚠ 개인정보 처리방침 없이는 켜지 마세요.
+   - 조회 기록(기종·구매경로·회선·경과일·구매방식)은 이 브라우저의 localStorage 에만
+     남고 서버로 전송되지 않습니다. 같은 브라우저에서 CSV로 내려받을 수 있습니다.
+   - 예전에는 WEBHOOK_URL(Apps Script 웹앱)로 구글시트에 보내는 경로가 있었지만
+     개인정보 처리방침이 마련되기 전이라 전송 코드를 주석으로 막아 두었습니다.
    ========================================================= */
-const WEBHOOK_URL = ""; // 예: "https://script.google.com/macros/s/AKfycb.../exec"
+// ⚠ WEBHOOK_URL 을 채우더라도, 개인정보 처리방침 없이는 전송 블록을 켜지 마세요.
+const WEBHOOK_URL = "";
 
 const LOG_KEY = "di_query_logs";
 const LOG_LIMIT = 500;
@@ -271,7 +367,17 @@ const SRC = {
   fss: "출처: 금융감독원 여행자보험 분쟁조정 사례 (2026-07-13)",
   nintendo: "출처: 한국닌텐도 수리 서비스·보증 규정",
   gram: "출처: LG전자 요금/보증 안내 · 그램케어 판매처 고지",
-  asus: "출처: ASUS 공식 제품·보증 안내"
+  asus: "출처: ASUS 공식 제품·보증 안내",
+  aiClub: "출처: 삼성닷컴 New 갤럭시 AI 구독클럽 안내·FAQ (2026-12 확인) · 삼성전자 뉴스룸 2026-02-23",
+  xiaomi: "출처: 샤오미코리아 Xiaomi Care 안내 (mi.com/kr, 2026-12 확인)",
+  mvno: "출처: U+유모바일·KT M모바일 등 알뜰폰 파손보험 안내 (2026-12 확인)",
+  etc: "출처: 각 사 공개 자료·보도 (2026-12-14 확인)",
+  ktPad: "출처: KT 365 폰케어 패드/웨어러블 상품서비스 표 (m.product.kt.com, 2026-12 확인)",
+  lguPad: "출처: LG U+ 폰교체 패스/슬림 약관 (bolttech, 2026-03-12 시행)",
+  lenovoAdp: "출처: Lenovo ADP 안내 (lenovo.com/kr/ko/services/support-services/adp/, 2026-12 확인)",
+  lenovoPremium: "출처: Lenovo Premium Care 안내 (lenovo.com/kr/ko/services/support-services/premium-care/, 2026-12 확인)",
+  surface: "출처: Microsoft Surface 보증 연장(EHS/EHS+) 안내 (microsoft.com/ko-kr/surface/business, 2026-12 확인)",
+  checked: "2026-12-14"
 };
 
 const URLS = {
@@ -293,7 +399,16 @@ const URLS = {
   even: "https://www.evenrealities.com",
   xreal: "https://www.xreal.com/kr",
   samsungPhone: "https://www.samsung.com/sec/smartphones/",
-  fss: "https://www.fss.or.kr"
+  fss: "https://www.fss.or.kr",
+  aiClub: "https://www.samsung.com/sec/",
+  xiaomi: "https://www.mi.com/kr/",
+  mvno: "https://www.uplusmvno.com/",
+  google: "https://store.google.com",
+  ktPad: "https://m.product.kt.com/",
+  lguPad: "https://www.lguplus.com",
+  lenovoAdp: "https://www.lenovo.com/kr/ko/services/support-services/adp/",
+  lenovoPremium: "https://www.lenovo.com/kr/ko/services/support-services/premium-care/",
+  surface: "https://www.microsoft.com/ko-kr/surface/business/warranty-protection-plans-and-support"
 };
 
 /* --- 상품 카드 생성 헬퍼 --------------------------------- */
@@ -658,6 +773,84 @@ M("galaxy_a", "스마트폰", "갤럭시 A 시리즈", "보급형 · 수리비 �
     kakaoPhone()
   ]);
 
+M("galaxy_s26fe", "스마트폰", "갤럭시 S26 FE", "삼성 보급 플래그십 · 구독클럽 가입 대상",
+  "S 등급 요금 · 액정·카메라 모듈 수리 고가",
+  [
+    ...samsungPhone("s", "S 등급 요금표 적용. 60일이 지났으면 '파손+ After 60'만 검토 대상입니다."),
+    P({
+      name: "KT 365 폰케어 VVIP / 고급", ok: c => c.carrier === "kt", why: "KT 회선 개통·등록 필요",
+      price: "VVIP 월 10,500원 / 고급 월 7,500원", ded: "25% (최소 3만원)", hit: "2년 약 25.2만원 (VVIP)",
+      loss: "포함", note: "출고가 100만원 안與 모델은 '고급' 구간으로 안내됩니다.",
+      src: SRC.kt365, url: URLS.kt365, cta: "KT 365 폰케어 공식 안내 페이지"
+    }),
+    kakaoPhone("최대 보상한도 130만원. 출시 2년 이내 단말.")
+  ]);
+
+/* ---------------- 스마트폰: 그 외 제조사 (데이터만 분리) ----------------
+   제3사 기기는 제조사 케어·알뜰폰 파손보험·쿠팡케어 정도만 선택지가 있습니다.
+   확인된 사실만 넣고, 요금·출고가가 공개되지 않은 항목은 '확인 필요'로 두며 비용 계산에서 뺍니다.
+   (추가 기종은 M(...) 형식으로 넣으면 '스마트폰 · 그 외' 브랜드 목록에 자동으로 뜹니다.) */
+function xiaomiCare(grade) {
+  const basic = grade === "basic";
+  return P({
+    name: "Xiaomi Care " + (basic ? "기본형" : "고급형"),
+    ok: c => c.buy !== "overseas",
+    why: "국내 정식 유통 기기만 가입 가능(해외직구·외산 기기 불가)",
+    price: "확인 필요 (국내 요금표 미공개)",
+    unknown: true,
+    ded: "확인 필요",
+    hit: "확인 필요",
+    loss: basic ? "미포함 (우발적 손상 연 2회·최대 24개월)" : "도난·분실 1회 포함 (새 제품 또는 현금)",
+    note: basic
+      ? "샤오미코리아가 2025년 1월 국내에 출시한 자사 케어 상품입니다. 우발적 손상 연 2회, 최대 24개월. 국내 요금표가 공개되지 않아 비용 계산에서는 뺐습니다."
+      : "기본형 보장에 도난·분실 1회(새 제품 또는 현금)가 더해집니다. 국내 요금표가 공개되지 않아 비용 계산에서는 뺐습니다.",
+    src: SRC.xiaomi, url: URLS.xiaomi, cta: "제조사 공식 안내 페이지"
+  });
+}
+function mvnoCareNote() {
+  return P({
+    name: "알뜰폰 자체 파손보험 (U+유모바일 등)",
+    ok: c => c.carrier === "mvno",
+    why: "알뜰폰 회선 가입자만 신청할 수 있는 상품입니다",
+    price: "확인 필요 (통신사별 상품·요금 상이)",
+    unknown: true,
+    ded: "확인 필요",
+    hit: "확인 필요",
+    loss: "상품별 상이",
+    note: "구매처와 무관하게 새 제품·중고 모두 가입 가능하지만 해외 구매 기기(외산폰)는 불가, 폴더블은 종합형 가입 불가. KT M모바일·헬로모바일 등도 유사 상품을 운영합니다.",
+    src: SRC.mvno, url: URLS.mvno, cta: "통신사 공식 안내 페이지"
+  });
+}
+
+M("pixel_11", "스마트폰", "구글 픽셀 (국내 미출시)", "국내 판매·A/S 없음 · 단말보험 가입 불가",
+  "국내 정식 출시·A/S 없음",
+  [
+    P({
+      name: "국내 단말보험 가입 불가", ok: () => false,
+      why: "한국 미출시(구글 스토어 판매 지역에 한국 미포함) — 해외직구로 사도 국내 보험 가입 대상이 아닙니다",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "카카오페이손해보험·통신사 보험 모두 국내 출시 모델(아이폰·갤럭시 등)을 기준으로 합니다. 직구 픽셀은 국내 A/S도 되지 않습니다.",
+      src: SRC.etc, url: URLS.google, cta: "제조사 공식 안내 페이지"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+M("xiaomi_17t", "스마트폰", "샤오미 17T", "제3사 · 국내 정식 유통",
+  "국내 A/S 경로 확보 · 수리비 공개 자료 없음",
+  [xiaomiCare("basic"), xiaomiCare("premium"), mvnoCareNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
+M("xiaomi_17_ultra", "스마트폰", "샤오미 17 울트라", "제3사 · 국내 정식 유통",
+  "1인치급 메인 카메라 · 수리비 공개 자료 없음",
+  [xiaomiCare("basic"), xiaomiCare("premium"), mvnoCareNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
+M("xiaomi_15tpro", "스마트폰", "샤오미 15T 프로", "제3사 · 국내 정식 유통",
+  "라이카 5배 망원 · 수리비 공개 자료 없음",
+  [xiaomiCare("basic"), xiaomiCare("premium"), mvnoCareNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
+M("redmi_note14pro", "스마트폰", "레드미 노트 14 프로 5G", "제3사 보급형 · 국내 정식 유통",
+  "30만원대 보급형 · 수리비 공개 자료 없음",
+  [xiaomiCare("basic"), xiaomiCare("premium"), mvnoCareNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
 /* ---------------- 노트북 ---------------- */
 M("macbook_air13", "노트북", "맥북 에어 13 (M5)", "노트북 · 3년 플랜",
   "공식 본인부담: 화면·외장 12만 / 기타 손상 37만",
@@ -723,50 +916,170 @@ M("laptop_other", "노트북", "일반 노트북 (삼성·LG 외)", "타사 노�
     cardProtect("결제 카드 구매보호 (Purchase Protection)")
   ]);
 
+/* ---------------- 태블릿 보험 카드 ---------------- */
+// KT 365 폰케어 패드 파손 — KT 회선(유심) 필요, 가입 가능 출고가 제한 없음
+function ktPadCare() {
+  return P({
+    name: "KT 365 폰케어 패드 파손",
+    ok: c => c.carrier === "kt",
+    why: "KT 회선(유심)이 있어야 가입할 수 있습니다 — Wi-Fi 전용 태블릿은 가입 불가",
+    price: "월 1,700원 (부가세 없음)",
+    ded: "최대가입금액 또는 손해액 중 적은 금액의 20% (최소 3만원)",
+    hit: "24개월 4만 800원 + 자기부담 20%",
+    loss: "미포함 (파손·화재·침수·완파만)",
+    note: "가입 가능 출고가 제한 없음, 최대 가입금액 80만원. 보험기간은 보험개시일부터 72개월 또는 통신사 포괄계약 만료일 중 먼저 오는 날까지입니다.",
+    src: SRC.ktPad, url: URLS.ktPad, cta: "KT 공식 상품 안내 페이지"
+  });
+}
+// LG U+ 폰교체 패스/슬림 — 태블릿 가입은 되지만 파손 보상은 삼성 태블릿만
+function lguPadCare(covered) {
+  return P({
+    name: "LG U+ 폰교체 패스 / 슬림 (태블릿)",
+    ok: c => !!covered && c.carrier === "lgu",
+    why: covered
+      ? "LG U+ 회선 개통이 필요합니다 (패스: 개통 60일 이내 삼성 태블릿, 슬림: 개통 1년 이내 패드)"
+      : "파손 보상은 삼성 태블릿만 해당합니다 — 이 제조사 태블릿은 보상 대상이 아닙니다",
+    price: "확인 필요 (U+ 상품·기간별 상이)",
+    unknown: true,
+    ded: "확인 필요",
+    hit: "확인 필요",
+    loss: "상품별 상이",
+    note: "폰교체 슬림은 제조사와 무관하게 개통 1년 이내 패드에 가입할 수 있지만, 파손 보상은 삼성·애플 휴대폰과 삼성 태블릿에만 적용됩니다.",
+    src: SRC.lguPad, url: URLS.lguPad, cta: "LG U+ 공식 약관 안내 페이지"
+  });
+}
+// Lenovo ADP / ADP One
+function lenovoADP(kind) {
+  const one = kind === "one";
+  return P({
+    name: one ? "Lenovo ADP One (우발적 손상 보호)" : "Lenovo ADP (우발적 손상 보호)",
+    ok: () => true,
+    price: "확인 필요 (기간 1~5년·채널별 상이)",
+    unknown: true,
+    ded: "확인 필요",
+    hit: "확인 필요",
+    loss: "미포함 (분실·도난 제외)",
+    note: (one ? "가입 기간 내 1회 보상." : "기기 가액 한도 내 여러 번 보상.")
+      + " 낙하·충돌·액체 유입, 구조적 고장, 전압 서지, LCD 화면 손상을 보장합니다. 기기 구매 시 또는 구매 후 별도 가입할 수 있고, 별도 구매 시 청구는 30일 대기 후 가능합니다. 국내 정발 기본 보증은 1년 기준이며 일부 모델은 ADP One 1회가 포함되어 나온 것으로 알려져 있습니다(확인 필요). 보증 기간을 구매일 기준으로 먼저 정정해야 기간 손해가 없습니다.",
+    src: SRC.lenovoAdp, url: URLS.lenovoAdp, cta: "Lenovo 공식 안내 페이지"
+  });
+}
+function lenovoPremiumCare() {
+  return P({
+    name: "Lenovo Premium Care (태블릿은 Depot)",
+    ok: () => true,
+    price: "확인 필요 (기간·채널별 상이)",
+    unknown: true,
+    ded: "없음 (지원 서비스)",
+    hit: "확인 필요",
+    loss: "없음",
+    note: "기본 보증 위에 24/7 전화·채팅·이메일 지원, 현장 지원, 우선 수리를 더합니다(태블릿은 Premium Care Depot). 구매 후 90일 이내 업그레이드를 권장합니다.",
+    src: SRC.lenovoPremium, url: URLS.lenovoPremium, cta: "Lenovo 공식 안내 페이지"
+  });
+}
+// Microsoft EHS / EHS+
+function surfaceEHS(plus) {
+  return P({
+    name: plus ? "Microsoft EHS+ (추가 하드웨어 서비스)" : "Microsoft EHS (추가 하드웨어 서비스)",
+    ok: c => c.age !== "over60",
+    why: "구매 후 45일 이내에만 신청할 수 있습니다",
+    price: plus ? "3년(1+2) 255,000원 / 4년(1+3) 317,000원 (채널별 상이)" : "1년 추가 61,000원 (비즈니스 5년 260,000원)",
+    ded: "없음 (자기부담 0원)",
+    hit: "확인 필요",
+    loss: "제외 (기계적 파손·고장 보장)",
+    note: "구매 후 45일 이내 신청(업계 안내상 7일 내 권장), 1회만 연장할 수 있습니다. 2026년부터 고장 교체 횟수 무제한(기존 2회), 선불 반납 배송. 기간은 EHS 최대 5년·EHS+ 최대 4년. 국내 유통분은 비즈니스용(Surface for Business) 중심이라 일반 소비자 구매 기기의 가입 가능 여부는 제조사 확인이 필요합니다.",
+    src: SRC.surface, url: URLS.surface, cta: "Microsoft 공식 안내 페이지"
+  });
+}
+function tabletTravelNote() {
+  return travelGadget("여행자보험 휴대품손해 특약", "태블릿 파손의 현실적 대안이지만 1개당 20만원 한도이고 분실은 면책입니다.");
+}
+function surfaceNoUnitInsurance() {
+  return [
+    P({
+      name: "국내 휴대폰보험 가입 불가 (카카오페이손해보험 등)",
+      ok: () => false,
+      why: "가입 대상이 아이폰·갤럭시 스마트폰에 한정 — 서피스·윈도우 태블릿은 대상이 아닙니다",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "휴대폰보험은 국내 출시 스마트폰 기준 상품입니다. 윈도우 태블릿은 가입할 수 없습니다.",
+      src: SRC.kakao, url: URLS.kakao, cta: "카카오손보 공식 안내 페이지"
+    }),
+    P({
+      name: "통신사 단말보험 (대상 아님)",
+      ok: () => false,
+      why: "국내 출시 스마트폰 기준 상품 — 윈도우 태블릿은 일반적으로 대상이 아닙니다(셀룰러 모델도 확인 필요)",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "셀룰러 서피스는 통신사 확인이 필요합니다. KT 365 폰케어 패드 파손은 회선이 있으면 별도로 검토할 수 있습니다.",
+      src: SRC.etc, url: URLS.ktPad, cta: "통신사 공식 안내 페이지"
+    })
+  ];
+}
+
 /* ---------------- 태블릿 ---------------- */
 M("ipad_pro13", "태블릿", "아이패드 프로 13 (M5)", "태블릿 · 2년 플랜",
   "화면 단독 3만 / 기타 12만 (AppleCare+ 기준)",
   [acApple("AppleCare+ for iPad Pro 13 (2년)", "279,000원", "화면 3만 / 기타 우발손상 12만 / 배터리 0원",
-    "화면 1회 시 309,000원", "지정 모델만 '화면 단독 3만' 적용. Pencil·키보드는 별도 건 3만.")]);
+      "화면 1회 시 309,000원", "지정 모델만 '화면 단독 3만' 적용. Pencil·키보드는 별도 건 3만."),
+   ktPadCare(), lguPadCare(false), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
 
 M("ipad_pro11", "태블릿", "아이패드 프로 11 (M5)", "태블릿 · 2년 플랜",
   "화면 단독 3만 / 기타 12만",
-  [acApple("AppleCare+ for iPad Pro 11 (2년)", "249,000원", "화면 3만 / 기타 12만", "화면 1회 시 279,000원", "13형과 3만원 차이.")]);
+  [acApple("AppleCare+ for iPad Pro 11 (2년)", "249,000원", "화면 3만 / 기타 12만", "화면 1회 시 279,000원", "13형과 3만원 차이."),
+   ktPadCare(), lguPadCare(false), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
 
 M("ipad_air13", "태블릿", "아이패드 에어 13 (M4)", "태블릿 · 2년 플랜",
   "화면 단독 3만 / 기타 12만",
-  [acApple("AppleCare+ for iPad Air 13 (2년)", "179,000원", "화면 3만 / 기타 12만", "화면 1회 시 209,000원", "에어 11형은 149,000원.")]);
+  [acApple("AppleCare+ for iPad Air 13 (2년)", "179,000원", "화면 3만 / 기타 12만", "화면 1회 시 209,000원", "에어 11형은 149,000원."),
+   ktPadCare(), lguPadCare(false), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
 
 M("ipad_air11", "태블릿", "아이패드 에어 11 (M4)", "태블릿 · 2년 플랜",
   "화면 단독 3만 / 기타 12만",
-  [acApple("AppleCare+ for iPad Air 11 (2년)", "149,000원", "화면 3만 / 기타 12만", "화면 1회 시 179,000원", "가입비 대비 자기부담 비중이 낮은 편.")]);
+  [acApple("AppleCare+ for iPad Air 11 (2년)", "149,000원", "화면 3만 / 기타 12만", "화면 1회 시 179,000원", "가입비 대비 자기부담 비중이 낮은 편."),
+   ktPadCare(), lguPadCare(false), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
 
 M("ipad_mini", "태블릿", "아이패드 미니 (A20 Pro)", "태블릿 · 2년 플랜",
   "화면 단독 3만 / 기타 12만",
-  [acApple("AppleCare+ for iPad mini (2년)", "149,000원", "화면 3만 / 기타 12만", "화면 1회 시 179,000원", "구세대 mini는 기타 5만·화면 미구분.")]);
+  [acApple("AppleCare+ for iPad mini (2년)", "149,000원", "화면 3만 / 기타 12만", "화면 1회 시 179,000원", "구세대 mini는 기타 5만·화면 미구분."),
+   ktPadCare(), lguPadCare(false), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
 
 M("ipad_base", "태블릿", "아이패드 (A16)", "태블릿 · 2년 플랜",
   "화면 단독 3만 / 기타 12만",
-  [acApple("AppleCare+ for iPad (2년)", "129,000원", "화면 3만 / 기타 12만", "화면 1회 시 159,000원", "기본형도 화면 단독 3만 대상.")]);
-
-M("apple_pencil_kb", "태블릿", "Apple Pencil Pro · 매직 키보드", "아이패드 동시 보장",
-  "iPad와 별도 건으로 자기부담 3만",
-  [P({
-    name: "AppleCare+ iPad 입력 기기 보장", ok: c => c.age !== "over60",
-    why: "iPad 플랜과 같은 60일 기한 경과",
-    price: "iPad 플랜에 포함 (추가 가입비 없음)", ded: "Pencil 3만 / 키보드 3만 (각각 별도 건)",
-    hit: "iPad와 별개로 건당 부담", loss: "미포함",
-    note: "iPad와 같은 상자에서 함께 구입한 Pencil 1개·키보드 1개만 대상. 별도 구매 액세서리는 미보장.",
-    src: SRC.apple, url: URLS.apple, cta: "Apple 공식 약관"
-  })]);
+  [acApple("AppleCare+ for iPad (2년)", "129,000원", "화면 3만 / 기타 12만", "화면 1회 시 159,000원", "기본형도 화면 단독 3만 대상."),
+   ktPadCare(), lguPadCare(false), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
 
 M("galaxy_tab_s", "태블릿", "갤럭시 탭 S 시리즈", "삼성 태블릿 · 36개월",
   "파손 자기부담 25% (최소 3만)",
-  [samsungGear("삼성 케어플러스 태블릿 파손+", "월 5,900원", "36개월", { note: "무상수리 기본 2년+1년." })]);
+  [samsungGear("삼성 케어플러스 태블릿 파손+", "월 5,900원", "36개월", { note: "무상수리 기본 2년+1년." }),
+   ktPadCare(), lguPadCare(true), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
 
 M("galaxy_tab_a", "태블릿", "갤럭시 탭 A 시리즈", "삼성 태블릿 · 36개월",
   "파손 자기부담 25% (최소 3만)",
-  [samsungGear("삼성 케어플러스 태블릿 파손+", "월 3,400원", "36개월", {})]);
+  [samsungGear("삼성 케어플러스 태블릿 파손+", "월 3,400원", "36개월", {}),
+   ktPadCare(), lguPadCare(true), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
+M("lenovo_ideatab_pro127", "태블릿", "레노버 아이디어 탭 프로 12.7", "레노버 태블릿 · 국내 정발", "공식 수리비 확인 필요",
+  [lenovoADP("multi"), lenovoADP("one"), lenovoPremiumCare(), ktPadCare(), lguPadCare(false),
+   tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
+M("lenovo_legion_y700", "태블릿", "레노버 리전 탭 Y700", "레노버 게이밍 태블릿 · 국내 정발", "공식 수리비 확인 필요",
+  [lenovoADP("multi"), lenovoADP("one"), lenovoPremiumCare(), ktPadCare(), lguPadCare(false),
+   tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
+M("lenovo_ideatab", "태블릿", "레노버 아이디어 탭", "레노버 보급 태블릿 · 국내 정발", "공식 수리비 확인 필요",
+  [lenovoADP("multi"), lenovoADP("one"), lenovoPremiumCare(), ktPadCare(), lguPadCare(false),
+   tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]);
+
+M("surface_pro12", "태블릿", "서피스 프로 12 (인텔)", "윈도우 태블릿 · Wi-Fi 기본", "공식 수리비 확인 필요",
+  [surfaceEHS(true), surfaceEHS(false)].concat(surfaceNoUnitInsurance()).concat([ktPadCare(), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]));
+
+M("surface_pro12_qc", "태블릿", "서피스 프로 12인치 (퀄컴)", "윈도우 태블릿 · Wi-Fi 기본", "공식 수리비 확인 필요",
+  [surfaceEHS(true), surfaceEHS(false)].concat(surfaceNoUnitInsurance()).concat([ktPadCare(), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]));
+
+M("surface_pro11", "태블릿", "서피스 프로 11 (인텔/퀄컴)", "윈도우 태블릿 · 셀룰러 옵션", "공식 수리비 확인 필요",
+  [surfaceEHS(true), surfaceEHS(false)].concat(surfaceNoUnitInsurance()).concat([ktPadCare(), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]));
+
+M("surface_pro10", "태블릿", "서피스 프로 10", "윈도우 태블릿 · Wi-Fi 기본", "공식 수리비 확인 필요",
+  [surfaceEHS(true), surfaceEHS(false)].concat(surfaceNoUnitInsurance()).concat([ktPadCare(), tabletTravelNote(), cardProtect("결제 카드 구매보호 (구매일 180일 이내)")]));
 
 /* ---------------- 워치·오디오 ---------------- */
 M("apple_watch_series", "워치·오디오", "애플워치 시리즈 12", "스마트워치 · 2년 플랜",
@@ -992,14 +1305,208 @@ M("rayneo", "AI 글래스·직구 웨어러블", "RayNeo / 기타 직구 스마�
   ]);
 
 /* =========================================================
+   확장 기종 데이터 — 범주 → 브랜드 → 시리즈 → 기종 트리를 채웁니다.
+   (카테고리 cat / 브랜드 brand / 시리즈 series / 기종 id·name 키 이름은
+    data/domestic-models.json 과 같은 이름을 씁니다.)
+   출고가·수리비가 공개되지 않은 기종은 msrp 0(미확인)으로 두어
+   비용 계산에서는 빠지고, STEP 3에서 상품 조건만 대조합니다.
+   ========================================================= */
+function makerWarranty(brand) {
+  return P({
+    name: brand + " 제조사 무상보증",
+    ok: () => true,
+    price: "무상 (제품가 포함)",
+    ded: "없음 (결함 수리)",
+    hit: "파손은 유상",
+    loss: "없음",
+    note: "정상 사용 결함만 무상 수리입니다. 낙하·침수·파손은 유상이며, 정품 등록·보증기간은 제조사 서비스센터 기준입니다.",
+    src: SRC.etc, url: "", cta: ""
+  });
+}
+function genericPlans(cat, brand) {
+  const out = [makerWarranty(brand)];
+  if (cat === "카메라·촬영·드론" || cat === "AI 글래스·직구 웨어러블") {
+    out.push(travelGadget("여행자보험 휴대품손해 특약", "1개당 20만원 한도, 분실 면책. 이동 중 파손의 대안으로만 검토하세요."));
+  }
+  out.push(cardProtect("결제 카드 구매보호 (구매일 180일 이내)"));
+  return out;
+}
+// [id, cat, brand, series, name, sub]
+const EXTRA_MODELS = [
+  // 카메라·촬영·드론
+  ["sony_a7v", "카메라·촬영·드론", "소니", "알파", "소니 알파 A7 V", "풀프레임 미러리스"],
+  ["sony_a1ii", "카메라·촬영·드론", "소니", "알파", "소니 알파 A1 II", "플래그십 미러리스"],
+  ["sony_zve1", "카메라·촬영·드론", "소니", "ZV", "소니 ZV-E1", "브이로그 미러리스"],
+  ["sony_fx3", "카메라·촬영·드론", "소니", "시네마", "소니 FX3", "시네마 라인"],
+  ["canon_r6m3", "카메라·촬영·드론", "캐논", "EOS R", "캐논 EOS R6 Mark III", "풀프레임 미러리스"],
+  ["canon_r50", "카메라·촬영·드론", "캐논", "EOS R", "캐논 EOS R50", "보급 미러리스"],
+  ["canon_g7x3", "카메라·촬영·드론", "캐논", "파워샷", "캐논 파워샷 G7 X Mark III", "컴팩트 카메라"],
+  ["nikon_z6iii", "카메라·촬영·드론", "니콘", "Z", "니콘 Z6III", "풀프레임 미러리스"],
+  ["nikon_z8", "카메라·촬영·드론", "니콘", "Z", "니콘 Z8", "하이엔드 미러리스"],
+  ["nikon_p1100", "카메라·촬영·드론", "니콘", "쿨픽스", "니콘 쿨픽스 P1100", "초망원 컴팩트"],
+  ["fuji_xt5", "카메라·촬영·드론", "후지필름", "X", "후지필름 X-T5", "APS-C 미러리스"],
+  ["fuji_gfx100s2", "카메라·촬영·드론", "후지필름", "GFX", "후지필름 GFX100S II", "중형 미러리스"],
+  ["lumix_s5ii", "카메라·촬영·드론", "파나소닉", "LUMIX", "파나소닉 LUMIX S5 II", "풀프레임 미러리스"],
+  ["lumix_gh7", "카메라·촬영·드론", "파나소닉", "LUMIX", "파나소닉 LUMIX GH7", "마이크로포서드"],
+  ["om1mk2", "카메라·촬영·드론", "OM디지털", "OM", "OM SYSTEM OM-1 Mark II", "마이크로포서드"],
+  ["leica_q3", "카메라·촬영·드론", "라이카", "Q", "라이카 Q3", "풀프레임 컴팩트"],
+  ["leica_m11", "카메라·촬영·드론", "라이카", "M", "라이카 M11", "레인지파인더"],
+  ["gopro_hero13", "카메라·촬영·드론", "고프로", "HERO", "고프로 HERO13 Black", "액션캠"],
+  ["insta360_x4air", "카메라·촬영·드론", "인스타360", "X", "인스타360 X4 Air", "360 액션캠"],
+  ["insta360_go3s", "카메라·촬영·드론", "인스타360", "GO", "인스타360 GO 3S", "초소형 액션캠"],
+  ["insta360_acepro2", "카메라·촬영·드론", "인스타360", "에이스", "인스타360 Ace Pro 2", "액션캠"],
+  // 게임기·핸드헬드
+  ["switch_lite", "게임기·핸드헬드", "닌텐도", "스위치", "닌텐도 스위치 라이트", "휴대 전용 콘솔"],
+  ["ps5", "게임기·핸드헬드", "소니", "PlayStation", "플레이스테이션 5", "거치형 콘솔"],
+  ["ps5_pro", "게임기·핸드헬드", "소니", "PlayStation", "플레이스테이션 5 프로", "거치형 콘솔"],
+  ["ps_portal", "게임기·핸드헬드", "소니", "PlayStation", "플레이스테이션 포탈", "원격 플레이어"],
+  ["xbox_series_x", "게임기·핸드헬드", "마이크로소프트", "엑스박스", "엑스박스 시리즈 X", "거치형 콘솔"],
+  ["xbox_series_s", "게임기·핸드헬드", "마이크로소프트", "엑스박스", "엑스박스 시리즈 S", "거치형 콘솔"],
+  ["steamdeck_lcd", "게임기·핸드헬드", "밸브", "스팀덱", "스팀덱 LCD", "휴대 PC"],
+  ["ally_x", "게임기·핸드헬드", "ASUS", "ROG", "ROG Ally X", "휴대 PC"],
+  ["legion_go", "게임기·핸드헬드", "레노버", "리전 고", "레노버 리전 고", "휴대 PC"],
+  ["legion_go_s", "게임기·핸드헬드", "레노버", "리전 고", "레노버 리전 고 S", "휴대 PC"],
+  ["msi_claw", "게임기·핸드헬드", "MSI", "클로", "MSI 클로 8 AI+", "휴대 PC"],
+  ["ayaneo_pocket_s", "게임기·핸드헬드", "아야네오", "아야네오", "아야네오 포켓 S", "휴대 PC"],
+  // 워치·오디오
+  ["sony_wh1000xm6", "워치·오디오", "소니", "노이즈캔슬링 헤드폰", "소니 WH-1000XM6", "무선 헤드폰"],
+  ["sony_wf1000xm6", "워치·오디오", "소니", "노이즈캔슬링 이어폰", "소니 WF-1000XM6", "무선 이어폰"],
+  ["bose_qcultra", "워치·오디오", "보스", "QuietComfort", "보스 QuietComfort Ultra", "무선 헤드폰"],
+  ["senn_mtws4", "워치·오디오", "젠하이저", "MOMENTUM", "젠하이저 모멘텀 True Wireless 4", "무선 이어폰"],
+  ["garmin_forerunner", "워치·오디오", "가민", "포러너", "가민 포러너 275", "러닝 워치"],
+  ["garmin_fenix", "워치·오디오", "가민", "피닉스", "가민 피닉스 8", "아웃도어 워치"],
+  ["pixel_watch", "워치·오디오", "구글", "픽셀 워치", "구글 픽셀 워치", "스마트워치 (국내 유통 확인 필요)"],
+  // 노트북
+  ["lenovo_thinkpad", "노트북", "레노버", "씽크패드", "레노버 씽크패드 X1 카본", "비즈니스 노트북"],
+  ["lenovo_ideapad", "노트북", "레노버", "아이디어패드", "레노버 아이디어패드 슬림 5", "노트북"],
+  ["asus_zenbook", "노트북", "ASUS", "젠북", "ASUS 젠북 14 OLED", "노트북"],
+  ["hp_spectre", "노트북", "HP", "스펙터", "HP 스펙터 x360 14", "노트북"],
+  ["dell_xps14", "노트북", "델", "XPS", "델 XPS 14", "노트북"],
+  // 태블릿
+  ["xiaomi_pad7", "태블릿", "샤오미", "샤오미 패드", "샤오미 패드 7", "안드로이드 태블릿"]
+];
+EXTRA_MODELS.forEach(r => {
+  MODELS.push({
+    id: r[0], cat: r[1], brand: r[2], series: r[3], name: r[4], sub: r[5],
+    repair: "공식 수리비 확인 필요 (제조사 서비스센터 문의)",
+    plans: genericPlans(r[1], r[2])
+  });
+});
+
+/* =========================================================
+   2-1) 기종 메타데이터 (브랜드·시리즈·출고가·구독 가입 여부)
+   - 브랜드/시리즈는 범주 → 브랜드 → 시리즈 → 기종 탐색 트리에 쓰입니다.
+   - msrp는 출고가 참고값(원). 확인된 값은 false, 근사치는 true(msrpEst).
+   - subs는 삼성 AI 구독클럽 가입 대상 여부(삼성닷컴 FAQ 2026-12 기준).
+   ========================================================= */
+const META = {
+  // 스마트폰 · 애플
+  iphone_duo:      { brand: "애플", series: "아이폰", msrp: 3290000 },
+  iphone_18pm:     { brand: "애플", series: "아이폰", msrp: 2190000 },
+  iphone_18p:      { brand: "애플", series: "아이폰", msrp: 1990000 },
+  iphone_17:       { brand: "애플", series: "아이폰", msrp: 1450000 },
+  iphone_17e:      { brand: "애플", series: "아이폰", msrp: 1150000 },
+  iphone_air:      { brand: "애플", series: "아이폰", msrp: 1790000 },
+  // 스마트폰 · 삼성
+  galaxy_fold8:    { brand: "삼성", series: "갤럭시 Z", msrp: 2278100, subs: true },
+  galaxy_flip8:    { brand: "삼성", series: "갤럭시 Z", msrp: 1683000, subs: true },
+  galaxy_s26fe:    { brand: "삼성", series: "갤럭시 S", msrp: 1045000, subs: true },
+  galaxy_s26:      { brand: "삼성", series: "갤럭시 S", msrp: 1254000 },
+  galaxy_s25:      { brand: "삼성", series: "갤럭시 S", msrp: 1155000 },
+  galaxy_a:        { brand: "삼성", series: "갤럭시 A", msrp: 499400 },
+  // 스마트폰 · 그 외 제조사
+  pixel_11:        { brand: "구글", series: "픽셀", msrp: 0, est: true },
+  xiaomi_17_ultra: { brand: "샤오미", series: "샤오미 17", msrp: 0, est: true },
+  xiaomi_17t:      { brand: "샤오미", series: "샤오미 17T", msrp: 0, est: true },
+  xiaomi_15tpro:   { brand: "샤오미", series: "샤오미 15T", msrp: 0, est: true },
+  redmi_note14pro: { brand: "샤오미", series: "레드미 노트", msrp: 0, est: true },
+  // 노트북
+  macbook_air13:   { brand: "애플", series: "맥북 에어", msrp: 2190000 },
+  macbook_air15:   { brand: "애플", series: "맥북 에어", msrp: 2490000 },
+  macbook_pro14:   { brand: "애플", series: "맥북 프로", msrp: 3290000 },
+  macbook_pro16:   { brand: "애플", series: "맥북 프로", msrp: 4990000 },
+  macbook_neo:     { brand: "애플", series: "맥북 네오", msrp: 1190000 },
+  galaxy_book_pro: { brand: "삼성", series: "갤럭시 북", msrp: 2960000 },
+  galaxy_book:     { brand: "삼성", series: "갤럭시 북", msrp: 2035000, est: true },
+  lg_gram:         { brand: "LG", series: "그램", msrp: 1690000, est: true },
+  laptop_other:    { brand: "기타", series: "일반 노트북", msrp: 1300000, est: true },
+  // 태블릿
+  ipad_pro13:      { brand: "애플", series: "아이패드 프로", msrp: 2499000 },
+  ipad_pro11:      { brand: "애플", series: "아이패드 프로", msrp: 1999000 },
+  ipad_air13:      { brand: "애플", series: "아이패드 에어", msrp: 1549000 },
+  ipad_air11:      { brand: "애플", series: "아이패드 에어", msrp: 1249000 },
+  ipad_mini:       { brand: "애플", series: "아이패드 미니", msrp: 1149000 },
+  ipad_base:       { brand: "애플", series: "아이패드", msrp: 749000 },
+  apple_pencil_kb: { brand: "애플", series: "아이패드 액세서리", msrp: 318000, est: true },
+  galaxy_tab_s:    { brand: "삼성", series: "갤럭시 탭 S", msrp: 1300200 },
+  galaxy_tab_a:    { brand: "삼성", series: "갤럭시 탭 A", msrp: 449900 },
+  lenovo_ideatab_pro127: { brand: "레노버", series: "아이디어 탭", msrp: 0, est: true },
+  lenovo_legion_y700:    { brand: "레노버", series: "리전 탭", msrp: 0, est: true },
+  lenovo_ideatab:        { brand: "레노버", series: "아이디어 탭", msrp: 0, est: true },
+  surface_pro12:         { brand: "Microsoft", series: "서피스 프로", msrp: 0, est: true },
+  surface_pro12_qc:      { brand: "Microsoft", series: "서피스 프로", msrp: 0, est: true },
+  surface_pro11:         { brand: "Microsoft", series: "서피스 프로", msrp: 0, est: true },
+  surface_pro10:         { brand: "Microsoft", series: "서피스 프로", msrp: 0, est: true },
+  // 워치 · 오디오
+  apple_watch_series:  { brand: "애플", series: "애플워치", msrp: 599000 },
+  apple_watch_ultra:   { brand: "애플", series: "애플워치", msrp: 1249000 },
+  apple_watch_hermes:  { brand: "애플", series: "애플워치", msrp: 2149000 },
+  apple_watch_se:      { brand: "애플", series: "애플워치", msrp: 369000 },
+  airpods_pro3:        { brand: "애플", series: "에어팟", msrp: 369000 },
+  airpods_5:           { brand: "애플", series: "에어팟", msrp: 199000 },
+  airpods_max2:        { brand: "애플", series: "에어팟", msrp: 849000 },
+  galaxy_watch:        { brand: "삼성", series: "갤럭시 워치", msrp: 499000 },
+  galaxy_watch_ultra:  { brand: "삼성", series: "갤럭시 워치", msrp: 969100 },
+  galaxy_buds:         { brand: "삼성", series: "갤럭시 버즈", msrp: 359000 },
+  galaxy_ring:         { brand: "삼성", series: "갤럭시 링", msrp: 499400, est: true },
+  // 카메라 · 드론
+  sony_mirrorless: { brand: "소니", series: "미러리스", msrp: 2690000, est: true },
+  sony_lens:       { brand: "소니", series: "E마운트 렌즈", msrp: 1290000, est: true },
+  canon_body:      { brand: "캐논", series: "미러리스", msrp: 4290000, est: true },
+  canon_lens:      { brand: "캐논", series: "RF 렌즈", msrp: 1190000, est: true },
+  dji_mavic4:      { brand: "DJI", series: "드론", msrp: 2290000, est: true },
+  dji_mini5:       { brand: "DJI", series: "드론", msrp: 1190000, est: true },
+  dji_air3s:       { brand: "DJI", series: "드론", msrp: 1590000, est: true },
+  dji_pocket4:     { brand: "DJI", series: "오즈모", msrp: 749000, est: true },
+  dji_action6:     { brand: "DJI", series: "오즈모", msrp: 549000, est: true },
+  dji_rs5:         { brand: "DJI", series: "오즈모", msrp: 729000, est: true },
+  dji_osmo_mobile8:{ brand: "DJI", series: "오즈모", msrp: 149000, est: true },
+  // 게임기 · 핸드헬드
+  switch2:         { brand: "닌텐도", series: "스위치", msrp: 758000 },
+  steamdeck_oled:  { brand: "밸브", series: "스팀덱", msrp: 1298000 },
+  rog_ally:        { brand: "ASUS", series: "ROG", msrp: 899000, est: true },
+  // AI 글래스 · 직구 웨어러블
+  rayban_meta:     { brand: "메타", series: "레이밴·오클리", msrp: 690000, est: true },
+  oakley_meta:     { brand: "메타", series: "레이밴·오클리", msrp: 720000, est: true },
+  even_g2:         { brand: "이븐 리얼리티즈", series: "G2", msrp: 1099000 },
+  xreal:           { brand: "XREAL", series: "XR 글래스", msrp: 650000, est: true },
+  rayneo:          { brand: "RayNeo", series: "스마트글래스", msrp: 590000, est: true }
+};
+
+MODELS.forEach(m => {
+  const e = META[m.id] || {};
+  m.brand = e.brand || m.brand || "기타";
+  m.series = e.series || m.series || "기타";
+  m.msrp = e.msrp || m.msrp || 0;
+  m.msrpEst = !!e.est || !e.msrp;
+  m.subsEligible = !!e.subs;
+});
+
+/* =========================================================
    3) 상태 · 화면
    ========================================================= */
-const CATS = ["전체", "스마트폰", "노트북", "태블릿", "워치·오디오", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블"];
+const CATS = ["스마트폰", "노트북", "태블릿", "워치·오디오", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블", "전체"];
+
+// 시작 화면은 기종 하나(아이폰 듀오)에 맞춰 범주·브랜드·시리즈가 펼쳐진 상태로 시작합니다.
+const DEFAULT_MODEL = MODELS.find(m => m.id === "iphone_duo") || MODELS[0];
 
 let state = {
   step: 1,
-  cat: "전체",
-  modelId: "iphone_duo",
+  cat: DEFAULT_MODEL.cat,
+  brand: DEFAULT_MODEL.brand,
+  series: DEFAULT_MODEL.series,
+  seriesOpen: {},
+  modelId: DEFAULT_MODEL.id,
   customModel: "",
   buy: "unlocked",
   carrier: "mvno",
@@ -1008,21 +1515,168 @@ let state = {
   exp: "none",
   hold: "24",
   care: "cover",
+  subs: "none",
+  subsTerm: "24",
   query: ""
 }
 
 const RISK_LABEL = { damage: "파손·액정", loss: "분실·도난", both: "파손 + 분실 둘 다" };
 const HOLD_LABEL = { 12: "1년 이내 교체", 24: "2년 정도", 36: "3년 이상" };
-const CARE_LABEL = { budget: "보험료 낮은 쪼", cover: "보장 두꺼운 쪼" };;
+const CARE_LABEL = { budget: "보험료 아끼는 쪽", cover: "보장 넓은 쪽" };
 
 const AGE_LABEL = { d30: "30일 이내", d60: "31~60일 이내", over60: "60일 초과" };
-const BUY_LABEL = { unlocked: "자급제", kt: "KT 개통", skt: "SKT 개통", lgu: "LG U+ 개통", overseas: "해외직구" };
+const BUY_BASE = { unlocked: "자급제", cellular: "셀룰러 개통", market: "오픈마켓", kt: "KT 개통", skt: "SKT 개통", lgu: "LG U+ 개통", overseas: "해외직구" };
+// 자급제 구매처는 제조사 브랜드에 따라 다릅니다(기종을 바꾸면 즉시 갱신).
+const FREE_LABEL = {
+  apple: "자급제 · 애플스토어",
+  samsung: "자급제 · 삼성닷컴(삼성스토어)",
+  etc: "자급제(제조사몰·오픈마켓)"
+};
+function brandKey(m) {
+  const b = (m && m.brand) || "";
+  return b === "애플" ? "apple" : b === "삼성" ? "samsung" : "etc";
+}
+// 범주별 구매 경로 성격: phone(항상 회선) / optional(셀룰러 개통일 때만) / none(회선 없음)
+function catKind(cat) {
+  if (cat === "스마트폰") return "phone";
+  if (cat === "태블릿" || cat === "워치·오디오") return "optional";
+  return "none";
+}
+function buyLabel(buy, m) {
+  const mm = m || currentModel();
+  const k = catKind(mm.cat);
+  if (buy === "unlocked") {
+    if (k === "phone") return FREE_LABEL[brandKey(mm)];
+    if (k === "optional") return "자급제(Wi-Fi)";
+    return "제조사 공식몰";
+  }
+  return BUY_BASE[buy] || String(buy || "");
+}
+function carrierShown(m, st) {
+  const k = catKind((m || currentModel()).cat);
+  return k === "phone" || (k === "optional" && st.buy === "cellular");
+}
+// 조건 한 줄: 회선이 의미 없는 범주에서는 회선 표기를 아예 뺍니다.
+function condText(m, st) {
+  const parts = [buyLabel(st.buy, m)];
+  if (carrierShown(m, st)) parts.push(CARRIER_LABEL[st.carrier]);
+  parts.push(AGE_LABEL[st.age]);
+  return parts.join(" · ");
+}
+function buyOptions(m) {
+  const k = catKind(m.cat);
+  if (k === "phone") {
+    return [["unlocked", buyLabel("unlocked", m)], ["kt", "KT 개통"], ["skt", "SKT 개통"], ["lgu", "LG U+ 개통"], ["overseas", "해외직구"]];
+  }
+  if (k === "optional") {
+    return [["unlocked", "자급제(Wi-Fi)"], ["cellular", "셀룰러 개통"], ["overseas", "해외직구"]];
+  }
+  return [["unlocked", "제조사 공식몰"], ["market", "오픈마켓"], ["overseas", "해외직구"]];
+}
+// 범주가 바뀌어 무효가 된 구매 경로·회선은 안전한 기본값으로 되돌립니다.
+function normalizeCond(m) {
+  if (!m) return;
+  const k = catKind(m.cat);
+  const valid = k === "phone" ? ["unlocked", "kt", "skt", "lgu", "overseas"]
+    : k === "optional" ? ["unlocked", "cellular", "overseas"]
+    : ["unlocked", "market", "overseas"];
+  if (valid.indexOf(state.buy) < 0) state.buy = "unlocked";
+  if (k === "none") state.carrier = "none";
+  else if (k === "optional") {
+    if (state.buy !== "cellular") state.carrier = "none";
+    else if (state.carrier === "none") state.carrier = "kt";
+  }
+}
+// 로그 CSV처럼 기종명만 남아 있을 때 브랜드를 되짚습니다.
+function brandByName(name) {
+  const s = String(name || "");
+  if (/아이폰|아이패드|맥북|애플워치|에어팟|Apple|Pencil/.test(s)) return { brand: "애플" };
+  if (/갤럭시/.test(s)) return { brand: "삼성" };
+  return { brand: "" };
+}
 const OVERSEAS_WHY = "해외직구 단말 — 삼성·통신사·카카오페이 상품은 국내 판매 제품(국내 출시 모델)만 가입 대상";
 const CARRIER_LABEL = { mvno: "알뜰폰", kt: "KT", skt: "SKT", lgu: "LG U+", none: "회선 없음 (Wi-Fi 전용)" };
 const NO_LINE_CATS = ["노트북", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블"];
 
+/* =========================================================
+   삼성 AI 구독클럽 — 공식 가입 대상 기기에만 (삼성닷컴 FAQ 2026-12 확인)
+   · 대상: 갤럭시 Z 폴드8 울트라 / 폴드8 / 플립8, 갤럭시 S26 FE
+   · 월 이용료(부가세 포함): 폴드8 계열 1·2년형 9,900 · 3년형 14,500
+                            플립8 8,900 · 11,500 / S26 FE 6,900 · 8,900
+   · 반납 잔존가: 1년형 50% · 2년형 40% · 3년형 25% (Z 플립8은 2년형도 50%)
+   · 1·2년형은 ‘삼성케어플러스 스마트폰 파손+’, 3년형은 분실·파손 36개월
+   · 중도 해지 환불 불가, IMEI 등록은 구매 후 60일 이내,
+     반납은 종료월 포함 2개월 이내 · 민팃 ATM
+   ========================================================= */
+const AI_CLUB = {
+  name: "삼성 AI 구독클럽",
+  termLabel: { 12: "1년형", 24: "2년형", 36: "3년형" },
+  feeByModel: {
+    galaxy_fold8: { 12: 9900, 24: 9900, 36: 14500 },
+    galaxy_flip8: { 12: 8900, 24: 8900, 36: 11500 },
+    galaxy_s26fe: { 12: 6900, 24: 6900, 36: 8900 }
+  },
+  rate: { 12: 0.50, 24: 0.40, 36: 0.25 },
+  rateException: { galaxy_flip8: { 24: 0.50 } },
+  caveat: "가입 대상 기기·요금은 삼성닷컴 FAQ에서 자주 바뀌니 결제 전 확인하세요."
+};
+function aiClubFee(m, term) {
+  const o = AI_CLUB.feeByModel[(m && m.id) || ""];
+  return o ? o[term] : null;
+}
+function aiClubRate(m, term) {
+  const e = AI_CLUB.rateException[(m && m.id) || ""];
+  return (e && e[term]) || AI_CLUB.rate[term] || 0.4;
+}
+// 구입 방식 선택지: 비갤럭시는 숨김, 대상 아닌 갤럭시는 비활성 + 사유
+function subsUi(m) {
+  if (!m || m.cat !== "스마트폰" || m.brand !== "삼성") return "hidden";
+  return m.subsEligible ? "enabled" : "disabled";
+}
+function aiClubPlan(m, st) {
+  const term = Number(st.subsTerm) || 24;
+  const fee = aiClubFee(m, term) || 0;
+  const rate = aiClubRate(m, term);
+  const label = AI_CLUB.termLabel[term] || "2년형";
+  const withLoss = term === 36;
+  return P({
+    name: "삼성 AI 구독클럽 " + label,
+    isSubs: true,
+    subsTerm: term,
+    residualRate: rate,
+    ok: c => !!m.subsEligible && c.subs === "ai_club" && c.buy === "unlocked" && c.age !== "over60",
+    why: !m.subsEligible
+      ? "현재 구독클럽 가입 대상 아님 (대상: Z 폴드8 울트라·폴드8·플립8, S26 FE)"
+      : "삼성닷컴·패밀리몰 자급제 구매 시 신청 대상이며, 이미 쓰던 기기(60일 초과)는 가입할 수 없습니다",
+    price: "월 " + fee.toLocaleString("ko-KR") + "원 (" + label + "·부가세 포함)",
+    ded: "수리비의 25%" + (withLoss ? " · 분실 자기부담 25%" : ""),
+    hit: label + " 구독료 " + won(fee * term) + " + 파손 자기부담 25%",
+    loss: withLoss ? "포함 — 연 1회 · 자기부담 25%" : "미포함 (1·2년형은 파손형만 포함)",
+    note: "약정 종료 뒤 기기를 반납하면 삼성닷컴 기준가의 " + Math.round(rate * 100) + "%를 잔존가로 보장합니다. 파손 보상 횟수 무제한·생활 기스 반납 가능, 반납은 종료월 포함 2개월 이내 민팃 ATM. 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. " + AI_CLUB.caveat,
+    src: SRC.aiClub,
+    url: URLS.aiClub,
+    cta: "삼성닷컴 공식 안내 페이지"
+  });
+}
+// STEP 2에서 고른 구매 방식이 실제로 적용될 때의 기간(개월)
+function monthsOf(st) {
+  return st.subs === "ai_club" ? (Number(st.subsTerm) || 24) : (Number(st.hold) || 24);
+}
+
 function currentModel() { return MODELS.find(m => m.id === state.modelId) || MODELS[0]; }
-function matchedPlans() { const m = currentModel(); return m.plans.filter(p => planOk(p, state)); }
+// 구독(구매 방식)을 고른 대상 기기는 구독 플랜을 후보 목록에 함께 넣습니다.
+function planList(m, st) {
+  const list = m.plans.slice();
+  if (m.subsEligible && st.subs === "ai_club") list.push(aiClubPlan(m, st));
+  return list;
+}
+function plansFor(m, st) { return planList(m, st).filter(p => planOk(p, st)); }
+// 비용 계산에 쓸 수 있는 상품(요금 미공개·출고가 미확인 기기는 제외)
+function optPlans(m, st) {
+  if (!m.msrp) return [];
+  return plansFor(m, st).filter(p => !p.unknown);
+}
+function matchedPlans() { const m = currentModel(); return plansFor(m, state); }
 // 해외직구는 AppleCare+만 가입 가능(활성화 60일 이내), 나머지는 국내 판매 제품 조건
 function planOk(p, c) { if (c.buy === "overseas" && !p.apple) return false; return p.ok(c); }
 function planWhy(p, c) {
@@ -1055,8 +1709,7 @@ function runLookup() {
 function render() {
   const m = currentModel();
   document.getElementById("tab1Label").textContent = state.customModel ? state.customModel : m.name.split(" (")[0];
-  document.getElementById("tab2Label").textContent =
-    `${BUY_LABEL[state.buy]} · ${CARRIER_LABEL[state.carrier]} · ${AGE_LABEL[state.age]}`;
+  document.getElementById("tab2Label").textContent = condText(m, state);
 
   [1, 2, 3, 4].forEach(i => {
     const t = document.getElementById("tab" + i);
@@ -1071,29 +1724,193 @@ function render() {
   else if (state.step === 2) view.innerHTML = renderStep2();
   else if (state.step === 4) view.innerHTML = renderStep4();
   else view.innerHTML = renderStep3();
+  syncHash();
+}
+
+/* ---------------- 기종 탐색 트리: 범주 → 브랜드 → 시리즈 → 기종 ---------------- */
+function uniq2(arr) { return arr.filter((v, i, a) => a.indexOf(v) === i); }
+function modelsOfCat() { return MODELS.filter(x => state.cat === "전체" || x.cat === state.cat); }
+function brandsInCat() { return uniq2(modelsOfCat().map(m => m.brand)); }
+function seriesInBrand() { return uniq2(modelsOfCat().filter(m => m.brand === state.brand).map(m => m.series)); }
+function priceLabel(m) {
+  if (!m.msrp) return "출고가 미확인";
+  return "출고가 약 " + Math.round(m.msrp / 10000).toLocaleString("ko-KR") + "만원" + (m.msrpEst ? " (참고)" : "");
+}
+// 시리즈가 많으면 상위 2개만 펼친 상태로 시작합니다.
+function syncSeriesOpen() {
+  seriesInBrand().forEach((s, i) => { if (!(s in state.seriesOpen)) state.seriesOpen[s] = i < 2; });
+}
+function setCat(c) {
+  state.cat = c;
+  state.query = "";
+  const inCat = MODELS.filter(m => c === "전체" || m.cat === c);
+  const cur = currentModel();
+  const keep = cur && inCat.some(m => m.id === cur.id) ? cur : inCat[0];
+  if (keep) { state.brand = keep.brand; state.series = keep.series; state.modelId = keep.id; state.customModel = ""; }
+  normalizeCond(currentModel());
+  if (!currentModel().subsEligible) state.subs = "none";
+  syncSeriesOpen();
+  render();
+}
+function setBrand(b) {
+  state.brand = b;
+  const list = modelsOfCat().filter(m => m.brand === b);
+  state.series = list[0] ? list[0].series : "";
+  syncSeriesOpen();
+  render();
+}
+function setSeries(s) {
+  state.series = s;
+  state.seriesOpen[s] = true;
+  const list = modelsOfCat().filter(m => m.brand === state.brand && m.series === s);
+  if (list[0]) { state.modelId = list[0].id; state.customModel = ""; }
+  render();
+}
+function toggleSeries(s) { state.seriesOpen[s] = !state.seriesOpen[s]; render(); }
+/* ---------------- URL 해시: #camera/dji/osmo 같은 딥링크로 위치 유지 ---------------- */
+const CAT_SLUG = {
+  "스마트폰": "phone", "노트북": "laptop", "태블릿": "tablet", "워치·오디오": "audio",
+  "카메라·촬영·드론": "camera", "게임기·핸드헬드": "game", "AI 글래스·직구 웨어러블": "glasses", "전체": "all"
+};
+const NAME_SLUG = {
+  "애플": "apple", "삼성": "samsung", "구글": "google", "샤오미": "xiaomi", "레노버": "lenovo",
+  "Microsoft": "microsoft", "소니": "sony", "캐논": "canon", "니콘": "nikon", "후지필름": "fujifilm",
+  "파나소닉": "panasonic", "OM디지털": "om", "라이카": "leica", "고프로": "gopro", "DJI": "dji",
+  "인스타360": "insta360", "닌텐도": "nintendo", "밸브": "valve", "ASUS": "asus", "MSI": "msi",
+  "아야네오": "ayaneo", "보스": "bose", "젠하이저": "sennheiser", "가민": "garmin", "LG": "lg",
+  "HP": "hp", "델": "dell", "기타": "etc", "메타": "meta", "이븐 리얼리티즈": "even", "XREAL": "xreal", "RayNeo": "rayneo",
+  "아이폰": "iphone", "갤럭시 Z": "galaxy-z", "갤럭시 S": "galaxy-s", "갤럭시 A": "galaxy-a",
+  "갤럭시 북": "galaxy-book", "갤럭시 탭 S": "galaxy-tab-s", "갤럭시 탭 A": "galaxy-tab-a",
+  "갤럭시 워치": "galaxy-watch", "갤럭시 버즈": "galaxy-buds", "갤럭시 링": "galaxy-ring",
+  "애플워치": "apple-watch", "에어팟": "airpods", "아이패드": "ipad", "아이패드 프로": "ipad-pro",
+  "아이패드 에어": "ipad-air", "아이패드 미니": "ipad-mini", "아이패드 액세서리": "ipad-accessory",
+  "맥북": "macbook", "맥북 에어": "macbook-air", "맥북 프로": "macbook-pro", "맥북 네오": "macbook-neo",
+  "알파": "alpha", "ZV": "zv", "시네마": "cinema", "EOS R": "eos-r", "파워샷": "powershot",
+  "Z": "z", "쿨픽스": "coolpix", "X": "x", "GFX": "gfx", "LUMIX": "lumix", "OM": "om",
+  "Q": "q", "M": "m", "HERO": "hero", "GO": "go", "에이스": "ace", "오즈모": "osmo", "드론": "drone",
+  "스위치": "switch", "PlayStation": "playstation", "엑스박스": "xbox", "스팀덱": "steamdeck",
+  "ROG": "rog", "리전 고": "legion-go", "클로": "claw", "아야네오": "ayaneo",
+  "픽셀": "pixel", "픽셀 워치": "pixel-watch", "샤오미 17": "xiaomi-17", "샤오미 17T": "xiaomi-17t",
+  "샤오미 15T": "xiaomi-15t", "레드미 노트": "redmi-note", "샤오미 패드": "xiaomi-pad",
+  "씽크패드": "thinkpad", "아이디어패드": "ideapad", "젠북": "zenbook", "스펙터": "spectre", "XPS": "xps",
+  "서피스 프로": "surface-pro", "아이디어 탭": "idea-tab", "리전 탭": "legion-tab", "그램": "gram",
+  "일반 노트북": "laptop-etc", "노이즈캔슬링 헤드폰": "nc-headphone", "노이즈캔슬링 이어폰": "nc-earbud",
+  "QuietComfort": "quietcomfort", "MOMENTUM": "momentum", "포러너": "forerunner", "피닉스": "fenix",
+  "G2": "g2", "XR 글래스": "xr-glasses", "스마트글래스": "smart-glasses", "레이밴·오클리": "rayban-oakley"
+};
+function slugify(name) {
+  const s = String(name == null ? "" : name);
+  return NAME_SLUG[s] || CAT_SLUG[s] || s.toLowerCase().replace(/[^0-9a-z가-힣]+/g, "-").replace(/^-|-$/g, "");
+}
+function nameBySlug(slug, candidates) {
+  const q = String(slug || "").toLowerCase();
+  return candidates.find(c => slugify(c).toLowerCase() === q) || candidates.find(c => c.toLowerCase() === q) || null;
+}
+function currentHash() {
+  try { return (typeof location !== "undefined" && location.hash) ? String(location.hash) : ""; } catch (e) { return ""; }
+}
+function writeHash(h) {
+  try {
+    if (typeof history !== "undefined" && history.replaceState) history.replaceState(null, "", h);
+    else if (typeof location !== "undefined") location.hash = h;
+  } catch (e) { /* file:// 등에서 실패해도 동작에는 영향 없음 */ }
+}
+function syncHash() {
+  const parts = [state.cat, state.brand, state.series, state.customModel || state.modelId].filter(Boolean).map(slugify);
+  const h = "#" + parts.join("/");
+  if (currentHash() !== h) writeHash(h);
+}
+function applyHash() {
+  const raw = currentHash().replace(/^#/, "");
+  if (!raw) return false;
+  const parts = raw.split("/").filter(Boolean);
+  const cat = nameBySlug(parts[0] || "", CATS);
+  if (!cat) return false;
+  state.cat = cat;
+  if (!brandsInCat().length) return false;
+  const brand = parts[1] ? nameBySlug(parts[1], brandsInCat()) : null;
+  if (brand) state.brand = brand;
+  else state.brand = brandsInCat()[0];
+  const series = parts[2] ? nameBySlug(parts[2], seriesInBrand()) : null;
+  if (series) state.series = series;
+  if (!state.series || seriesInBrand().indexOf(state.series) < 0) state.series = seriesInBrand()[0] || "";
+  const tail = parts[3];
+  let found = null;
+  if (tail) {
+    found = MODELS.find(x => slugify(x.id) === tail.toLowerCase()) || MODELS.find(x => x.id === tail) || null;
+    if (found) { state.modelId = found.id; state.cat = found.cat; state.brand = found.brand; state.series = found.series; state.customModel = ""; }
+  }
+  if (!found) {
+    // 해시에 기종이 없으면 그 브랜드·시리즈의 첫 기종으로 맞춥니다.
+    const pool = MODELS.filter(x => x.cat === state.cat && x.brand === state.brand && (!state.series || x.series === state.series));
+    const first = pool[0] || MODELS.filter(x => x.cat === state.cat)[0];
+    if (first) { state.modelId = first.id; state.series = first.series; state.customModel = ""; }
+  }
+  normalizeCond(currentModel());
+  if (!currentModel().subsEligible) state.subs = "none";
+  syncSeriesOpen();
+  return true;
+}
+
+function crumbsHTML() {
+  const m = currentModel();
+  let html = `<button class="crumb" onclick="setCat('${escapeHtml(state.cat)}')">${escapeHtml(state.cat)}</button>`;
+  if (state.brand) html += `<span class="crumb-sep">›</span><button class="crumb" onclick="setBrand('${escapeHtml(state.brand)}')">${escapeHtml(state.brand)}</button>`;
+  if (state.series) html += `<span class="crumb-sep">›</span><button class="crumb" onclick="setSeries('${escapeHtml(state.series)}')">${escapeHtml(state.series)}</button>`;
+  html += `<span class="crumb-sep">›</span><span class="crumb now">${escapeHtml((state.customModel || m.name).split(" (")[0])}</span>`;
+  return `<div class="crumbs">${html}</div>`;
+}
+function modelBtn(item, flat) {
+  return `<button class="model-btn ${state.modelId === item.id && !state.customModel ? "active" : ""}" onclick="selectModel('${item.id}')">
+      <span class="m-name">${escapeHtml(item.name)}</span>
+      <span class="m-sub">${escapeHtml(flat ? item.brand + " · " + item.series : item.sub)}</span>
+      <span class="m-price">${escapeHtml(priceLabel(item))}</span>
+    </button>`;
 }
 
 function renderStep1() {
   const q = state.query.trim().toLowerCase();
-  const list = MODELS.filter(x =>
-    (state.cat === "전체" || x.cat === state.cat) &&
-    (!q || x.name.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q))
-  );
+  const catModels = modelsOfCat();
+  const brands = brandsInCat();
+  if (state.brand && brands.indexOf(state.brand) < 0) state.brand = brands[0] || "";
+  if (!state.brand && brands.length) state.brand = brands[0];
+  syncSeriesOpen();
+  const searchHits = q
+    ? catModels.filter(x => (x.name + " " + x.sub + " " + x.brand + " " + x.series).toLowerCase().includes(q))
+    : null;
+  const panels = seriesInBrand().map(s => {
+    const items = catModels.filter(m => m.brand === state.brand && m.series === s);
+    const open = state.seriesOpen[s] !== false;
+    return `<div class="series-group">
+      <button class="series-head" onclick="toggleSeries('${escapeHtml(s)}')">
+        <span class="series-name">${escapeHtml(s)}</span>
+        <span class="series-n">${items.length}종</span>
+        <span class="series-arrow">${open ? "▾" : "▸"}</span>
+      </button>
+      ${open ? `<div class="model-grid">${items.map(it => modelBtn(it)).join("")}</div>` : ""}
+    </div>`;
+  }).join("");
+
   return `
     <div class="panel">
-      <div class="panel-title">1. 확인하려는 기종을 선택하세요</div>
+      <div class="panel-title">1. 지금 사려는 기종을 고르세요</div>
+      <p class="tiny" style="margin:-4px 0 10px;">구매 전에 기종을 고르면 AI 구독클럽과 단말보험의 예상 비용을 같은 기준으로 비교합니다.</p>
       <div class="cat-tabs">
-        ${CATS.map(c => `<button class="cat-tab ${state.cat === c ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+        ${CATS.map(c => `<button class="cat-tab ${state.cat === c ? "active" : ""}" onclick="setCat('${escapeHtml(c)}')">${c}</button>`).join("")}
       </div>
       <input class="search-box" id="qBox" value="${escapeHtml(state.query)}" oninput="onSearch(this.value)" placeholder="기종명 검색 (예: 듀오, 18 프로, 폴드, 맥북, 아이패드, 드론, 스위치)">
-      <div class="model-grid">
-        ${list.length ? list.map(item => `
-          <button class="model-btn ${state.modelId === item.id && !state.customModel ? "active" : ""}" onclick="selectModel('${item.id}')">
-            <span class="m-name">${escapeHtml(item.name)}</span>
-            <span class="m-sub">${escapeHtml(item.sub)}</span>
-          </button>
-        `).join("") : `<div class="empty">검색 결과가 없습니다. 아래에 기종명을 직접 입력해 주세요.</div>`}
-      </div>
+      ${searchHits ? `
+        <div class="tiny" style="margin-bottom:8px;">'${escapeHtml(state.query)}' 검색 결과 ${searchHits.length}건 · ${escapeHtml(state.cat)} 범주 전체에서 찾았습니다.</div>
+        ${searchHits.length ? `<div class="model-grid">${searchHits.map(it => modelBtn(it, true)).join("")}</div>` : `<div class="empty">검색 결과가 없습니다. 아래에 기종명을 직접 입력해 주세요.</div>`}
+      ` : `
+        ${brands.length ? crumbsHTML() : ""}
+        ${brands.length ? `<div class="chip-row">${brands.map(b => {
+          const n = catModels.filter(m => m.brand === b).length;
+          return `<button class="brand-chip ${state.brand === b ? "active" : ""}" onclick="setBrand('${escapeHtml(b)}')">${escapeHtml(b)}<span class="chip-n">${n}</span></button>`;
+        }).join("")}</div>` : `<div class="empty">현재 등록된 기종이 없습니다.</div>`}
+        ${state.cat === "스마트폰" || state.cat === "전체" ? `<div class="tiny">제3사 기기는 제조사 케어·알뜰폰 파손보험·쿠팡케어 정도만 선택지가 있습니다.</div>` : ""}
+        <div class="series-wrap">${panels || `<div class="empty">준비 중 — 등록된 기종이 없습니다.</div>`}</div>
+      `}
       <div style="margin-top:14px;">
         <div class="q-label">목록에 없는 기종은 직접 입력</div>
         <div class="custom-row">
@@ -1109,33 +1926,65 @@ function renderStep1() {
 }
 
 function renderStep2() {
+  const m = currentModel();
+  const su = subsUi(m);
+  const term = Number(state.subsTerm) || 24;
+  const fee = aiClubFee(m, term);
+  const rate = aiClubRate(m, term);
+  const subsOn = state.subs === "ai_club" && su === "enabled";
   return `
     <div class="panel">
-      <div class="panel-title">2. 기기 구매 및 회선 조건</div>
+      <div class="panel-title">2. ${catKind(m.cat) === "none" ? "기기 구매 조건" : "기기 구매 및 회선 조건"}</div>
+      <div class="q-block">
+        <div class="q-label">구매 방식</div>
+        <div class="pill-row">
+          ${pill("subs", "none", "자급제 단독 구매")}
+          ${su === "hidden" ? "" : (su === "enabled"
+            ? pill("subs", "ai_club", "삼성 AI 구독클럽으로 구매")
+            : `<button class="pill disabled" disabled>삼성 AI 구독클럽 (대상 아님)</button>`)}
+        </div>
+        ${su === "hidden" ? `<div class="tiny">갤럭시 스마트폰 구매 시에만 해당합니다(아이폰·맥·아이패드는 AI 구독클럽 대상이 아님).</div>` : ""}
+        ${su === "disabled" ? `<div class="tiny"><strong>현재 구독클럽 가입 대상 아님.</strong> ${escapeHtml(m.name)}은(는) 삼성닷컴 FAQ의 가입 대상 기기(Z 폴드8 울트라·폴드8·플립8, S26 FE)에 없습니다. 대상 기기를 고르면 이 선택지가 열립니다.</div>` : ""}
+        ${subsOn ? `
+        <div class="subs-box">
+          <div class="subs-head">삼성 AI 구독클럽 · ${AI_CLUB.termLabel[term]}</div>
+          <div class="pill-row" style="margin-top:8px;">
+            ${pill("subsTerm", "12", "1년형")}${pill("subsTerm", "24", "2년형")}${pill("subsTerm", "36", "3년형")}
+          </div>
+          <div class="subs-facts">
+            <div class="subs-fact">월 구독료<b>${won(fee)}</b></div>
+            <div class="subs-fact">반납 잔존가<b>기준가의 ${Math.round(rate * 100)}%</b></div>
+            <div class="subs-fact">파손 보장<b>횟수 무제한 · 25%</b></div>
+            <div class="subs-fact">분실·도난<b>${term === 36 ? "연 1회 포함" : "1·2년형 미포함"}</b></div>
+          </div>
+          <div class="tiny">월 구독료는 부가세 포함이고 기기값은 구매할 때 따로 냅니다. 반납은 종료월 포함 2개월 이내·민팃 ATM, 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. 출고가·잔존가는 참고값이며 삼성닷컴 시세에 따라 달라집니다. ${AI_CLUB.caveat}</div>
+        </div>` : ""}
+      </div>
       <div class="q-block">
         <div class="q-label">구매 경로</div>
         <div class="pill-row">
-          ${pill("buy", "unlocked", "자급제 · 애플스토어")}
-          ${pill("buy", "kt", "KT 개통")}
-          ${pill("buy", "skt", "SKT 개통")}
-          ${pill("buy", "lgu", "LG U+ 개통")}
-          ${pill("buy", "overseas", "해외직구")}
+          ${buyOptions(m).map(o => pill("buy", o[0], o[1])).join("")}
         </div>
-        <div style="font-size:11px;color:var(--muted);margin-top:6px;">해외직구는 AppleCare+만 가입 대상이에요(활성화 60일 이내, 국내에서 유선 가입). 삼성 케어플러스·통신사 단말보험·카카오페이는 제외됩니다.</div>
+        ${catKind(m.cat) === "optional"
+          ? `<div class="tiny">Wi-Fi 모델은 '자급제(Wi-Fi)', 셀룰러 모델은 '셀룰러 개통'을 고르세요. 셀룰러를 고를 때만 회선을 묻습니다.</div>`
+          : `<div class="tiny">해외직구는 AppleCare+만 가입 대상이에요(활성화 60일 이내, 국내에서 유선 가입). 삼성 케어플러스·통신사 단말보험·카카오페이는 제외됩니다.</div>`}
+        ${subsOn ? `<div class="tiny">구독클럽은 삼성닷컴·패밀리몰 <strong>자급제 구매</strong> 시에만 신청할 수 있어 구매 경로를 자급제로 맞춰 두었습니다.</div>` : ""}
       </div>
-      <div class="q-block">
-        <div class="q-label">현재 사용 중인 회선</div>
+      ${carrierShown(m, state) ? `<div class="q-block">
+        <div class="q-label">${catKind(m.cat) === "phone" ? "현재 사용 중인 회선" : "개통할 회선"}</div>
         <div class="pill-row">
-          ${pill("carrier", "none", "회선 없음 (Wi-Fi 전용)")}
+          ${catKind(m.cat) === "phone" ? pill("carrier", "none", "회선 없음 (Wi-Fi 전용)") : ""}
           ${pill("carrier", "mvno", "알뜰폰 (MVNO)")}
           ${pill("carrier", "kt", "KT")}
           ${pill("carrier", "skt", "SKT")}
           ${pill("carrier", "lgu", "LG U+")}
         </div>
-        <div style="font-size:11px;color:var(--muted);margin-top:6px;">노트북·태블릿 Wi-Fi 모델·카메라·게임기처럼 통신 요금제 없이 쓰는 기기는 ‘회선 없음’을 고르세요. 통신사 전용 상품은 자동으로 제외됩니다.</div>
-      </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">${catKind(m.cat) === "phone"
+          ? "통신 요금제 없이 쓰는 기기는 ‘회선 없음’을 고르세요. 통신사 전용 상품은 자동으로 제외됩니다."
+          : "셀룰러 태블릿·워치는 개통한 통신사 기준으로 상품이 달라집니다."}</div>
+      </div>` : ""}
       <div class="q-block">
-        <div class="q-label">구매·개통 후 경과일</div>
+        <div class="q-label">${catKind(m.cat) === "phone" ? "구매·개통 후 경과일" : "구매 후 경과일"}</div>
         <div class="pill-row">
           ${pill("age", "d30", "30일 이내")}
           ${pill("age", "d60", "31~60일 이내")}
@@ -1158,7 +2007,7 @@ function renderStep3() {
         <div class="panel-title">'${name}' 직접 입력 결과</div>
         <p class="sub" style="margin-bottom:10px;">
           이 기종은 등록된 공식 상품표가 없어 자동 대조를 하지 않았습니다. 조회 기록에 익명으로 남겼습니다.
-          아래 공식 페이지에서 기종별 가입 대상·자기부담금을 직접 확인하시고, 필요하면 피클에게 자료 조사를 요청하세요.
+          아래 공식 페이지에서 기종별 가입 대상·자기부담금을 직접 확인하시기 바랍니다.
         </p>
         <div class="res-list">
           <article class="res-card">
@@ -1179,13 +2028,21 @@ function renderStep3() {
   }
 
   const m = currentModel();
-  const matched = m.plans.filter(p => planOk(p, state));
-  const sorted = [...m.plans].sort((a, b) => (planOk(b, state) ? 1 : 0) - (planOk(a, state) ? 1 : 0));
+  const allPlans = planList(m, state);
+  const tabletGuide = (m.cat === "태블릿" && (m.brand === "Microsoft" || m.brand === "레노버"))
+    ? `<div class="legal" style="margin-bottom:10px;">
+        <strong>국내 단말보험 대상이 아닙니다.</strong> 카카오페이손해보험·통신사 단말보험은 국내 출시 스마트폰 기준이라 윈도우·레노버 태블릿은 가입 대상이 아닙니다.
+        제조사 보증 연장(${m.brand === "Microsoft" ? "EHS/EHS+" : "Lenovo ADP·Premium Care"})과 여행자보험 휴대품 특약·카드 구매보호를 검토하세요.
+        KT 365 폰케어 패드 파손은 KT 회선(유심)이 있을 때만 가입할 수 있습니다.
+      </div>` : "";
+  const matched = allPlans.filter(p => planOk(p, state));
+  const sorted = [...allPlans].sort((a, b) => (planOk(b, state) ? 1 : 0) - (planOk(a, state) ? 1 : 0));
 
   return `
+    ${tabletGuide}
     <div class="summary-strip">
       <strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.repair)}<br>
-      <span style="color:var(--muted);">입력 조건: ${BUY_LABEL[state.buy]} · ${CARRIER_LABEL[state.carrier]} · ${AGE_LABEL[state.age]} → 공식 상품표 조건 부합 <strong style="color:var(--accent-ink);">${matched.length}건</strong> / 전체 ${m.plans.length}건</span>
+      <span style="color:var(--muted);">입력 조건: ${condText(m, state)}${state.subs === "ai_club" && m.subsEligible ? " · AI 구독클럽 " + AI_CLUB.termLabel[Number(state.subsTerm)] : ""} → 공식 상품표 조건 부합 <strong style="color:var(--accent-ink);">${matched.length}건</strong> / 전체 ${allPlans.length}건</span>
     </div>
     <div class="res-list">
       ${sorted.map(p => {
@@ -1206,7 +2063,7 @@ function renderStep3() {
             </div>
             <p class="res-note">${escapeHtml(p.note)}${state.buy === "overseas" && p.apple ? " 해외직구도 활성화 60일 이내면 국내에서 유선으로 가입할 수 있습니다(애플 080-333-4000). 리퍼·교환은 국내 모델로 이루어집니다." : ""}</p>
             ${state.buy === "overseas" && p.apple ? `<p class="res-note"><strong>해외직구 안내:</strong> 기기 활성화일부터 60일 이내에 국내에서 전화로 가입(설정 → 일반 → AppleCare 및 보증에서 가능 여부 확인). 수리·리퍼는 국내 모델로 교환될 수 있어요.</p>` : ""}
-            <div class="source-line">${escapeHtml(p.src)}</div>
+            <div class="source-line">${escapeHtml(p.src)} · 확인일 ${escapeHtml(SRC.checked)}</div>
             ${p.url ? `<a class="btn ${ok ? "primary" : ""}" href="${p.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${p.url}')">${escapeHtml(p.cta || "공식 페이지 확인")} ↗</a>` : ""}
           </article>
         `;
@@ -1215,12 +2072,12 @@ function renderStep3() {
     <div class="nav-row" style="margin-top:12px;">
       <button class="btn" onclick="goStep(2)">← 조건 수정</button>
       <button class="btn" onclick="goStep(1)">다른 기종 보기</button>
-      ${matched.length >= 2 ? `<button class="btn primary" onclick="goStep(4)">STEP 4 · 최적 조합 찾기 →</button>` : ""}
+      ${matched.length >= 2 ? `<button class="btn primary" onclick="goStep(4)">STEP 4 · 조건별 예상 비용 →</button>` : ""}
     </div>
   `;
 }
 
-/* ---------------- STEP 4: 조합 최적화 ---------------- */
+/* ---------------- STEP 4: 조합별 예상 비용 ---------------- */
 const PERILS = [
   { key: "screen", label: "전면 화면 파손" },
   { key: "back", label: "후면·카메라 파손" },
@@ -1230,22 +2087,57 @@ const PERILS = [
   { key: "battery", label: "배터리 노화" }
 ];
 const PERIL_KEYS = {
-  screen: ["전면", "화면"], back: ["후면", "카메라", "결정"], inner: ["내부", "힌지"],
-  water: ["침수"], loss: ["분실", "도난"], battery: ["배터리"]
+  screen: ["전면", "화면"], back: ["후면", "카메라", "결정"], inner: ["내부", "힌지", "기타"],
+  water: ["침수", "기타"], loss: ["분실", "도난"], battery: ["배터리"]
 };
 
-// "월 6,900원" → 개월 수 곱, "549,000원 (2년 일시불)" → 보장기간으로 비례 계산
-function costWon(p, months) {
-  const s = p.price || "";
-  let m = s.match(/월\s*[\d,]+\s*~\s*([\d,]+)\s*원/);
-  if (m) return Number(m[1].replace(/,/g, "")) * months;
-  m = s.match(/월\s*([\d,]+)\s*원/);
-  if (m) return Number(m[1].replace(/,/g, "")) * months;
-  const a = s.match(/([\d,]+)\s*원/);
-  if (!a) return null;
-  const base = Number(a[1].replace(/,/g, ""));
-  if (/3년/.test(s)) return Math.round(base * Math.min(months, 36) / 36);
-  return base;
+/* 가격 문자열 → 기간 비용
+   - "/"로 등급 세그먼트를 나누고, 각 세그먼트의 마지막 "숫자+원|만"만 그 등급 요금으로 봅니다.
+     괄호 안(횟수·퍼센트·옵션 설명)은 금액 판정에서 먼저 제거하므로
+     "파손 5,900 / 파손+ 6,900 / 분실·파손 8,900원 (월)"처럼 한 문자열에 등급이 여러 개여도
+     엉뚱한 마지막 숫자를 집지 않습니다.
+   - 등급 선택: st.risk가 loss/both면 분실·플러스·i고급·고급, 아니면 파손(프리미엄 제외), 없으면 첫 세그먼트.
+   - 월 표기가 있으면 × 개월 수, "3년" 일시불은 개월 비례(최대 36개월), 무상·무료는 0원. */
+function priceSegments(price) {
+  const cleaned = String(price || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\[[^\]]*\]/g, " ");
+  // 등급 세그먼트의 금액은 "5,900"처럼 '원'을 생략하고 마지막 세그먼트에만 붙는 경우가 많습니다.
+  // 그래서 세그먼트마다 마지막 숫자 토큰을 금액으로 봅니다(괄호 안 횟수·퍼센트는 이미 제거).
+  const out = [];
+  cleaned.split("/").forEach(raw => {
+    const re = /([\d,]+(?:\.\d+)?)\s*(원|만)?/g;
+    let hit = null, last = null;
+    while ((hit = re.exec(raw)) !== null) last = hit;
+    if (!last) return;
+    let v = Number(last[1].replace(/,/g, ""));
+    if (last[2] === "만") v = Math.round(v * 10000);
+    const label = raw.replace(/[\d,]+(?:\.\d+)?\s*(원|만)?/g, " ").replace(/월/g, " ").replace(/\s+/g, " ").trim();
+    out.push({ label: label, value: v });
+  });
+  return out;
+}
+function pickPriceSegment(segs, st) {
+  if (!segs.length) return null;
+  const lossy = !!(st && (st.risk === "loss" || st.risk === "both"));
+  if (lossy) {
+    const l = segs.find(s => /분실|플러스|i고급|고급/.test(s.label));
+    if (l) return l;
+  }
+  const d = segs.find(s => /파손/.test(s.label) && !/프리미엄/.test(s.label));
+  return d || segs[0];
+}
+function costWon(p, months, st) {
+  const s = String((p && p.price) || "");
+  if (/(^|[^개])월/.test(s)) {
+    const seg = pickPriceSegment(priceSegments(s), st || state);
+    return seg ? seg.value * months : 0;
+  }
+  if (/무상|무료/.test(s)) return 0;
+  const seg = pickPriceSegment(priceSegments(s), st || state);
+  if (!seg) return null;
+  if (/3년/.test(s)) return Math.round(seg.value * Math.min(months, 36) / 36);
+  return seg.value;
 }
 function lossCovered(p) { return !/미포함/.test(p.loss || ""); }
 function won(n) { return n == null ? "-" : Math.round(n).toLocaleString("ko-KR") + "원"; }
@@ -1278,15 +2170,23 @@ function covers(p, peril) {
 }
 function deductibleFor(p, peril, repairCost) {
   const ded = p.ded || "";
-  const pct = ded.match(/(\d+)\s*%/);
-  const segs = ded.split("/").map(s => s.trim()).filter(Boolean);
+  // "최소 3만원" 같은 하한은 고정 금액이 아니라 하한으로 따로 잡습니다(괄호 안 문구에 속지 않도록).
+  const minMatch = ded.match(/최소\s*([\d,.]+)\s*(만|원)?/);
+  let minWon = 0;
+  if (minMatch) {
+    minWon = minMatch[2] === "만" ? Math.round(Number(minMatch[1].replace(/,/g, "")) * 10000)
+      : Number(minMatch[1].replace(/,/g, ""));
+  }
+  const body = ded.replace(/\([^)]*\)/g, " ");
+  const pct = body.match(/(\d+)\s*%/);
+  const segs = body.split("/").map(s => s.trim()).filter(Boolean);
   const keys = PERIL_KEYS[peril] || [];
   let seg = segs.find(s => keys.some(k => s.includes(k)));
   if (!seg) seg = segs[segs.length - 1] || "";
-  const w = toWon(seg);
-  if (w != null) return Math.max(0, w);
-  if (pct) return Math.round(repairCost * Number(pct[1]) / 100);
-  return Math.round(repairCost * 0.3);
+  const w = toWon(seg.replace(/최소[^/]*$/, ""));
+  if (w != null) return Math.max(minWon, w);
+  if (pct) return Math.max(minWon, Math.round(repairCost * Number(pct[1]) / 100));
+  return Math.max(minWon, Math.round(repairCost * 0.3));
 }
 function repairPeril(m, peril) {
   const base = toWon(m.repair) || 400000;
@@ -1297,7 +2197,7 @@ function repairPeril(m, peril) {
 const EXP_P = { none: { damage: 0.12, loss: 0.010 }, once: { damage: 0.30, loss: 0.020 }, twice: { damage: 0.50, loss: 0.045 } };
 function riskProbs(st) {
   const base = EXP_P[st.exp] || EXP_P.none;
-  const f = (Number(st.hold) || 24) / 24;
+  const f = monthsOf(st) / 24;
   const d = Math.min(0.85, base.damage * f);
   const lossMul = st.risk === "loss" || st.risk === "both" ? 1.8 : 0.6;
   return {
@@ -1305,9 +2205,31 @@ function riskProbs(st) {
     loss: Math.min(0.25, base.loss * f * lossMul), battery: 0.12 * f
   };
 }
+// 보유 기간 동안의 기대 사고 횟수 λ (파손/분실). λ = EXP_P[exp] × (개월/24)
+function expectedEvents(st) {
+  const base = EXP_P[st.exp] || EXP_P.none;
+  const f = monthsOf(st) / 24;
+  return { damage: base.damage * f, loss: base.loss * f, f: f };
+}
+// 기대 총비용은 보험료 + (사고 빈도 배수) × 자기부담 기대값 으로 움직입니다.
+// 두 조합의 기대비용이 같아지는 사고 빈도 배수를 구해 '파손 몇 회'로 환산합니다.
+function breakEvenEvents(a, b, st) {
+  const selfA = a.expected - a.premium;
+  const selfB = b.expected - b.premium;
+  const selfDiff = selfA - selfB;
+  const premDiff = a.premium - b.premium;      // >0 이면 A가 비쌈
+  if (!selfDiff || !isFinite(selfDiff)) return null;
+  const k = -premDiff / selfDiff;              // 두 조합의 기대비용이 같아지는 사고 빈도 배수
+  const ev = expectedEvents(st);
+  if (!isFinite(k) || k <= 0) return { dir: "none", damage: null };
+  const damage = k * ev.damage;
+  if (premDiff > 0 && selfDiff < 0) return { dir: "above", damage: damage };   // 사고가 잦아지면 A 유리
+  if (premDiff < 0 && selfDiff > 0) return { dir: "below", damage: damage };   // 사고가 드물면 A 유리
+  return { dir: "none", damage: null };
+}
 function evaluateCombo(list, m, st) {
-  const months = Number(st.hold) || 24;
-  const premium = list.reduce((s, p) => s + (costWon(p, months) || 0), 0);
+  const months = monthsOf(st);
+  const premium = list.reduce((s, p) => s + (costWon(p, months, st) || 0), 0);
   const probs = riskProbs(st);
   let expected = premium, worst = premium;
   const rows = PERILS.map(per => {
@@ -1331,58 +2253,482 @@ function allCombos(arr) {
   }
   return out;
 }
+/* =========================================================
+   STEP 4: 조합별 예상 비용 — 계산 · 타임라인 · 그래프
+   ========================================================= */
 function optimize(m, st) {
-  const plans = m.plans.filter(p => planOk(p, st));
+  const plans = optPlans(m, st);
   const combos = allCombos(plans).map(c => evaluateCombo(c, m, st));
   const none = evaluateCombo([], m, st);
-  const score = x => st.care === "budget" ? x.expected : x.expected + (x.worst - x.premium) * 0.35;
-  // 조합 개수별 최선을 하나씩 뽑아 '1개 / 2개 / 3개' 비교가 되게 함
+  [...combos, none].forEach(c => {
+    c.tl = buildTimeline(c, m, st);
+    c.net = c.tl.total.net;
+  });
+  const score = x => x.net + (st.care === "cover" ? (x.worst - x.premium) * 0.35 : 0);
+  // 조합 개수별로 하나씩 뽑아 '1개 / 2개 / 3개' 비교가 되게 함
   const bySize = {};
   combos.forEach(c => {
     const k = c.list.length;
     if (!bySize[k] || score(c) < score(bySize[k])) bySize[k] = c;
   });
   const picked = Object.keys(bySize).sort((a, b) => Number(a) - Number(b)).map(k => bySize[k]);
-  return { picked, none, plans };
+  picked.sort((a, b) => a.net - b.net);           // 실질 보유 비용 낮은 순
+  const withSub = combos.filter(c => c.list.some(p => p.isSubs)).sort((a, b) => a.net - b.net);
+  const noSub = combos.filter(c => !c.list.some(p => p.isSubs)).sort((a, b) => a.net - b.net);
+  return { picked, none, plans, combos, bestSub: withSub[0] || null, bestNoSub: noSub[0] || null };
 }
+
+// 구독을 고르지 않은 상태에서도 '구독을 골랐다면'을 같은 기준으로 계산해 비교합니다.
+function subsHypo(m, st) {
+  const term = monthsOf(st);
+  const st2 = Object.assign({}, st, { subs: "ai_club", subsTerm: String(term) });
+  const e = evaluateCombo([aiClubPlan(m, st2)], m, st2);
+  e.tl = buildTimeline(e, m, st2);
+  e.net = e.tl.total.net;
+  return e;
+}
+
+/* =========================================================
+   실질 보유 비용 타임라인 — 그래프 데이터의 단일 출처
+   실질비용 = 출고가 + 보험·구독료 누적 − 잔존가 + 예상 수리 자기부담
+
+   가정(화면에도 그대로 표시):
+   · 출고가는 구매 시점에 전액 지출로 봅니다.
+   · 월 요금 상품은 매달, 일시불 상품은 0개월차에 전액 지출로 봅니다.
+   · 예상 수리 자기부담은 보유 기간에 비례해 매달 조금씩 쌓입니다.
+   · 잔존가는 처분(반납·중고 판매) 시점에 한 번만 회수합니다.
+   · 구독을 고르지 않았을 때의 중고 잔존율은 구독 보장률과 같은 궤적
+     (1년 50% · 2년 40% · 3년 25%)을 가정했습니다.
+     → 실제 중고 시세가 이보다 낮으면 구독의 반납 보장이 그만큼 유리해집니다.
+   ========================================================= */
+const RESALE_CURVE = [[0, 1], [6, 0.62], [12, 0.50], [24, 0.40], [36, 0.25]];
+function resaleRateAt(months) {
+  const pts = RESALE_CURVE;
+  if (months <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    if (months <= pts[i][0]) {
+      const a = pts[i - 1], b = pts[i];
+      return a[1] + (b[1] - a[1]) * (months - a[0]) / (b[0] - a[0]);
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+function planCashflow(p, months, st) {
+  const arr = new Array(months + 1).fill(0);
+  if (!p) return arr;
+  const price = String(p.price || "");
+  const total = costWon(p, months, st) || 0;
+  if (/(^|[^개])월/.test(price)) {
+    const per = Math.round(total / Math.max(1, months));
+    for (let i = 1; i <= months; i++) arr[i] = per;
+  } else {
+    arr[0] = total;
+  }
+  return arr;
+}
+function buildTimeline(combo, m, st) {
+  const months = monthsOf(st);
+  const msrp = m.msrp || 0;
+  const list = (combo && combo.list) || [];
+  const subPlan = list.find(p => p.isSubs) || null;
+  const flow = new Array(months + 1).fill(0);
+  list.forEach(p => {
+    const cf = planCashflow(p, months, st);
+    for (let i = 0; i <= months; i++) flow[i] += cf[i];
+  });
+  const premiumTotal = list.reduce((s, p) => s + (costWon(p, months, st) || 0), 0);
+  const expected = combo && typeof combo.expected === "number" ? combo.expected : premiumTotal;
+  const repairTotal = Math.max(0, Math.round(expected - premiumTotal));
+  const residual = subPlan
+    ? Math.round(msrp * aiClubRate(m, months))
+    : Math.round(msrp * resaleRateAt(months));
+  const points = [];
+  let premCum = 0;
+  for (let i = 0; i <= months; i++) {
+    premCum += flow[i];
+    const repair = Math.round(repairTotal * i / months);
+    const spend = msrp + premCum + repair;
+    const rec = i === months ? residual : 0;
+    points.push({ m: i, premium: premCum, repair: repair, spend: spend, residual: rec, net: spend - rec });
+  }
+  const last = points[points.length - 1];
+  return {
+    months: months,
+    msrp: msrp,
+    points: points,
+    subPlan: subPlan,
+    total: { device: msrp, premium: last.premium, repair: last.repair, spend: last.spend, residual: last.residual, net: last.net }
+  };
+}
+// 두 누적 비용선이 교차하는 개월(없으면 null)
+function findCross(a, b) {
+  let prev = null;
+  for (let i = 0; i < a.length && i < b.length; i++) {
+    const d = a[i] - b[i];
+    if (d === 0) continue;                       // 0개월차는 양쪽 모두 출고가라 같음
+    if (prev !== null && ((prev > 0 && d < 0) || (prev < 0 && d > 0))) return i;
+    prev = d;
+  }
+  return null;
+}
+
+/* ---------------- 그래프 (라이브러리 없이 인라인 SVG, 360px 기준) ---------------- */
+function niceStep(v) {
+  const c = [50000, 100000, 200000, 250000, 500000, 1000000, 2000000, 2500000, 5000000, 10000000];
+  for (let i = 0; i < c.length; i++) if (v <= c[i]) return c[i];
+  return c[c.length - 1];
+}
+function fmtMan(w) {
+  if (w == null) return "-";
+  if (Math.abs(w) < 10000) return Math.round(w).toLocaleString("ko-KR") + "원";
+  return Math.round(w / 10000).toLocaleString("ko-KR") + "만";
+}
+function shortName(p) {
+  if (p.isSubs) return "구독클럽";
+  const n = p.name || "";
+  if (/AppleCare/.test(n)) return "AppleCare+";
+  if (/카카오/.test(n)) return "카카오손보";
+  if (/케어플러스/.test(n)) return /After 60/.test(n) ? "케어+60" : "케어플러스";
+  if (/KT/.test(n)) return "KT 폰케어";
+  if (/SKT/.test(n)) return "SKT 올케어";
+  if (/LG U\+/.test(n)) return "U+ 폰안심";
+  if (/Xiaomi Care/.test(n)) return "Xiaomi Care";
+  if (/알뜰폰/.test(n)) return "알뜰폰 보험";
+  if (/카드/.test(n)) return "카드 보호";
+  if (/여행자보험/.test(n)) return "여행자보험";
+  if (/무상|제조사/.test(n)) return "제조사 보증";
+  return n.slice(0, 7);
+}
+function comboLabel(c) {
+  if (!c || !c.list || !c.list.length) return "보험 없음";
+  return c.list.map(shortName).join("+");
+}
+function lineChart(cfg) {
+  const W = 360, H = cfg.h || 190;
+  const padL = 34, padR = 12, padT = 18, padB = 26;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const xMax = cfg.xMax || 36;
+  let yTop = 1;
+  cfg.series.forEach(s => s.points.forEach(p => { if (p.y > yTop) yTop = p.y; }));
+  const step = niceStep(yTop / 4);
+  const yMax = Math.ceil(yTop / step) * step;
+  const X = v => padL + (v / xMax) * plotW;
+  const Y = v => padT + plotH - (v / yMax) * plotH;
+  const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+    const v = yMax * f;
+    return `<line x1="${padL}" x2="${W - padR}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--line);stroke-width:0.8"/>`
+      + `<text x="${padL - 4}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" style="fill:var(--muted);font-size:9px">${f === 0 ? "0" : fmtMan(v)}</text>`;
+  }).join("");
+  const xTicks = [0, 12, 24, 36].filter(v => v <= xMax).map(v =>
+    `<text x="${X(v).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="fill:var(--muted);font-size:9px">${v}개월</text>`).join("");
+  const lines = cfg.series.map(s => {
+    const d = s.points.map((p, i) => (i ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1)).join(" ");
+    const lastP = s.points[s.points.length - 1];
+    const ex = X(lastP.x).toFixed(1);
+    let extra = "";
+    if (typeof s.stepTo === "number") {
+      extra = `<line x1="${ex}" x2="${ex}" y1="${Y(lastP.y).toFixed(1)}" y2="${Y(s.stepTo).toFixed(1)}" style="stroke:${s.color};stroke-width:${s.width || 1.8};stroke-dasharray:3 2"/>`
+        + `<circle cx="${ex}" cy="${Y(s.stepTo).toFixed(1)}" r="2.6" style="fill:${s.color}"/>`;
+    }
+    return `<path d="${d}" fill="none" style="stroke:${s.color};stroke-width:${s.width || 1.8};${s.dash ? "stroke-dasharray:4 3;" : ""}"/>` + extra;
+  }).join("");
+  const marks = (cfg.marks || []).map(mk => {
+    const cx = X(mk.x), cy = Y(mk.y);
+    const lx = Math.min(W - padR - 30, Math.max(padL + 30, cx));
+    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" style="fill:var(--surface);stroke:${mk.color};stroke-width:1.8"/>`
+      + (mk.label ? `<text x="${lx.toFixed(1)}" y="${(cy - 8).toFixed(1)}" text-anchor="middle" style="fill:${mk.color};font-size:9px;font-weight:700">${escapeHtml(mk.label)}</text>` : "");
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${escapeHtml(cfg.aria || "비용 그래프")}">${grid}${xTicks}${lines}${marks}</svg>`;
+}
+function barChart(items) {
+  const W = 360, H = 190;
+  const padL = 30, padR = 8, padT = 20, padB = 46;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxUp = Math.max(1, ...items.map(i => i.premium + i.repair));
+  const maxDown = Math.max(0, ...items.map(i => i.residual));
+  const step = niceStep(Math.max(maxUp, maxDown) / 2.2);
+  const upMax = Math.ceil(maxUp / step) * step;
+  const downMax = maxDown > 0 ? Math.ceil(maxDown / step) * step : 0;
+  const span = upMax + downMax;
+  const Y = v => padT + (upMax - v) / span * plotH;
+  const yZero = Y(0);
+  const slot = plotW / items.length;
+  const barW = Math.min(42, slot * 0.52);
+  const bars = items.map((it, i) => {
+    const cx = padL + slot * (i + 0.5);
+    const x = cx - barW / 2;
+    const yPrem = Y(it.premium);
+    const yUp = Y(it.premium + it.repair);
+    let s = `<rect x="${x.toFixed(1)}" y="${yPrem.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, yZero - yPrem).toFixed(1)}" style="fill:var(--accent-ink);opacity:.85"/>`;
+    s += `<rect x="${x.toFixed(1)}" y="${yUp.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, yPrem - yUp).toFixed(1)}" style="fill:var(--muted);opacity:.7"/>`;
+    if (it.residual > 0) {
+      s += `<rect x="${x.toFixed(1)}" y="${yZero.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, Y(-it.residual) - yZero).toFixed(1)}" style="fill:var(--warn);opacity:.75"/>`;
+    }
+    s += `<text x="${cx.toFixed(1)}" y="${(yUp - 5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font-size:9px;font-weight:700">${fmtMan(it.net)}</text>`;
+    s += `<text x="${cx.toFixed(1)}" y="${H - 26}" text-anchor="middle" style="fill:var(--muted);font-size:9px">${escapeHtml(it.short)}</text>`;
+    return s;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="기간 말 총액 구성">
+    <line x1="${padL}" x2="${W - padR}" y1="${yZero.toFixed(1)}" y2="${yZero.toFixed(1)}" style="stroke:var(--line);stroke-width:0.9"/>
+    ${bars}
+  </svg>`;
+}
+// 상품 하나의 '월 보험료' 표기 (일시불은 1회 납입으로 표시)
+function planMonthlyText(p, months, st) {
+  const total = costWon(p, months, st);
+  if (total == null) return "확인 필요";
+  if (/(^|[^개])월/.test(String(p.price || ""))) return won(Math.round(total / Math.max(1, months)));
+  return total === 0 ? "0원 (제품가 포함)" : won(total) + " (1회)";
+}
+/* 전 상품 목록 표 — 부합하지 않는 상품도 사유와 함께 모두 노출 */
+function allPlansTable(m, st, months) {
+  const list = planList(m, st);
+  const rows = list.map(p => {
+    const ok = planOk(p, st);
+    const why = planWhy(p, st);
+    const covered = PERILS.filter(per => covers(p, per.key)).map(per => per.label).join("·") || "-";
+    return `<tr>
+      <td><b>${escapeHtml(p.name)}</b><div class="src">보장: ${escapeHtml(covered)}<br>${escapeHtml(p.src)} · 확인일 ${escapeHtml(SRC.checked)}</div></td>
+      <td>${escapeHtml(planMonthlyText(p, months, st))}</td>
+      <td>${escapeHtml(p.ded)}</td>
+      <td>${ok ? '<span class="ok">부합</span>' : '<span class="no">제외</span><div class="src">' + escapeHtml(why || "") + "</div>"}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="chart-card">
+    <div class="chart-title">전 상품 목록 (${list.length}건)</div>
+    <div class="chart-sub">조건에 부합하지 않는 상품도 사유와 함께 모두 표시합니다. 특정 상품을 임의로 빼지 않습니다.</div>
+    <table class="all-table">
+      <thead><tr><th class="col-name">상품 · 출처</th><th class="col-fee">보험료</th><th class="col-ded">자기부담</th><th class="col-cond">조건</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+/* 계산식·가정 공개 (값은 코드 상수에서 읽어 표시) */
+function calcDetails(st) {
+  const base = EXP_P[st.exp] || EXP_P.none;
+  const f = (Number(st.hold) || 24) / 24;
+  return `<details class="calc-details">
+    <summary>이 결과는 어떻게 계산했나요 (계산식·가정 공개)</summary>
+    <div class="calc-body">
+      <p><strong>1) 기대 총비용</strong> = 보험료 합계 + Σ(사고 종류별 발생 확률 × 그 사고의 자기부담금). 같은 사고로 보험금을 두 번 받을 수 없으므로 조합 안에서 <em>가장 낮은 자기부담 하나</em>만 씁니다.</p>
+      <p><strong>2) 조합 전수 계산</strong>: 조건에 부합하는 상품 N개의 모든 조합(2^N − 1가지)을 계산해, 조합 개수별로 예상 비용이 가장 낮은 조합을 하나씩 보여 줍니다.</p>
+      <p><strong>3) 사고 확률 가정</strong> (보유 기간 동안 1회 이상, 코드 상수 EXP_P): 경험 없음 → 파손 ${base.damage} · 분실 ${base.loss} / 1회 → 파손 ${EXP_P.once.damage} · 분실 ${EXP_P.once.loss} / 2회 이상 → 파손 ${EXP_P.twice.damage} · 분실 ${EXP_P.twice.loss}. 기간 보정은 ${(Number(st.hold) || 24)}/24 = ${f.toFixed(2)}배입니다.</p>
+      <p><strong>4) 최악 1회 부담</strong> = 보험료 합계 + 가장 큰 사고 1건의 자기부담금(배터리 제외).</p>
+      <p><strong>5) 실질 보유 비용</strong> = 출고가 + 보험·구독료 누적 − 잔존가 + 예상 수리 자기부담. 잔존가는 처분(반납·중고 판매) 시점에 한 번만 반영하고, 구독 미선택 시 중고 잔존율은 구독 보장률과 같은 궤적(${Math.round(resaleRateAt(12) * 100)}%·${Math.round(resaleRateAt(24) * 100)}%·${Math.round(resaleRateAt(36) * 100)}%)을 가정했습니다.</p>
+      <p>확률·수리비·잔존가는 공개 통계와 공식 요금표를 보수적으로 다듬은 가정값이며, 실제 사고·수리·시세와 다를 수 있습니다.</p>
+    </div>
+  </details>`;
+}
+const NOTICE_TEXT = "이 서비스는 보험 모집·중개·대리가 아니며, 가입 신청·상담 연결을 하지 않습니다. 각 사 공식 안내 페이지만 링크하고 제휴 수수료를 받지 않습니다. 표시된 보험료·보장·수리비는 공개 자료 기준 참고값이며, 실제 조건은 각 사 약관과 가입 시점 심사에 따릅니다. 최종 판단과 가입은 이용자 본인의 선택입니다.";
+
 function renderStep4() {
   const m = currentModel();
-  const matched = m.plans.filter(p => planOk(p, state));
-  if (!matched.length) {
-    return `
-      <div class="panel">
-        <div class="panel-title">4. 최적 조합 찾기</div>
-        <p class="res-note">가입 가능한 상품이 없어 비교할 대상이 없습니다. 조건을 바꾸거나 결과부터 보세요.</p>
-        <div class="nav-row"><button class="btn" onclick="goStep(2)">← 조건 수정</button><button class="btn primary" onclick="goStep(3)">결과 보기</button></div>
-      </div>`;
-  }
-  const opt = optimize(m, state);
+  const months = monthsOf(state);
   const probs = riskProbs(state);
+  const subOn = state.subs === "ai_club" && !!m.subsEligible;
+  const matched = plansFor(m, state);
+  const ev = expectedEvents(state);
+
   const qs = `
     <div class="panel">
-      <div class="panel-title">4. 쓰는 방식에 맞춰 최적 조합 고르기</div>
+      <div class="panel-title">4. 조건별 예상 비용 비교</div>
       <div class="q-block">
-        <div class="q-label">지난 3년간 이 종류 기기 사고 경험</div>
+        <div class="q-label">최근 3년간 이 종류 기기에서 사고를 몇 번 겪으셨나요?</div>
         <div class="pill-row">${pill("exp", "none", "없음")}${pill("exp", "once", "1회")}${pill("exp", "twice", "2회 이상")}</div>
+        <div class="tiny">2회 이상이면 다음 기기에서도 사고가 반복될 가능성을 높게 계산합니다.</div>
       </div>
       <div class="q-block">
-        <div class="q-label">가장 걱정되는 사고</div>
+        <div class="q-label">가장 걱정되는 사고는 무엇인가요?</div>
         <div class="pill-row">${pill("risk", "damage", "파손·액정")}${pill("risk", "loss", "분실·도난")}${pill("risk", "both", "둘 다")}</div>
+        <div class="tiny">고른 사고의 발생 확률을 높이고, 그 사고를 보장하는 상품을 우선 반영합니다.</div>
       </div>
       <div class="q-block">
-        <div class="q-label">이 기기를 쓰실 기간</div>
-        <div class="pill-row">${pill("hold", "12", "1년 이내")}${pill("hold", "24", "2년 정도")}${pill("hold", "36", "3년 이상")}</div>
+        <div class="q-label">이 기기를 몇 년 쓰실 계획인가요?</div>
+        ${subOn
+          ? `<div class="tiny">AI 구독클럽 ${AI_CLUB.termLabel[Number(state.subsTerm)]} 약정에 맞춰 ${months}개월로 계산합니다. 기간은 STEP 2 구매 방식에서 바꿀 수 있습니다.</div>`
+          : `<div class="pill-row">${pill("hold", "12", "1년 이내")}${pill("hold", "24", "2년 정도")}${pill("hold", "36", "3년 이상")}</div>
+        <div class="tiny">보험료·구독료를 그 개월 수만큼 쌓아 계산하고, 마지막 달에 잔존가 회수를 반영합니다.</div>`}
       </div>
       <div class="q-block">
-        <div class="q-label">보험료와 보장 중 어느 쪽을 더 보시나요</div>
-        <div class="pill-row">${pill("care", "budget", "보험료 낮은 쪽")}${pill("care", "cover", "보장 두꺼운 쪽")}</div>
+        <div class="q-label">보험료와 보장 중 어느 쪽에 비중을 더 두시나요?</div>
+        <div class="pill-row">${pill("care", "budget", "보험료 아끼는 쪽")}${pill("care", "cover", "보장 넓은 쪽")}</div>
+        <div class="tiny">보장 범위가 넓은 쪽은 자기부담이 낮고 보장 사고 종류가 많은 상품을 우선 계산합니다.</div>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px;">
-        추정 확률: 화면 파손 ${Math.round(probs.screen * 100)}% · 분실 ${Math.round(probs.loss * 100)}% (${opt.picked[0] ? opt.picked[0].months : 24}개월 기준). 숫자는 공개 통계·공식 요금표를 보수적으로 다듬은 참고값입니다.
+      <div class="tiny">
+        기본값은 사고 경험 '없음' · 걱정 사고 '파손·액정' · 기간 '2년 정도' · '보장 넓은 쪽'입니다. 응답에 따라 결과가 달라집니다.<br>
+        기대 사고(현재 입력): 파손 ${ev.damage.toFixed(2)}회 · 분실 ${ev.loss.toFixed(2)}회 — ${months}개월 기준.
       </div>
     </div>`;
 
-  const cards = opt.picked.map((c, idx) => {
+  const head = `
+    <div class="summary-strip">
+      <strong>${escapeHtml(m.name)}</strong> · 출고가 ${m.msrp ? won(m.msrp) + (m.msrpEst ? " (참고값)" : "") : "미확인"}<br>
+      <span style="color:var(--muted);">${condText(m, state)}${subOn ? " · AI 구독클럽 " + AI_CLUB.termLabel[Number(state.subsTerm)] : ""} · ${months}개월 기준<br>
+      기대 사고: 파손 ${expectedEvents(state).damage.toFixed(2)}회 · 분실 ${expectedEvents(state).loss.toFixed(2)}회</span>
+    </div>`;
+
+  const noCalc = (reason) => `${qs}${head}
+    <div class="panel">
+      <div class="panel-title">비용 비교를 할 수 없는 기종입니다</div>
+      <p class="res-note">${escapeHtml(reason)}</p>
+      ${allPlansTable(m, state, months)}
+      <div class="legal" style="margin-top:10px;">${NOTICE_TEXT}</div>
+      <div class="nav-row"><button class="btn" onclick="goStep(2)">← 조건 수정</button><button class="btn primary" onclick="goStep(3)">STEP 3 결과 보기</button></div>
+    </div>`;
+
+  if (!m.msrp) return noCalc("출고가·보험료가 공개되지 않은 기종이라 예상 비용 계산에서 제외했습니다. 아래 전 상품 목록에서 조건과 사유를 확인하세요.");
+  if (!matched.length) return noCalc("입력하신 조건에 부합하는 상품이 없어 비교할 대상이 없습니다. 아래 전 상품 목록에서 사유를 확인하세요.");
+
+  const opt = optimize(m, state);
+  if (!opt.picked.length) return noCalc("계산에 쓸 수 있는 요금 정보가 없습니다. 아래 전 상품 목록을 확인하세요.");
+
+  let subCombo = opt.bestSub;
+  if (!subCombo && m.subsEligible) subCombo = subsHypo(m, state);
+  const insCombo = opt.bestNoSub;
+
+  /* --- 두 정렬 기준: 기대비용 / 최악 1회 부담 --- */
+  const rankPool = opt.picked.concat([opt.none]).filter((c, i, a) => a.indexOf(c) === i);
+  const byExp = rankPool.slice().sort((a, b) => a.expected - b.expected);
+  const byWorst = rankPool.slice().sort((a, b) => a.worst - b.worst);
+  const rankTable = `<div class="chart-card">
+    <div class="chart-title">정렬 기준 두 가지</div>
+    <div class="chart-sub">같은 조합이라도 '평균적으로 얼마'와 '한 번 크게 다칠 때 얼마'가 다릅니다.</div>
+    <table class="cost-table">
+      <thead><tr><th>조합</th><th>기대비용</th><th>최악 1회 부담</th></tr></thead>
+      <tbody>${byExp.map(c => `<tr><td>${escapeHtml(comboLabel(c))}</td><td class="num">${fmtMan(c.expected)} <span style="color:var(--muted)">${byExp.indexOf(c) + 1}위</span></td><td class="num">${fmtMan(c.worst)} <span style="color:var(--muted)">${byWorst.indexOf(c) + 1}위</span></td></tr>`).join("")}</tbody>
+    </table>
+    <div class="tiny">${byExp[0] && byWorst[0] && byExp[0] !== byWorst[0]
+      ? "기대비용은 " + escapeHtml(comboLabel(byExp[0])) + "가, 최악 1회 부담은 " + escapeHtml(comboLabel(byWorst[0])) + "가 낮게 계산됩니다. 사고가 드물면 앞쪽이, 잦으면 뒤쪽이 유리해집니다."
+      : "기대비용 1위와 최악 1회 부담 1위가 같습니다 (" + escapeHtml(comboLabel(byExp[0] || opt.none)) + "). 사고가 잦아질 때 순위가 바뀌는지는 아래 사고 횟수별 표에서 확인할 수 있습니다."}</div>
+  </div>`;
+
+  /* --- 사고 횟수별 기대비용: 경험을 바꾸면 어느 쪽이 낮아지는지 --- */
+  const expCols = [["none", "없음"], ["once", "1회"], ["twice", "2회 이상"]];
+  const watch = [subCombo, insCombo, opt.none].filter(Boolean).filter((c, i, a) => a.indexOf(c) === i);
+  const expTable = `<div class="chart-card">
+    <div class="chart-title">사고 횟수별 기대비용</div>
+    <div class="chart-sub">사고 경험을 바꾸면 기대비용이 이렇게 달라집니다. 굵은 숫자가 그 열에서 가장 낮은 값입니다.</div>
+    <table class="cost-table">
+      <thead><tr><th>조합</th>${expCols.map(x => `<th>${x[1]}</th>`).join("")}</tr></thead>
+      <tbody>${watch.map(c => {
+        const cells = expCols.map(pair => evaluateCombo(c.list, m, Object.assign({}, state, { exp: pair[0] })).expected);
+        const min = Math.min.apply(null, cells);
+        return `<tr><td>${escapeHtml(comboLabel(c))}</td>${cells.map(v => `<td class="num">${v === min ? "<b>" + fmtMan(v) + "</b>" : fmtMan(v)}</td>`).join("")}</tr>`;
+      }).join("")}</tbody>
+    </table>
+    <div class="tiny">기대 사고 횟수 λ = 경험값(없음 파손 ${EXP_P.none.damage} · 1회 ${EXP_P.once.damage} · 2회 ${EXP_P.twice.damage}) × ${months}/24.</div>
+  </div>`;
+
+  /* --- 누적 지출 곡선 (최대 4선) --- */
+  const scen = [];
+  const push = (c, label, color, dash, width) => {
+    if (!c || !c.tl || scen.some(s => s.c === c) || scen.length >= 4) return;
+    scen.push({ c: c, label: label, color: color, dash: dash, width: width });
+  };
+  push(opt.picked[0], "계산 A · " + comboLabel(opt.picked[0]), "var(--accent-ink)", false, 2.4);
+  push(opt.picked[1], "계산 B · " + comboLabel(opt.picked[1]), "var(--accent)", true, 1.8);
+  if (subCombo) push(subCombo, "구독 · " + comboLabel(subCombo), "var(--warn)", false, 2);
+  push(opt.none, "보험 없음", "var(--muted)", true, 1.6);
+  const curveSeries = scen.map(s => ({
+    color: s.color, dash: s.dash, width: s.width,
+    points: s.c.tl.points.map(p => ({ x: p.m, y: p.spend })),
+    stepTo: s.c.tl.points[s.c.tl.points.length - 1].net
+  }));
+  const curve = `<div class="chart-card">
+    <div class="chart-title">누적 지출 곡선</div>
+    <div class="chart-sub">x축 0~36개월 · 출고가 + 보험·구독료 + 예상 수리 자기부담. 오른쪽 수직 낙하는 처분(반납·판매) 시점에 회수하는 잔존가입니다.</div>
+    ${lineChart({ series: curveSeries, xMax: 36, h: 196, aria: "누적 지출 곡선" })}
+    <div class="legend">${scen.map(s => `<span><i class="sw" style="background:${s.color}"></i>${escapeHtml(s.label)}</span>`).join("")}</div>
+  </div>`;
+
+  /* --- 손익분기: 구독 vs 구독 없는 보험 --- */
+  let breakEven = "";
+  let compareCard = "";
+  // 구독이 없는 기종은 '보험 vs 보험 없음'으로 같은 손익분기 그래프를 그립니다.
+  const beA = subCombo || insCombo;
+  const beB = subCombo ? insCombo : opt.none;
+  if (beA && beB) {
+    const netsA = beA.tl.points.map(p => p.net);
+    const netsB = beB.tl.points.map(p => p.net);
+    const cross = findCross(netsA, netsB);
+    const marks = [];
+    if (cross != null) marks.push({ x: cross, y: netsA[cross], color: "var(--bad)", label: cross + "개월차에 역전" });
+    const beSeries = [
+      { color: subCombo ? "var(--warn)" : "var(--accent-ink)", width: 2.2, points: beA.tl.points.map(p => ({ x: p.m, y: p.spend })), stepTo: netsA[netsA.length - 1] },
+      { color: subCombo ? "var(--accent-ink)" : "var(--muted)", width: 2.2, points: beB.tl.points.map(p => ({ x: p.m, y: p.spend })), stepTo: netsB[netsB.length - 1] }
+    ];
+    breakEven = `<div class="chart-card">
+      <div class="chart-title">손익분기 — ${subCombo ? "구독 vs 구독 없는 보험" : "보험 vs 보험 없음"}</div>
+      <div class="chart-sub">두 안의 누적 비용이 교차하는 개월을 표시합니다. 교차가 없으면 기간 내 역전이 없다는 뜻입니다.</div>
+      ${lineChart({ series: beSeries, xMax: 36, h: 186, marks: marks, aria: "손익분기 그래프" })}
+      <div class="legend">
+        <span><i class="sw" style="background:${subCombo ? "var(--warn)" : "var(--accent-ink)"}"></i>${escapeHtml(comboLabel(beA))}</span>
+        <span><i class="sw" style="background:${subCombo ? "var(--accent-ink)" : "var(--muted)"}"></i>${escapeHtml(comboLabel(beB))}</span>
+      </div>
+      <div class="tiny" style="margin-top:6px;font-weight:700;color:var(--ink);">${cross != null ? cross + "개월차에 역전 — 그 전에는 " + escapeHtml(comboLabel(beB)) + " 쪽이, 이후에는 " + escapeHtml(comboLabel(beA)) + " 쪽이 낮게 계산됩니다." : "기간 내 역전 없음 — 한쪽이 계속 낮게 계산됩니다."}</div>
+    </div>`;
+  }
+  if (subCombo && insCombo) {
+    const cross = findCross(subCombo.tl.points.map(p => p.net), insCombo.tl.points.map(p => p.net));
+
+    const diff = subCombo.net - insCombo.net;
+    compareCard = `<article class="res-card">
+      <div class="res-head"><h3 class="res-name">구독 vs 다른 보험 직접 비교</h3><span class="badge">${months}개월</span></div>
+      <div class="kv">
+        <div><div class="kv-k">구독 포함 (${escapeHtml(comboLabel(subCombo))})</div><div class="kv-v">${won(subCombo.net)}</div></div>
+        <div><div class="kv-k">구독 없이 (${escapeHtml(comboLabel(insCombo))})</div><div class="kv-v">${won(insCombo.net)}</div></div>
+        <div><div class="kv-k">차액</div><div class="kv-v">${diff === 0 ? "같음" : (diff < 0 ? "구독 " + won(-diff) + " 낮음" : "구독 " + won(diff) + " 높음")}</div></div>
+        <div><div class="kv-k">교차</div><div class="kv-v">${cross != null ? cross + "개월차" : "기간 내 없음"}</div></div>
+      </div>
+      <p class="res-note">${(() => {
+        const be = breakEvenEvents(subCombo, insCombo, state);
+        if (!be) return "두 안의 자기부담 차이가 없어 사고 횟수로는 순위가 바뀌지 않습니다.";
+        if (be.dir === "none") return "보험료와 자기부담이 모두 낮은 쪽이 한쪽에 있어, 사고 횟수가 늘어도 순위가 바뀌지 않습니다.";
+        if (be.dir === "above") return "보유 기간 중 파손 사고가 " + be.damage.toFixed(1) + "회를 넘으면 " + escapeHtml(comboLabel(subCombo)) + " 쪽이 유리하게 계산됩니다. 현재 예상은 " + ev.damage.toFixed(2) + "회입니다.";
+        return "보유 기간 중 파손 사고가 " + be.damage.toFixed(1) + "회보다 적으면 " + escapeHtml(comboLabel(subCombo)) + " 쪽이 유리하게 계산됩니다. 현재 예상은 " + ev.damage.toFixed(2) + "회입니다.";
+      })()}</p>
+      <p class="res-note"><strong>입력하신 조건에서 이렇게 계산됐습니다.</strong> 구독은 반납 잔존가가 보장되는 대신 약정·반납 조건이 붙고, 일반 보험은 중고 시세를 직접 감수합니다. 보장 범위는 상품별로 다릅니다.</p>
+    </article>`;
+  }
+
+  /* --- 총액 스택 바 --- */
+  const barItems = [];
+  const pushBar = (c, short) => {
+    if (!c || !c.tl || barItems.some(b => b.c === c)) return;
+    barItems.push({ c: c, short: short, premium: c.tl.total.premium, repair: c.tl.total.repair, residual: c.tl.total.residual, net: c.tl.total.net });
+  };
+  pushBar(subCombo, "구독");
+  pushBar(insCombo, "보험만");
+  pushBar(opt.none, "보험없음");
+  const bars = barItems.length ? `<div class="chart-card">
+    <div class="chart-title">기간 말 총액 구성 (${months}개월)</div>
+    <div class="chart-sub">기기값(${won(m.msrp)})은 모든 안에 공통이라 뺐습니다. 위로 쌓인 것이 보험·구독료와 예상 수리 자기부담, 아래로 내려간 것이 잔존가 회수입니다.</div>
+    ${barChart(barItems)}
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent-ink)"></i>보험·구독료</span>
+      <span><i class="sw" style="background:var(--muted)"></i>수리 자기부담</span>
+      <span><i class="sw" style="background:var(--warn)"></i>잔존가 회수</span>
+    </div>
+  </div>` : "";
+
+  /* --- 실질 보유 비용 표 --- */
+  const costRow = (label, c) => c && c.tl ? `<tr><td>${escapeHtml(label)}</td><td class="num">${won(c.tl.total.premium)}</td><td class="num">${won(c.tl.total.repair)}</td><td class="num">${c.tl.total.residual ? "-" + won(c.tl.total.residual) : "0원"}</td><td class="num">${won(c.tl.total.net)}</td></tr>` : "";
+  const costTable = `<div class="chart-card">
+    <div class="chart-title">실질 보유 비용 (${months}개월)</div>
+    <div class="chart-sub">모든 행에 출고가 ${won(m.msrp)}은(는) 공통이라 빼고 적었습니다. 실질비용 = 출고가 + 보험·구독료 − 잔존가 + 예상 수리 자기부담.</div>
+    <table class="cost-table">
+      <thead><tr><th>안</th><th>보험·구독료</th><th>수리 자기부담</th><th>잔존가 회수</th><th>실질비용</th></tr></thead>
+      <tbody>
+        ${costRow("구독 포함", subCombo)}
+        ${costRow("구독 없이", insCombo)}
+        ${costRow("보험 없음", opt.none)}
+      </tbody>
+    </table>
+  </div>`;
+
+  /* --- 계산 결과 카드 (실질비용 낮은 순) --- */
+  const cards = opt.picked.slice(0, 3).map((c, idx) => {
+    const letter = ["A", "B", "C"][idx] || String(idx + 1);
     const names = c.list.map(p => p.name).join(" + ");
     const detail = c.rows.filter(r => r.peril.key !== "battery").map(r => `
       <tr>
@@ -1393,8 +2739,8 @@ function renderStep4() {
     return `
       <article class="res-card ${idx === 0 ? "fit" : ""}">
         <div class="res-head">
-          <h3 class="res-name">추천 ${idx + 1}안 · ${c.list.length === 1 ? "단일 가입" : c.list.length + "개 조합"}</h3>
-          <span class="badge ${idx === 0 ? "ok" : ""}">기대비용 ${won(c.expected)}</span>
+          <h3 class="res-name">계산 결과 ${letter} · ${c.list.length === 1 ? "단일 가입" : c.list.length + "개 조합"}</h3>
+          <span class="badge ${idx === 0 ? "ok" : ""}">실질비용 ${won(c.net)}</span>
         </div>
         <p class="res-note"><strong>${escapeHtml(names)}</strong></p>
         <div class="kv">
@@ -1402,20 +2748,30 @@ function renderStep4() {
           <div><div class="kv-k">기대 총비용</div><div class="kv-v">${won(c.expected)}</div></div>
           <div><div class="kv-k">최악 1회 사고 시 부담</div><div class="kv-v">${won(c.worst)}</div></div>
           <div><div class="kv-k">보험 없이 낼 금액 대비</div><div class="kv-v">${won(c.expected - opt.none.expected)}</div></div>
+          <div><div class="kv-k">실질 보유 비용</div><div class="kv-v">${won(c.net)}</div></div>
+          <div><div class="kv-k">잔존가 회수</div><div class="kv-v">${c.tl.total.residual ? won(c.tl.total.residual) : "0원"}</div></div>
         </div>
         <table class="mini-table">
           <thead><tr><th>사고 종류</th><th>보장</th><th>이 조합의 자기부담</th></tr></thead>
           <tbody>${detail}</tbody>
         </table>
-        <p class="res-note">같은 사고에 대해 보험금을 두 번 받을 수는 없으므로, 이 조합의 값은 각 사고별로 가장 나은 보장 하나로만 계산했습니다.</p>
+        <p class="res-note">같은 사고에 대해 보험금을 두 번 받을 수는 없으므로, 이 조합의 값은 각 사고별로 가장 낮은 자기부담 하나로만 계산했습니다.</p>
       </article>`;
   }).join("");
 
   return `${qs}
+    ${head}
     <div class="summary-strip">
-      <strong>${escapeHtml(m.name)}</strong> · 가입 가능 ${matched.length}건 → 조합 ${(1 << matched.length) - 1}가지 전수 비교<br>
-      <span style="color:var(--muted);">${BUY_LABEL[state.buy]} · ${CARRIER_LABEL[state.carrier]} · ${AGE_LABEL[state.age]} · ${CARE_LABEL[state.care]}</span>
+      가입 조건 부합 ${matched.length}건 → 조합 ${(1 << matched.length) - 1}가지 전수 계산 · ${CARE_LABEL[state.care]}<br>
+      <span style="color:var(--muted);">아래는 입력하신 조건과 선택하신 비중으로 계산한 조합을 실질 보유 비용이 낮은 순으로 보여 줍니다. 보장 범위는 상품별로 다릅니다.</span>
     </div>
+    ${costTable}
+    ${rankTable}
+    ${expTable}
+    ${curve}
+    ${breakEven}
+    ${bars}
+    ${compareCard}
     <div class="res-list">${cards}
       <article class="res-card">
         <div class="res-head"><h3 class="res-name">비교 · 보험 없이 자기부담</h3><span class="badge no">참고</span></div>
@@ -1424,9 +2780,17 @@ function renderStep4() {
           <div><div class="kv-k">기대 총비용</div><div class="kv-v">${won(opt.none.expected)}</div></div>
           <div><div class="kv-k">최악 1회 사고 시 부담</div><div class="kv-v">${won(opt.none.worst)}</div></div>
           <div><div class="kv-k">사고 1회 예상 수리비</div><div class="kv-v">${escapeHtml(m.repair)}</div></div>
+          <div><div class="kv-k">실질 보유 비용</div><div class="kv-v">${won(opt.none.net)}</div></div>
+          <div><div class="kv-k">잔존가 회수(중고 판매 가정)</div><div class="kv-v">${won(opt.none.tl.total.residual)}</div></div>
         </div>
-        <p class="res-note">기대 총비용이 보험 조합보다 크면 보험이 유리하고, 작으면 보험료를 아끼는 쪽이 낫습니다.</p>
+        <p class="res-note">보험 없이 쓰는 쪽의 잔존가는 실제 중고 시세에 따라 달라집니다(가정값과 다를 수 있음).</p>
       </article>
+    </div>
+    ${allPlansTable(m, state, months)}
+    ${calcDetails(state)}
+    <div class="legal">${NOTICE_TEXT}</div>
+    <div class="assume" style="margin-top:10px;">
+      가정: 출고가·잔존가는 참고값이며 삼성닷컴 시세·통신사 공시에 따라 달라집니다. 구독 미선택 시 중고 잔존율은 구독 보장률과 같은 궤적으로 가정했고, 실제 중고 시세가 더 낮으면 구독 반납 보장이 그만큼 유리해집니다. 자료가 바뀌면 갱신합니다.
     </div>
     <div class="nav-row">
       <button class="btn" onclick="goStep(3)">← 결과 목록</button>
@@ -1454,16 +2818,23 @@ function pill(key, val, label) {
 function setCond(key, val) {
   state[key] = val;
   if (key === "buy" && (val === "kt" || val === "skt" || val === "lgu")) state.carrier = val;
+  // 구독클럽은 자급제 구매에서만 신청할 수 있습니다.
+  if (key === "buy" && val !== "unlocked") state.subs = "none";
+  if (key === "subs" && val === "ai_club") { state.buy = "unlocked"; state.hold = state.subsTerm; }
+  if (key === "subsTerm" && state.subs === "ai_club") state.hold = val;
+  if (key === "hold" && state.subs === "ai_club") state.subsTerm = val;
+  if (key === "buy" || key === "carrier") normalizeCond(currentModel());
   render();
 }
 function selectModel(id) {
   state.modelId = id;
   state.customModel = "";
   const m = MODELS.find(x => x.id === id);
-  if (m && NO_LINE_CATS.indexOf(m.cat) >= 0) state.carrier = "none";
+  normalizeCond(m);
+  if (m && !m.subsEligible) state.subs = "none";     // 구독 대상 기기가 아니면 구독 선택 해제
+  if (m) { state.cat = m.cat; state.brand = m.brand; state.series = m.series; syncSeriesOpen(); }
   render();
 }
-function setCat(c) { state.cat = c; render(); }
 function onSearch(v) {
   state.query = v; render();
   const b = document.getElementById("qBox");
@@ -1507,6 +2878,7 @@ function logQuery(entry) {
     type: entry.type,
     model: entry.model,
     buy: state.buy,
+    buyText: buyLabel(state.buy, currentModel()),
     carrier: state.carrier,
     age: state.age,
     matchedCount: entry.matchedCount,
@@ -1521,17 +2893,19 @@ function logQuery(entry) {
     localStorage.setItem(LOG_KEY, JSON.stringify(logs));
   } catch (e) { /* 저장 공간 부족 등은 무시 */ }
 
-  // 2) 웹훅이 설정되어 있으면 구글시트로 전송 (응답은 읽지 않음)
+  // 2) 서버 전송 — 개인정보 처리방침이 마련될 때까지 사용하지 않습니다.
+  //    ⚠ 아래 블록은 개인정보 처리방침 없이는 절대 켜지 마세요.
+  //    (조회 기록은 이 브라우저 localStorage 에만 남깁니다.)
+  /*
   if (WEBHOOK_URL) {
-    try {
-      fetch(WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify(record)
-      }).catch(() => {});
-    } catch (e) { /* 네트워크 실패는 조회를 막지 않음 */ }
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(record)
+    }).catch(function () {});
   }
+  */
 
   renderLogs();
 }
@@ -1573,7 +2947,7 @@ function downloadCsv() {
   logs.forEach(l => {
     lines.push([
       l.timestamp, l.type === "custom" ? "직접입력" : "조건대조", l.model,
-      BUY_LABEL[l.buy] || l.buy, CARRIER_LABEL[l.carrier] || l.carrier,
+      l.buyText || buyLabel(l.buy, brandByName(l.model)), CARRIER_LABEL[l.carrier] || l.carrier,
       AGE_LABEL[l.age] || l.age, l.matchedCount, l.note
     ].map(csvCell).join(","));
   });
@@ -1586,8 +2960,14 @@ function downloadCsv() {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
+applyHash();
 render();
 renderLogs();
+try {
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("hashchange", function () { applyHash(); render(); });
+  }
+} catch (e) { /* 해시 복원 실패는 무시 */ }
 </script>
 </body>
 </html>
