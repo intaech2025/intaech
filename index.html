@@ -302,6 +302,7 @@ function P(o) {
 // AppleCare+ (iPhone/iPad/Watch/AirPods): 구입 후 60일 이내
 function acApple(name, price, ded, hit, note, srcKey, lossNote) {
   return P({
+    apple: true,
     name,
     ok: c => c.age !== "over60",
     why: "제품 구입 후 60일 초과 — 애플 공식 가입 기한 경과",
@@ -998,12 +999,19 @@ let state = {
 };
 
 const AGE_LABEL = { d30: "30일 이내", d60: "31~60일 이내", over60: "60일 초과" };
-const BUY_LABEL = { unlocked: "자급제", kt: "KT 개통", skt: "SKT 개통", lgu: "LG U+ 개통" };
+const BUY_LABEL = { unlocked: "자급제", kt: "KT 개통", skt: "SKT 개통", lgu: "LG U+ 개통", overseas: "해외직구" };
+const OVERSEAS_WHY = "해외직구 단말 — 삼성·통신사·카카오페이 상품은 국내 판매 제품(국내 출시 모델)만 가입 대상";
 const CARRIER_LABEL = { mvno: "알뜰폰", kt: "KT", skt: "SKT", lgu: "LG U+", none: "회선 없음 (Wi-Fi 전용)" };
 const NO_LINE_CATS = ["노트북", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블"];
 
 function currentModel() { return MODELS.find(m => m.id === state.modelId) || MODELS[0]; }
-function matchedPlans() { const m = currentModel(); return m.plans.filter(p => p.ok(state)); }
+function matchedPlans() { const m = currentModel(); return m.plans.filter(p => planOk(p, state)); }
+// 해외직구는 AppleCare+만 가입 가능(활성화 60일 이내), 나머지는 국내 판매 제품 조건
+function planOk(p, c) { if (c.buy === "overseas" && !p.apple) return false; return p.ok(c); }
+function planWhy(p, c) {
+  if (c.buy === "overseas" && !p.apple) return OVERSEAS_WHY;
+  return p.why;
+}
 
 function goStep(n) {
   if (n === 3) {
@@ -1091,7 +1099,9 @@ function renderStep2() {
           ${pill("buy", "kt", "KT 개통")}
           ${pill("buy", "skt", "SKT 개통")}
           ${pill("buy", "lgu", "LG U+ 개통")}
+          ${pill("buy", "overseas", "해외직구")}
         </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">해외직구는 AppleCare+만 가입 대상이에요(활성화 60일 이내, 국내에서 유선 가입). 삼성 케어플러스·통신사 단말보험·카카오페이는 제외됩니다.</div>
       </div>
       <div class="q-block">
         <div class="q-label">현재 사용 중인 회선</div>
@@ -1149,8 +1159,8 @@ function renderStep3() {
   }
 
   const m = currentModel();
-  const matched = m.plans.filter(p => p.ok(state));
-  const sorted = [...m.plans].sort((a, b) => (b.ok(state) ? 1 : 0) - (a.ok(state) ? 1 : 0));
+  const matched = m.plans.filter(p => planOk(p, state));
+  const sorted = [...m.plans].sort((a, b) => (planOk(b, state) ? 1 : 0) - (planOk(a, state) ? 1 : 0));
 
   return `
     <div class="summary-strip">
@@ -1159,21 +1169,23 @@ function renderStep3() {
     </div>
     <div class="res-list">
       ${sorted.map(p => {
-        const ok = p.ok(state);
+        const ok = planOk(p, state);
+        const why = planWhy(p, state);
         return `
           <article class="res-card ${ok ? "fit" : "disabled"}">
             <div class="res-head">
               <h3 class="res-name">${escapeHtml(p.name)}</h3>
               <span class="badge ${ok ? "ok" : "no"}">${ok ? "조건 부합" : "제외/불가"}</span>
             </div>
-            ${!ok && p.why ? `<p class="res-note" style="color:var(--bad);"><strong>제외 사유:</strong> ${escapeHtml(p.why)}</p>` : ""}
+            ${!ok && why ? `<p class="res-note" style="color:var(--bad);"><strong>제외 사유:</strong> ${escapeHtml(why)}</p>` : ""}
             <div class="kv">
               <div><div class="kv-k">공식 요금</div><div class="kv-v">${escapeHtml(p.price)}</div></div>
               <div><div class="kv-k">파손 1회 참고 총부담</div><div class="kv-v">${escapeHtml(p.hit)}</div></div>
               <div><div class="kv-k">자기부담금</div><div class="kv-v">${escapeHtml(p.ded)}</div></div>
               <div><div class="kv-k">분실·도난</div><div class="kv-v">${escapeHtml(p.loss)}</div></div>
             </div>
-            <p class="res-note">${escapeHtml(p.note)}</p>
+            <p class="res-note">${escapeHtml(p.note)}${state.buy === "overseas" && p.apple ? " 해외직구도 활성화 60일 이내면 국내에서 유선으로 가입할 수 있습니다(애플 080-333-4000). 리퍼·교환은 국내 모델로 이루어집니다." : ""}</p>
+            ${state.buy === "overseas" && p.apple ? `<p class="res-note"><strong>해외직구 안내:</strong> 기기 활성화일부터 60일 이내에 국내에서 전화로 가입(설정 → 일반 → AppleCare 및 보증에서 가능 여부 확인). 수리·리퍼는 국내 모델로 교환될 수 있어요.</p>` : ""}
             <div class="source-line">${escapeHtml(p.src)}</div>
             ${p.url ? `<a class="btn ${ok ? "primary" : ""}" href="${p.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${p.url}')">${escapeHtml(p.cta || "공식 페이지 확인")} ↗</a>` : ""}
           </article>
@@ -1206,7 +1218,7 @@ function pill(key, val, label) {
 }
 function setCond(key, val) {
   state[key] = val;
-  if (key === "buy" && val !== "unlocked") state.carrier = val;
+  if (key === "buy" && (val === "kt" || val === "skt" || val === "lgu")) state.carrier = val;
   render();
 }
 function selectModel(id) {
