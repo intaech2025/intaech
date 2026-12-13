@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IT 기기 케어·보험 조건 대조표 | 공식 상품표 기반 정보 안내</title>
+<meta name="description" content="스마트폰·노트북·태블릿·워치·카메라·드론·게임기·AI글래스까지, 자급제·통신사·알뜰폰 조건에 따라 가입 가능한 기기 케어 및 단말보험 공식 상품표 정보를 대조해 보세요.">
+<meta property="og:title" content="IT 기기 케어·보험 조건 대조표">
+<meta property="og:description" content="기종별 공식 수리비와 가입 가능 조건, 자기부담금을 공식 상품표 기준으로 정리했습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #edf1f6;
+    --ink: #111827;
+    --muted: #586272;
+    --line: #dce2eb;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --accent-ink: #0a4f49;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --bad: #b91c1c;
+    --bad-soft: #fee2e2;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f14;
+      --surface: #141a22;
+      --surface-2: #1c2430;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #273140;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --accent-ink: #99f6e4;
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+  body { padding-bottom: 40px; line-height: 1.55; }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 14px 14px 0; }
+
+  .notice-top {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 12px; font-size: 12px; color: var(--muted); margin-bottom: 12px;
+  }
+  .notice-top strong { color: var(--ink); }
+
+  header {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; margin-bottom: 12px;
+  }
+  .kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+  h1 { font-size: 20px; margin: 4px 0; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .step-tab {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 10px; text-align: left; cursor: pointer; font-family: inherit; color: var(--muted);
+  }
+  .step-tab.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+  .step-tab.done { border-color: var(--accent); color: var(--ink); }
+  .step-num { font-family: var(--mono); font-size: 11px; font-weight: 700; display: block; }
+  .step-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; margin-bottom: 12px;
+  }
+  .panel-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+
+  .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+  .cat-tabs::-webkit-scrollbar { display: none; }
+  .cat-tab {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+    border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; white-space: nowrap; flex: 0 0 auto;
+  }
+  .cat-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .cat-tab.active { color: #082f2c; } }
+
+  .search-box, .custom-box {
+    width: 100%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; margin-bottom: 10px;
+  }
+  .custom-row { display: flex; gap: 8px; margin-top: 4px; }
+  .custom-row .custom-box { margin-bottom: 0; }
+
+  .model-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 640px) { .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .model-btn {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 12px; padding: 10px 11px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .model-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 0 0 1px var(--accent); }
+  .m-name { font-size: 13px; font-weight: 700; display: block; }
+  .m-sub { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+  .empty { font-size: 12px; color: var(--muted); padding: 14px 2px; }
+
+  .q-block { margin-bottom: 14px; }
+  .q-block:last-child { margin-bottom: 0; }
+  .q-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .pill.active { color: #082f2c; } }
+
+  .nav-row { display: flex; gap: 8px; margin-top: 14px; }
+  .btn {
+    flex: 1; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 10px; padding: 11px 12px; font-size: 13px; font-weight: 700;
+    cursor: pointer; text-align: center; text-decoration: none; font-family: inherit; display: inline-block;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #082f2c; } }
+
+  .summary-strip {
+    background: var(--surface-2); border-radius: 12px; padding: 11px 13px; margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .res-list { display: grid; gap: 10px; }
+  .res-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .res-card.fit { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .res-card.disabled { opacity: 0.66; }
+  .res-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .res-name { font-size: 15px; font-weight: 700; margin: 0; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .badge.ok { background: var(--accent-soft); color: var(--accent-ink); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.no { background: var(--bad-soft); color: var(--bad); }
+
+  .kv {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    background: var(--surface-2); border-radius: 10px; padding: 10px;
+  }
+  .kv-k { font-size: 11px; color: var(--muted); }
+  .kv-v { font-size: 12px; font-weight: 700; font-family: var(--mono); }
+
+  .res-note { font-size: 12px; color: var(--muted); margin: 0; }
+  .res-note strong { color: var(--ink); }
+  .source-line { font-size: 11px; color: var(--muted); }
+
+  footer {
+    margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; font-size: 12px; color: var(--muted);
+  }
+  footer strong { color: var(--ink); }
+  footer a { color: var(--accent); }
+
+  /* 로그 패널 */
+  .log-panel {
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; font-size: 12px; color: var(--muted);
+  }
+  .log-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .log-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .log-stats { display: flex; gap: 6px; flex-wrap: wrap; }
+  .log-stat { background: var(--surface-2); border-radius: 8px; padding: 6px 9px; font-size: 11px; }
+  .log-stat b { font-family: var(--mono); color: var(--ink); font-size: 12px; }
+  .log-list { margin: 8px 0 0; padding: 0; list-style: none; }
+  .log-list li { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+  .log-list li:last-child { border-bottom: 0; }
+  .log-list .t { font-family: var(--mono); color: var(--muted); margin-right: 6px; }
+  .mini-btn {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="notice-top">
+    <strong>정보 제공 안내</strong> · 본 페이지는 보험 모집·중개·청약 대리가 아니며, 각 사 공식 공개 상품표와 약관 조건을 기종별로 대조해 보여주는 참고용 도구입니다.
+  </div>
+
+  <header>
+    <div class="kicker">DEVICE CARE SPEC CHECKER · 2026.12</div>
+    <h1>IT 기기 케어·보험 조건 대조표</h1>
+    <p class="sub">기종과 구매 경로를 고르면 공식 상품표 기준으로 가입 가능 여부와 예상 부담액을 대조해 드립니다.</p>
+  </header>
+
+  <div class="stepper">
+    <button class="step-tab" id="tab1" onclick="goStep(1)">
+      <span class="step-num">STEP 1</span>
+      <span class="step-name" id="tab1Label">기종 선택</span>
+    </button>
+    <button class="step-tab" id="tab2" onclick="goStep(2)">
+      <span class="step-num">STEP 2</span>
+      <span class="step-name" id="tab2Label">조건 입력</span>
+    </button>
+    <button class="step-tab" id="tab3" onclick="goStep(3)">
+      <span class="step-num">STEP 3</span>
+      <span class="step-name">조건 대조 결과</span>
+    </button>
+  </div>
+
+  <div id="stepView"></div>
+
+  <div class="log-panel">
+    <div class="log-head">
+      <span class="log-title">조회 기록 (익명 · 이 브라우저)</span>
+      <button class="mini-btn" onclick="downloadCsv()">로그 CSV 다운로드</button>
+    </div>
+    <div class="log-stats" id="logStats"></div>
+    <ul class="log-list" id="logList"></ul>
+  </div>
+
+  <footer>
+    <strong>면책 및 이용 고지</strong><br>
+    • 본 서비스는 개인정보(전화번호, IMEI, 주민등록번호 등)를 수집하지 않으며, 특정 보험 상품 가입을 권유하거나 알선하지 않습니다. 조회 기록에는 기종·구매경로·회선·경과일만 익명으로 남습니다.<br>
+    • 표기된 요금·자기부담금·모집 기한은 각 제조사·통신사·보험사 공식 공개 자료(2026년 10~12월 확인)를 바탕으로 정리했으나, 정책 변경에 따라 달라질 수 있습니다.<br>
+    • 실제 가입 가능 여부와 최종 약관은 반드시 각 카드의 공식 사이트 링크에서 직접 확인하시기 바랍니다. 본 페이지는 공식 상품표 기준 조건 대조 정보만 제공합니다.
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   1) 로그 전송 설정
+   - Apps Script 웹앱 배포 후 아래 WEBHOOK_URL 에 /exec 주소를 넣으면
+     STEP 3 조회 때마다 구글시트 '조회_입력_로그DB' 탭에 1행씩 쌓입니다.
+   - 비워 두어도 이 브라우저(localStorage)에 익명 기록이 남고 CSV로 내려받을 수 있습니다.
+   ========================================================= */
+const WEBHOOK_URL = ""; // 예: "https://script.google.com/macros/s/AKfycb.../exec"
+
+const LOG_KEY = "di_query_logs";
+const LOG_LIMIT = 500;
+
+/* =========================================================
+   2) 데이터 — 공식 상품표 기준 (2026-10 ~ 2026-12 확인)
+   ========================================================= */
+const SRC = {
+  apple: "출처: Apple 대한민국 AppleCare+ 가격표·AIG 모바일기기보험 상품설명서 (2026-10-28판)",
+  appleMac: "출처: Apple 대한민국 Mac AppleCare+ 가격표 (2026-10)",
+  samsung: "출처: 삼성닷컴 삼성 케어플러스 이용 요금표 (2026-10-02~)",
+  kt18: "출처: KT 휴대폰보험 보상센터 폰케어 i18 상품표 (2026-09-18~12-31)",
+  kt365: "출처: KT닷컴 365 폰케어 상품 안내 (ItemCode 1604)",
+  skt: "출처: SKT T world T 올케어+6 부가서비스 안내",
+  lgu: "출처: LG유플러스 폰안심패스 상품 안내",
+  kakao: "출처: 카카오페이손해보험 휴대폰보험 상품요약서·공시 (2026-10)",
+  dji: "출처: DJI 스토어 코리아 Care Refresh 서비스·교체비용표 (2026-12)",
+  sony: "출처: 소니코리아 정품 안내 (sony.co.kr/scs)",
+  canon: "출처: 캐논코리아 정품등록 혜택·제품별 보증기간 안내",
+  ss: "출처: 삼성카드 쇼핑케어 구매물품 손실보상 안내",
+  fss: "출처: 금융감독원 여행자보험 분쟁조정 사례 (2026-07-13)",
+  nintendo: "출처: 한국닌텐도 수리 서비스·보증 규정",
+  gram: "출처: LG전자 요금/보증 안내 · 그램케어 판매처 고지",
+  asus: "출처: ASUS 공식 제품·보증 안내"
+};
+
+const URLS = {
+  apple: "https://www.apple.com/kr/applecare/",
+  kt18: "https://www.ktphoneins.com/product/36",
+  kt365: "https://product.kt.com/wDic/productDetail.do?ItemCode=1604",
+  skt: "https://www.tworld.co.kr",
+  lgu: "https://www.lguplus.com",
+  samsung: "https://www.samsung.com/sec/samsung-care-plus/",
+  kakao: "https://kakaopayinscorp.co.kr",
+  dji: "https://store.dji.com/kr/list/service",
+  sony: "https://www.sony.co.kr/scs/handler/SCSWarranty-Start",
+  canon: "https://svc.kr.canon/support/regist/registBenefitInfo",
+  ss: "https://my.vpay.co.kr/shopcare/sscard/plus/jsp/insGoods.html",
+  nintendo: "https://support.nintendo.com/kr/",
+  gram: "https://www.lge.co.kr/category/care-solutions/notebook",
+  asus: "https://kr.asus.com",
+  meta: "https://www.meta.com/kr/",
+  even: "https://www.evenrealities.com",
+  xreal: "https://www.xreal.com/kr",
+  samsungPhone: "https://www.samsung.com/sec/smartphones/",
+  fss: "https://www.fss.or.kr"
+};
+
+/* --- 상품 카드 생성 헬퍼 --------------------------------- */
+function P(o) {
+  return Object.assign({
+    ok: () => true,
+    why: "",
+    hit: "-",
+    loss: "-",
+    url: "",
+    cta: ""
+  }, o);
+}
+
+// AppleCare+ (iPhone/iPad/Watch/AirPods): 구입 후 60일 이내
+function acApple(name, price, ded, hit, note, srcKey, lossNote) {
+  return P({
+    name,
+    ok: c => c.age !== "over60",
+    why: "제품 구입 후 60일 초과 — 애플 공식 가입 기한 경과",
+    price,
+    ded,
+    hit,
+    loss: lossNote || "미포함 (한국 AppleCare+ 도난·분실 미보장)",
+    note,
+    src: SRC[srcKey || "apple"],
+    url: URLS.apple,
+    cta: "Apple 공식 페이지 확인"
+  });
+}
+
+// 삼성 케어플러스 — 스마트폰 등급별
+const GALAXY_GRADE = {
+  fold: { label: "폴드", price: "파손 9,900 / 파손+ 11,800 / 분실·파손 14,500 / 프리미엄 16,900 / 프리미엄+ 19,900원 (월)", ded: "파손 30% (프리미엄 20%·프리미엄+ 15%) 최소 3만 / 분실 출고가 30%" },
+  flip: { label: "플립", price: "파손 8,900 / 파손+ 9,800 / 분실·파손 11,500 / 프리미엄 13,600 / 프리미엄+ 15,900원 (월)", ded: "파손 30% (프리미엄 20%·프리미엄+ 15%) 최소 3만 / 분실 출고가 30%" },
+  s:    { label: "갤럭시 S", price: "파손 5,900 / 파손+ 6,900 / 분실·파손 8,900 / 프리미엄 10,400 / 프리미엄+ 12,900원 (월)", ded: "파손 25% (프리미엄 15%·프리미엄+ 10%) 최소 3만 / 분실 출고가 25%" },
+  a:    { label: "갤럭시 A", price: "파손 4,500 / 파손+ 5,000 / 분실·파손 6,000 / 프리미엄 7,900 / 프리미엄+ 9,500원 (월)", ded: "파손 25% (최소 3만) / 분실 출고가 25%" }
+};
+
+function samsungPhone(grade, note) {
+  const g = GALAXY_GRADE[grade];
+  return [
+    P({
+      name: "삼성 케어플러스 (" + g.label + " 등급)",
+      ok: c => c.age !== "over60",
+      why: "최초 사용일 포함 60일 초과 — 일반 가입 불가 ('파손+ After 60'만 검토)",
+      price: g.price,
+      ded: g.ded,
+      hit: "파손 1회 시 수리비의 25~30% (최소 3만원)",
+      loss: "프리미엄 계열 365일당 1회 (최대 5회) · 분실/파손 4회",
+      note: note,
+      src: SRC.samsung,
+      url: URLS.samsung,
+      cta: "삼성 케어플러스 요금표"
+    }),
+    P({
+      name: "삼성 케어플러스 파손+ After 60",
+      ok: c => c.age === "over60",
+      why: "60일 이내 구입 기기는 일반 상품이 더 유리 (After 60은 유지 24개월·파손 2회)",
+      price: { fold: "월 11,800원", flip: "월 9,800원", s: "월 6,900원", a: "월 5,000원" }[grade],
+      ded: "파손 " + (grade === "fold" || grade === "flip" ? "35%" : "30%") + " (최소 3만원)",
+      hit: "2회까지 보장 · 가입 후 7일 면책",
+      loss: "없음",
+      note: "가입 가능 상한은 삼성 고객센터(1566-4590) 확인 필요. 인증중고폰은 분실 보장 제외.",
+      src: SRC.samsung,
+      url: URLS.samsung,
+      cta: "삼성 케어플러스 요금표"
+    })
+  ];
+}
+
+function ktPhone18(note) {
+  return P({
+    name: "KT 폰케어 i18 (파손 / 플러스)",
+    ok: c => c.carrier === "kt" && c.age !== "over60",
+    why: "KT 회선 개통·등록 + 60일 이내 조건 필요 (모집 2026-09-18~12-31)",
+    price: "파손 월 7,000원 / 플러스 월 11,000원 (보험료+서비스료)",
+    ded: "전면·후면 4만 / 기타(리퍼) 12만 / 분실 40만",
+    hit: "2년 약 20.8만원 (파손·화면 1회)",
+    loss: "플러스형 포함 (분실·도난 40만)",
+    note: note || "최대 가입금액 파손 100만·플러스 230만. 수리보증연장 별도.",
+    src: SRC.kt18,
+    url: URLS.kt18,
+    cta: "KT 공식 상품표 확인"
+  });
+}
+
+function sktCare(note) {
+  return P({
+    name: "SKT T 올케어+6 (i파손 / i고급)",
+    ok: c => c.carrier === "skt" && c.age !== "over60",
+    why: "SKT 회선 개통 후 61일 이내 조건 필요",
+    price: "i파손 월 6,900원 / i고급 월 9,800원",
+    ded: "손해액의 30% (최소 3만원)",
+    hit: "2년 약 33.3만~40.3만원 (화면 1회)",
+    loss: "i고급 포함 (365일당 1회, 최대 5회)",
+    note: note || "자급제 아이폰도 SKT 회선이면 가입 가능. i파손은 파손만 보장.",
+    src: SRC.skt,
+    url: URLS.skt,
+    cta: "T world 공식 확인"
+  });
+}
+
+function lguCare(note) {
+  return P({
+    name: "LG U+ 폰안심패스 (고급 / 파손 고급)",
+    ok: c => c.carrier === "lgu" && c.age !== "over60",
+    why: "LG U+ 회선 개통 후 가입 기한(60일) 조건 필요",
+    price: "고급 월 8,700원 / 파손 고급 월 6,200원",
+    ded: "손해액의 25% (최소 3만원)",
+    hit: "2년 약 20.9만원 (고급 기준)",
+    loss: "고급 포함 (분실 2회 보상 후 1년 재가입 제한)",
+    note: note || "최대 가입기간 36개월.",
+    src: SRC.lgu,
+    url: URLS.lgu,
+    cta: "LG U+ 공식 확인"
+  });
+}
+
+function kakaoPhone(limitNote, monthly) {
+  return P({
+    name: "카카오페이손해보험 휴대폰보험",
+    ok: () => true,
+    why: "",
+    price: monthly || "월 4,300~7,900원 (수리 2~5회·자기부담 10~40% 선택)",
+    ded: "10~40% 선택 (최소 3만원)",
+    hit: "수리비의 최대 90% 보장 (10% 선택 시)",
+    loss: "도난·분실 특약 선택 시 (갤럭시는 보안 솔루션 활성화 요건)",
+    note: limitNote || "통신사·자급제·알뜰폰 무관. 출시 2년 이내 단말만 가입.",
+    src: SRC.kakao,
+    url: URLS.kakao,
+    cta: "카카오손보 공식 확인"
+  });
+}
+
+// 삼성 케어플러스 — 비(非)스마트폰 기기
+function samsungGear(name, price, maxKeep, extra) {
+  return P({
+    name,
+    ok: c => c.age !== "over60",
+    why: "구매·최초 사용 후 60일 초과 시 가입 불가",
+    price,
+    ded: "파손 25% (최소 3만원)" + (extra && extra.ded ? " · " + extra.ded : ""),
+    hit: "파손 1회 시 수리비의 25% (최소 3만원)",
+    loss: "없음 (파손 상품)",
+    note: "최대 유지 " + maxKeep + "." + (extra && extra.note ? " " + extra.note : ""),
+    src: SRC.samsung,
+    url: URLS.samsung,
+    cta: "삼성 케어플러스 요금표"
+  });
+}
+
+// DJI Care Refresh (드론/핸드헬드)
+function djiCare(name, p1, p2, service, flyaway, kind) {
+  return P({
+    name,
+    ok: c => kind === "drone" ? c.age === "d30" : c.age !== "over60",
+    why: kind === "drone"
+      ? "기체 활성화 후 48시간 초과 — 영상 인증 등 별도 절차 필요"
+      : "제품 활성화 후 30일 초과 — 영상 인증 등 별도 절차 필요",
+    price: "1년 " + p1 + " / 2년 " + p2,
+    ded: "교체 시 정액 " + service + (flyaway ? " / 플라이어웨이 " + flyaway : ""),
+    hit: "모델별 정액 (수리 견적과 무관)",
+    loss: flyaway ? "플라이어웨이 1년 1회·2년 2회" : "없음 (핸드헬드)",
+    note: "보험이 아닌 DJI 공식 유상 교체 서비스. 앱 계정·조종기 바인딩 필요. 판매처(코드/실물카드) 확인.",
+    src: SRC.dji,
+    url: URLS.dji,
+    cta: "DJI Care 서비스 페이지"
+  });
+}
+
+// 여행자보험 휴대품손해 특약 (카메라·노트북·웨어러블 공통)
+function travelGadget(name, note) {
+  return P({
+    name,
+    ok: () => true,
+    why: "",
+    price: "여행 1회 보험료 2,000~4,000원대 (상품·가입금액별)",
+    ded: "1사고당 1만원 공제 (금감원 예시는 10만원인 상품도 있음)",
+    hit: "1개(1조·1쌍)당 20만원 한도 — 초과분은 본인 부담",
+    loss: "분실 제외 (도난은 경찰 신고·확인서 필요)",
+    note: note,
+    src: SRC.fss,
+    url: URLS.fss,
+    cta: "금감원 안내·약관 확인"
+  });
+}
+
+// 카드 구매보호
+function cardProtect(name) {
+  return P({
+    name,
+    ok: () => true,
+    why: "",
+    price: "카드 부가서비스 (무료 또는 멤버십)",
+    ded: "카드사별 공제 (사고당 1만원~)",
+    hit: "구매일 180일 이내 도난·파손 보상",
+    loss: "도난만 (분실 제외)",
+    note: "삼성카드 쇼핑케어 기준 사고당 최대 200만·연 1,000만원. 구매 카드사 약관 확인 필요.",
+    src: SRC.ss,
+    url: URLS.ss,
+    cta: "카드 보상 안내"
+  });
+}
+
+const MODELS = [];
+function M(id, cat, name, sub, repair, plans) {
+  MODELS.push({ id, cat, name, sub, repair, plans });
+}
+
+/* ---------------- 스마트폰 ---------------- */
+M("iphone_duo", "스마트폰", "아이폰 듀오 (iPhone Duo)", "폴더블 · 내부수리 164.9만",
+  "공식 보증 외 예상 수리비: 내부 디스플레이 164.9만 / 외부 55.9만 / 커버 7.9만",
+  [
+    acApple("AppleCare+ (iPhone Duo)", "549,000원 (2년 일시불)", "커버 2.9만 / 외부 4만 / 내부 12만 / 기타 12만",
+      "2년 예상 부담 669,000원 (내부 1회)", "자급제·알뜰폰 포함 구입 60일 이내 가입. 우발적 손상 횟수 제한 없음·배터리 80% 미만 무상."),
+    P({
+      name: "KT 폰케어 i18 (파손형)", ok: c => c.carrier === "kt" && c.age !== "over60",
+      why: "KT 회선 개통·등록 + 60일 이내 조건 필요 (모집 2026-09-18~12-31)",
+      price: "월 7,000원 (보험료 3,200 + 서비스료 3,800)", ded: "전면·후면 4만 / 기타(내부 액정·리퍼) 12만",
+      hit: "2년 약 20.8만원 (화면 1회)", loss: "미포함 (플러스형만 40만)",
+      note: "듀오는 플러스형 가입 대상이 아니고 파손형만 가능. 최대 가입금액 100만원.",
+      src: SRC.kt18, url: URLS.kt18, cta: "KT 공식 상품표 확인"
+    }),
+    P({
+      name: "SKT T 아이폰파손 Duo", ok: c => c.buy === "skt" && c.age === "d30",
+      why: "SKT 직개통 전용 (자급제 불가 · 개통/등록 30일 이내)",
+      price: "월 17,000원 (24개월 40.8만)", ded: "커버 2.9만 / 외부 4만 / 리퍼 34만",
+      hit: "2년 예상 부담 748,000원 (리퍼 1회)", loss: "미포함",
+      note: "자급제 불가. SKT 회선 자급제는 T올케어+6 i파손F(월 15,200원·정률 30%) 별도 확인.",
+      src: SRC.skt, url: URLS.skt, cta: "T world 공식 확인"
+    }),
+    P({
+      name: "카카오페이손해보험 휴대폰보험", ok: () => false,
+      why: "아이폰 듀오는 해당 상품 가입 대상 기종에서 제외",
+      price: "가입 불가", ded: "-", hit: "-", loss: "-",
+      note: "일반 아이폰(18 시리즈 등)과 달리 아이폰 듀오는 미지원.",
+      src: SRC.kakao, url: URLS.kakao, cta: ""
+    })
+  ]);
+
+M("iphone_18pm", "스마트폰", "아이폰 18 프로 맥스", "바형 플래그십 · 화면 55.9만",
+  "공식 보증 외 예상 수리비: 화면 55.9만 / 후면 24만 / 기타 137.9만 / 배터리 19.9만",
+  [
+    acApple("AppleCare+ (iPhone 18 Pro Max)", "359,000원 (2년 일시불)", "화면·후면 4만 / 기타 12만 / 배터리 0원",
+      "2년 예상 부담 399,000원 (화면 1회)", "18 Pro와 가입비 동일. 횟수 제한 없는 우발적 손상 수리."),
+    ktPhone18(),
+    sktCare(),
+    kakaoPhone("최대 보상한도 150만원 (프로맥스). 출시 2년 이내 단말."),
+    P({
+      name: "LG U+ 폰안심패스 (고급 / 파손 고급)", ok: c => c.carrier === "lgu" && c.age !== "over60",
+      why: "LG U+ 회선 개통 후 가입 기한 조건 필요",
+      price: "고급 월 8,700원 / 파손 고급 월 6,200원", ded: "손해액의 25% (최소 3만원)",
+      hit: "2년 약 20.9만원 (고급)", loss: "고급 포함 (분실 2회 후 1년 제한)",
+      note: "최대 가입기간 36개월.", src: SRC.lgu, url: URLS.lgu, cta: "LG U+ 공식 확인"
+    })
+  ]);
+
+M("iphone_18p", "스마트폰", "아이폰 18 프로", "바형 플래그십 · 화면 55.9만",
+  "공식 보증 외 예상 수리비: 화면 55.9만 / 기타 137.9만 수준",
+  [
+    acApple("AppleCare+ (iPhone 18 Pro)", "359,000원 (2년 일시불)", "화면·후면 4만 / 기타 12만",
+      "2년 예상 부담 399,000원 (화면 1회)", "18 Pro·Pro Max 가입비 동일(35.9만)."),
+    ktPhone18("아이폰18 시리즈 공통 상품. 최대 가입금액 파손 100만·플러스 230만."),
+    sktCare(),
+    kakaoPhone("최대 보상한도 140만원 (프로). 2026-09-17~10-16 첫 달 100원 이벤트는 종료.", "월 4,300~7,900원 (5회·10% 기준 7,900원)")
+  ]);
+
+M("iphone_17", "스마트폰", "아이폰 17", "플래그십 · 2년 보증",
+  "공식 보증 외 예상 수리비: 화면 40만 내외 / 기타 100만 내외",
+  [
+    acApple("AppleCare+ (iPhone 17)", "259,000원 (2년 일시불)", "화면·후면 4만 / 기타 12만", "2년 예상 부담 299,000원 (화면 1회)",
+      "iPhone 16과 동일 가입비."),
+    sktCare(), ktPhone18("아이폰18 전용 상품이라 17은 T올케어/365 폰케어 기준으로 안내."),
+    kakaoPhone()
+  ]);
+
+M("iphone_17e", "스마트폰", "아이폰 17e", "보급형 · 가입비 최저",
+  "공식 보증 외 예상 수리비: 화면 30만 내외",
+  [
+    acApple("AppleCare+ (iPhone 17e)", "209,000원 (2년 일시불)", "화면·후면 4만 / 기타 12만", "2년 예상 부담 249,000원 (화면 1회)",
+      "아이폰 라인 중 가입비가 가장 낮음."),
+    kakaoPhone(), sktCare()
+  ]);
+
+M("iphone_air", "스마트폰", "아이폰 Air", "초슬림 · 기판 수리 고가",
+  "공식 보증 외 예상 수리비: 화면 55.9만 수준 / 기타 130만 내외",
+  [
+    acApple("AppleCare+ (iPhone Air)", "359,000원 (2년 일시불)", "화면·후면 4만 / 기타 12만", "2년 예상 부담 399,000원 (화면 1회)",
+      "프로 라인과 같은 보험료 등급(ADH 115,180원)으로 산정."),
+    kakaoPhone(), sktCare()
+  ]);
+
+M("galaxy_fold8", "스마트폰", "갤럭시 Z 폴드 8 / 폴드 8 울트라", "삼성 폴더블 · 폴드 등급",
+  "내부 디스플레이 교체 고가 · 60일 이후 After 60 존재",
+  [
+    ...samsungPhone("fold", "폴드 등급은 파손 자기부담 30%로 S·A보다 5%p 높음. 분실 자기부담은 출고가 30%."),
+    P({
+      name: "KT 365 폰케어_폴드8", ok: c => c.carrier === "kt",
+      why: "KT 회선 개통·등록 필요",
+      price: "월 11,500원 (보험료 6,090 + 서비스료 5,410)", ded: "상품별 정률 (최소 3만원)",
+      hit: "2년 약 27.6만원", loss: "포함", note: "보험기간 최대 72개월.",
+      src: SRC.kt365, url: URLS.kt365, cta: "KT 365 폰케어 확인"
+    }),
+    P({
+      name: "SKT T 올케어+6 폴드", ok: c => c.carrier === "skt",
+      why: "SKT 회선 개통·등록 필요", price: "월 12,400원 (스위치 폴드 월 14,000원)",
+      ded: "손해액의 30% (최소 3만원)", hit: "2년 약 29.8만원", loss: "포함",
+      note: "폴더블은 파손F(월 9,100원)와 분리된 전용 상품.", src: SRC.skt, url: URLS.skt, cta: "T world 확인"
+    }),
+    kakaoPhone("최대 보상한도 220만원 (Z 폴드). 갤럭시 파손 보장 최대 5년.")
+  ]);
+
+M("galaxy_flip8", "스마트폰", "갤럭시 Z 플립 8", "삼성 폴더블 · 플립 등급",
+  "내부 디스플레이 교체 고가 · 힌지 수리 별도",
+  [
+    ...samsungPhone("flip", "플립 등급은 파손 자기부담 30%. 분실 자기부담은 출고가 30%."),
+    P({
+      name: "KT 365 폰케어_플립8", ok: c => c.carrier === "kt", why: "KT 회선 개통·등록 필요",
+      price: "월 8,000원", ded: "상품별 정률 (최소 3만원)", hit: "2년 약 19.2만원", loss: "포함",
+      note: "최대 72개월.", src: SRC.kt365, url: URLS.kt365, cta: "KT 365 폰케어 확인"
+    }),
+    kakaoPhone("최대 보상한도 150만원 (Z 플립).")
+  ]);
+
+M("galaxy_s26", "스마트폰", "갤럭시 S26 / S26+ / S26 울트라", "삼성 플래그십 · S 등급",
+  "S 등급 요금 · 울트라 액정·카메라 모듈 수리 고가",
+  [
+    ...samsungPhone("s", "프리미엄+는 방문수리·사이버금융범죄 피해보상 포함(월 12,900원)."),
+    P({
+      name: "KT 365 폰케어 VVIP / 고급", ok: c => c.carrier === "kt", why: "KT 회선 개통·등록 필요",
+      price: "VVIP 월 10,500원 / 고급 월 7,500원 / 파손 월 5,900원", ded: "25% (아이폰 30%) 최소 3만원",
+      hit: "2년 약 25.2만원 (VVIP)", loss: "포함", note: "VVIP는 출고가 100만원 이상, 고급은 60만원 이상 대상.",
+      src: SRC.kt365, url: URLS.kt365, cta: "KT 365 폰케어 확인"
+    }),
+    P({
+      name: "SKT T 올케어+6 고급", ok: c => c.carrier === "skt", why: "SKT 회선 개통·등록 필요",
+      price: "월 9,000원", ded: "손해액의 25% (최소 3만원)", hit: "2년 약 21.6만원", loss: "포함",
+      note: "출고가 100만원 초과 안드로이드 기준.", src: SRC.skt, url: URLS.skt, cta: "T world 확인"
+    }),
+    lguCare(),
+    kakaoPhone("수리 3회·자기부담 10% 기준 월 4,600원 수준. 최대 보상한도 S 130만 / 울트라 160만.")
+  ]);
+
+M("galaxy_s25", "스마트폰", "갤럭시 S25 시리즈", "삼성 플래그십 · S 등급",
+  "S 등급 요금 체계 동일 적용",
+  [
+    ...samsungPhone("s", "S26과 같은 S 등급 요금표 적용."),
+    P({
+      name: "KT 365 폰케어 VVIP / 고급", ok: c => c.carrier === "kt", why: "KT 회선 개통·등록 필요",
+      price: "VVIP 월 10,500원 / 고급 월 7,500원", ded: "25% (최소 3만원)", hit: "2년 약 25.2만원 (VVIP)", loss: "포함",
+      note: "", src: SRC.kt365, url: URLS.kt365, cta: "KT 공식 확인"
+    }),
+    sktCare(), kakaoPhone()
+  ]);
+
+M("galaxy_a", "스마트폰", "갤럭시 A 시리즈", "보급형 · 수리비 낮음",
+  "보급형은 최소 자기부담 3만원 규정의 영향이 큼",
+  [
+    ...samsungPhone("a", "월 4,500원부터. 사고 시 자기부담 25%·최소 3만원이라 소액 수리는 실익이 낮음."),
+    kakaoPhone()
+  ]);
+
+/* ---------------- 노트북 ---------------- */
+M("macbook_air13", "노트북", "맥북 에어 13 (M5)", "노트북 · 3년 플랜",
+  "공식 본인부담: 화면·외장 12만 / 기타 손상 37만",
+  [acApple("AppleCare+ for Mac 13 (3년)", "329,000원 (3년 일시불)", "화면·외장 12만 / 기타 37만 / 배터리 0원",
+    "화면 1회 시 449,000원", "우발적 손상 횟수 제한 없음·글로벌 서비스·택배 픽업 수리. 학생·교육자 최대 10% 할인.", "appleMac")]);
+
+M("macbook_air15", "노트북", "맥북 에어 15 (M5)", "노트북 · 3년 플랜",
+  "공식 본인부담: 화면·외장 12만 / 기타 손상 37만",
+  [acApple("AppleCare+ for Mac 15 (3년)", "379,000원 (3년 일시불)", "화면·외장 12만 / 기타 37만",
+    "화면 1회 시 499,000원", "13형과 자기부담 동일, 가입비만 5만원 차이.", "appleMac")]);
+
+M("macbook_pro14", "노트북", "맥북 프로 14 (M5 Pro/Max · M6)", "노트북 · 칩별 가입비 차등",
+  "공식 본인부담: 화면·외장 12만 / 기타 손상 37만",
+  [acApple("AppleCare+ for Mac 14 (3년)", "599,000원 (M5 Pro/Max) / 499,000원 (M6) / 659,000원 (PROLED XDR)", "화면·외장 12만 / 기타 37만",
+    "화면 1회 시 719,000원 (M5 Pro/Max)", "같은 14형이라도 칩·디스플레이에 따라 49.9만~65.9만으로 갈림. 주문서의 칩 이름까지 맞춰 확인.", "appleMac")]);
+
+M("macbook_pro16", "노트북", "맥북 프로 16 (M5 Max)", "노트북 · 3년 플랜",
+  "공식 본인부담: 화면·외장 12만 / 기타 손상 37만",
+  [acApple("AppleCare+ for Mac 16 (3년)", "629,000원 / PROLED XDR 799,000원", "화면·외장 12만 / 기타 37만",
+    "화면 1회 시 749,000원", "고가 모델은 가입비 대비 자기부담 절감 폭이 큼.", "appleMac")]);
+
+M("macbook_neo", "노트북", "맥북 네오 13 (MacBook Neo)", "노트북 · 자기부담 최저",
+  "공식 본인부담: 화면 7.9만 / 기타 23.9만",
+  [acApple("AppleCare+ for Mac Neo (3년)", "239,000원", "화면 7.9만 / 기타 23.9만",
+    "화면 1회 시 318,000원", "다른 Mac보다 자기부담이 낮게 책정된 모델.", "appleMac")]);
+
+M("galaxy_book_pro", "노트북", "갤럭시 북 Pro", "삼성 노트북 · 36개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 노트북 파손+ (Pro)", "월 9,900원", "36개월", { note: "무상수리 기본 1년+2년, 배터리 교체 2만원." })]);
+
+M("galaxy_book", "노트북", "갤럭시 북 (일반)", "삼성 노트북 · 36개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 노트북 파손+", "월 8,800원", "36개월", { note: "Pro와 1,100원 차이, 보장 범위 동일." })]);
+
+M("lg_gram", "노트북", "LG 그램 / 그램 Pro", "LG 노트북 · 그램케어",
+  "제조사 무상보증 PC 1년(메인보드 2년) · 파손은 유상",
+  [
+    P({
+      name: "LG 그램케어 (판매처·시점별 상품)", ok: () => true, why: "",
+      price: "모델·판매처별 상이 (인증점 1년 무상 증정 행사 다수)", ded: "약관별 정액·정률 혼재",
+      hit: "상품 약관 확인 필요", loss: "없음 (파손·수리 지원형)",
+      note: "그램케어는 이름이 같아도 보장 범위가 다름. 액정 파손은 보증기간 내라도 유상. 일시불 구매는 케어십 단독 신청 불가(구독 고객만).",
+      src: SRC.gram, url: URLS.gram, cta: "LG 케어 안내"
+    }),
+    P({
+      name: "LG 제조사 무상보증", ok: () => true, why: "",
+      price: "무상 (제품가 포함)", ded: "없음 (결함 수리)", hit: "결함만 해당", loss: "없음",
+      note: "PC 일반 1년·메인보드 2년. 낙하·침수·파손은 보증 제외. 접수 1544-7777.",
+      src: SRC.gram, url: URLS.gram, cta: "LG 보증 안내"
+    }),
+    travelGadget("여행자보험 휴대품손해 특약", "1개당 20만원 한도 — 200만원 노트북도 20만원까지만 보상. 단순 외관 손해·분실 면책.")
+  ]);
+
+M("laptop_other", "노트북", "일반 노트북 (삼성·LG 외)", "타사 노트북 · 제조사 보증",
+  "제조사 무상보증 1년 (파손 제외)",
+  [
+    P({
+      name: "제조사 무상보증", ok: () => true, why: "", price: "무상 (제품가 포함)", ded: "없음 (결함 수리)",
+      hit: "결함만 해당", loss: "없음", note: "낙하·침수·파손은 유상. 제조사별 보증기간 확인.",
+      src: SRC.asus, url: URLS.asus, cta: "제조사 보증 안내"
+    }),
+    travelGadget("여행자보험 휴대품손해 특약", "이동통신단말기는 휴대품 특약에서 보상 제외인 상품이 많음 — 노트북은 보상 대상이지만 1개당 20만원 한도."),
+    cardProtect("결제 카드 구매보호 (Purchase Protection)")
+  ]);
+
+/* ---------------- 태블릿 ---------------- */
+M("ipad_pro13", "태블릿", "아이패드 프로 13 (M5)", "태블릿 · 2년 플랜",
+  "화면 단독 3만 / 기타 12만 (AppleCare+ 기준)",
+  [acApple("AppleCare+ for iPad Pro 13 (2년)", "279,000원", "화면 3만 / 기타 우발손상 12만 / 배터리 0원",
+    "화면 1회 시 309,000원", "지정 모델만 '화면 단독 3만' 적용. Pencil·키보드는 별도 건 3만.")]);
+
+M("ipad_pro11", "태블릿", "아이패드 프로 11 (M5)", "태블릿 · 2년 플랜",
+  "화면 단독 3만 / 기타 12만",
+  [acApple("AppleCare+ for iPad Pro 11 (2년)", "249,000원", "화면 3만 / 기타 12만", "화면 1회 시 279,000원", "13형과 3만원 차이.")]);
+
+M("ipad_air13", "태블릿", "아이패드 에어 13 (M4)", "태블릿 · 2년 플랜",
+  "화면 단독 3만 / 기타 12만",
+  [acApple("AppleCare+ for iPad Air 13 (2년)", "179,000원", "화면 3만 / 기타 12만", "화면 1회 시 209,000원", "에어 11형은 149,000원.")]);
+
+M("ipad_air11", "태블릿", "아이패드 에어 11 (M4)", "태블릿 · 2년 플랜",
+  "화면 단독 3만 / 기타 12만",
+  [acApple("AppleCare+ for iPad Air 11 (2년)", "149,000원", "화면 3만 / 기타 12만", "화면 1회 시 179,000원", "가입비 대비 자기부담 비중이 낮은 편.")]);
+
+M("ipad_mini", "태블릿", "아이패드 미니 (A20 Pro)", "태블릿 · 2년 플랜",
+  "화면 단독 3만 / 기타 12만",
+  [acApple("AppleCare+ for iPad mini (2년)", "149,000원", "화면 3만 / 기타 12만", "화면 1회 시 179,000원", "구세대 mini는 기타 5만·화면 미구분.")]);
+
+M("ipad_base", "태블릿", "아이패드 (A16)", "태블릿 · 2년 플랜",
+  "화면 단독 3만 / 기타 12만",
+  [acApple("AppleCare+ for iPad (2년)", "129,000원", "화면 3만 / 기타 12만", "화면 1회 시 159,000원", "기본형도 화면 단독 3만 대상.")]);
+
+M("apple_pencil_kb", "태블릿", "Apple Pencil Pro · 매직 키보드", "아이패드 동시 보장",
+  "iPad와 별도 건으로 자기부담 3만",
+  [P({
+    name: "AppleCare+ iPad 입력 기기 보장", ok: c => c.age !== "over60",
+    why: "iPad 플랜과 같은 60일 기한 경과",
+    price: "iPad 플랜에 포함 (추가 가입비 없음)", ded: "Pencil 3만 / 키보드 3만 (각각 별도 건)",
+    hit: "iPad와 별개로 건당 부담", loss: "미포함",
+    note: "iPad와 같은 상자에서 함께 구입한 Pencil 1개·키보드 1개만 대상. 별도 구매 액세서리는 미보장.",
+    src: SRC.apple, url: URLS.apple, cta: "Apple 공식 약관"
+  })]);
+
+M("galaxy_tab_s", "태블릿", "갤럭시 탭 S 시리즈", "삼성 태블릿 · 36개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 태블릿 파손+", "월 5,900원", "36개월", { note: "무상수리 기본 2년+1년." })]);
+
+M("galaxy_tab_a", "태블릿", "갤럭시 탭 A 시리즈", "삼성 태블릿 · 36개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 태블릿 파손+", "월 3,400원", "36개월", {})]);
+
+/* ---------------- 워치·오디오 ---------------- */
+M("apple_watch_series", "워치·오디오", "애플워치 시리즈 12", "스마트워치 · 2년 플랜",
+  "우발적 손상 자기부담 8만",
+  [acApple("AppleCare+ for Apple Watch (2년)", "119,000원", "8만원 (Ultra·Hermès 제외)", "손상 1회 시 199,000원", "배터리 80% 미만 무상 교체.")]);
+
+M("apple_watch_ultra", "워치·오디오", "애플워치 울트라 4", "아웃도어 워치 · 2년 플랜",
+  "우발적 손상 자기부담 10만",
+  [acApple("AppleCare+ for Apple Watch Ultra (2년)", "149,000원", "10만원", "손상 1회 시 249,000원", "울트라는 자기부담이 10만으로 높게 책정.")]);
+
+M("apple_watch_hermes", "워치·오디오", "애플워치 에르메스", "럭셔리 워치 · 3년 플랜",
+  "우발적 손상 자기부담 10만 · 3년 보장",
+  [acApple("AppleCare+ for Apple Watch Hermès (3년)", "219,000원", "10만원", "손상 1회 시 319,000원", "에르메스·에디션만 3년 보장(일반 워치는 2년).")]);
+
+M("apple_watch_se", "워치·오디오", "애플워치 SE 3", "보급 워치 · 2년 플랜",
+  "우발적 손상 자기부담 8만",
+  [acApple("AppleCare+ for Apple Watch SE (2년)", "79,000원", "8만원", "손상 1회 시 159,000원", "기기 가격 대비 가입비 비중이 가장 큼.")]);
+
+M("airpods_pro3", "워치·오디오", "에어팟 프로 3", "무선 이어폰 · 2년 플랜",
+  "분실 시 이어버드 개별 구매 별도",
+  [acApple("AppleCare+ for AirPods Pro (2년)", "79,000원", "4만원 (이어버드·케이스 건별)", "교체 1회 시 119,000원", "분실·도난 미보장. 한쪽 이어버드 분실은 보장 대상 아님.")]);
+
+M("airpods_5", "워치·오디오", "에어팟 5", "무선 이어폰 · 2년 플랜",
+  "분실 시 이어버드 개별 구매 별도",
+  [acApple("AppleCare+ for AirPods (2년)", "69,000원", "4만원", "교체 1회 시 109,000원", "Beats 기기와 같은 가입비.")]);
+
+M("airpods_max2", "워치·오디오", "에어팟 맥스 2", "헤드폰 · 2년 플랜",
+  "이어쿠션·헤드밴드 마모는 소모품 제외",
+  [acApple("AppleCare+ for AirPods Max (2년)", "99,000원", "4만원", "교체 1회 시 139,000원", "마모성 소모품은 보장 제외.")]);
+
+M("galaxy_watch", "워치·오디오", "갤럭시 워치", "삼성 워치 · 24개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 워치 파손", "월 2,300원", "24개월", {})]);
+
+M("galaxy_watch_ultra", "워치·오디오", "갤럭시 워치 울트라", "삼성 아웃도어 워치 · 24개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 워치 울트라 파손", "월 2,700원", "24개월", {})]);
+
+M("galaxy_buds", "워치·오디오", "갤럭시 버즈", "무선 이어폰 · 24개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 버즈 파손", "월 2,400원", "24개월", { note: "한쪽 유닛 분실은 미보장." })]);
+
+M("galaxy_ring", "워치·오디오", "갤럭시 링", "스마트링 · 24개월",
+  "파손 자기부담 25% (최소 3만)",
+  [samsungGear("삼성 케어플러스 링 파손", "월 2,300원", "24개월", { note: "사이즈 교체는 별도 유상." })]);
+
+/* ---------------- 카메라·촬영·드론 ---------------- */
+M("sony_mirrorless", "카메라·촬영·드론", "소니 미러리스 (A7M5·A7R5·A1M2 등)", "카메라 바디 · 정품 1년",
+  "소니코리아 정품 1년 무상수리 (영리·차량 탑재는 6개월로 단축)",
+  [
+    P({
+      name: "소니코리아 정품등록", ok: () => true, why: "", price: "무료 (1년 보증 + 10% 쿠폰)",
+      ded: "없음 (결함 수리)", hit: "파손은 유상", loss: "없음",
+      note: "정품등록 시 1년 무상수리·무상점검·픽업 서비스. 병행수입품은 정품등록 불가.",
+      src: SRC.sony, url: URLS.sony, cta: "소니 정품 안내"
+    }),
+    travelGadget("여행자보험 휴대품손해 특약", "바디와 렌즈가 함께 파손되면 부품·개별 물건 단위로 20만원 한도가 각각 적용. 파손은 '우연한 사고'만, 분실은 면책.")
+  ]);
+
+M("sony_lens", "카메라·촬영·드론", "소니 FE 렌즈", "교환식 렌즈 · 정품 1년",
+  "정품 1년 무상 (일부 금액 지불 연장 가능)",
+  [
+    P({
+      name: "소니코리아 정품등록", ok: () => true, why: "", price: "무료", ded: "없음 (결함 수리)", hit: "파손은 유상",
+      loss: "없음", note: "렌즈는 20만원 한도를 넘는 경우가 대부분이라 여행자보험 실효 보상이 작음.",
+      src: SRC.sony, url: URLS.sony, cta: "소니 정품 안내"
+    }),
+    travelGadget("여행자보험 휴대품손해 특약", "고가 렌즈는 1개당 20만원 한도 때문에 실손 보상이 크게 제한됨.")
+  ]);
+
+M("canon_body", "카메라·촬영·드론", "캐논 미러리스 (EOS R5 II·R6 III 등)", "카메라 바디 · 1+1년",
+  "기본 보증 1년 + 정품등록 시 1년 추가 = 최대 2년",
+  [
+    P({
+      name: "캐논코리아 정품등록 (1+1)", ok: c => c.age === "d30",
+      why: "구입 후 30일 초과 — 추가 1년 무상 서비스 혜택 상실",
+      price: "무료", ded: "없음 (결함 수리)", hit: "파손은 유상", loss: "없음",
+      note: "30일 내 등록 시에만 1+1. 출고 90일 경과 제품은 출고일+1년3개월로 자동 산정.",
+      src: SRC.canon, url: URLS.canon, cta: "캐논 정품등록"
+    }),
+    travelGadget("여행자보험 휴대품손해 특약", "미러리스 파손은 수리 견적이 큰 대신 20만원 한도. 사고 접수 전 임의 수리는 보상 제외 위험.")
+  ]);
+
+M("canon_lens", "카메라·촬영·드론", "캐논 RF 렌즈", "교환식 렌즈 · 1+1년",
+  "기본 1년 + 정품등록 1년 = 2년 (AF조정·클리닝 2년)",
+  [
+    P({
+      name: "캐논코리아 정품등록 (1+1)", ok: c => c.age === "d30", why: "구입 후 30일 초과 — 추가 1년 혜택 상실",
+      price: "무료", ded: "없음 (결함 수리)", hit: "파손은 유상", loss: "없음",
+      note: "KIT 제품은 바디·렌즈를 함께 등록해야 인정.", src: SRC.canon, url: URLS.canon, cta: "캐논 정품등록"
+    }),
+    travelGadget("여행자보험 휴대품손해 특약", "렌즈 교체 비용이 큰 모델은 휴대품 특약 실효성이 낮아 별도 장비 보험 검토 대상.")
+  ]);
+
+M("dji_mavic4", "카메라·촬영·드론", "DJI Mavic 4 Pro (드론)", "드론 · Care Refresh",
+  "1회 교체 189,000원 / 플라이어웨이 1,060,000원",
+  [djiCare("DJI Care Refresh (Mavic 4 Pro)", "289,000원", "459,000원", "189,000원", "1,060,000원", "drone")]);
+
+M("dji_mini5", "카메라·촬영·드론", "DJI Mini 5 Pro (드론)", "드론 · Care Refresh",
+  "1회 교체 81,900원 / 플라이어웨이 369,000원",
+  [djiCare("DJI Care Refresh (Mini 5 Pro)", "93,000원", "153,000원", "81,900원", "369,000원", "drone")]);
+
+M("dji_air3s", "카메라·촬영·드론", "DJI Air 3S (드론)", "드론 · Care Refresh",
+  "1회 교체 119,000원 / 플라이어웨이 539,000원",
+  [djiCare("DJI Care Refresh (Air 3S)", "138,000원", "236,000원", "119,000원", "539,000원", "drone")]);
+
+M("dji_pocket4", "카메라·촬영·드론", "DJI Osmo Pocket 4", "핸드헬드 카메라 · Care Refresh",
+  "서비스 비용 40,900원",
+  [djiCare("DJI Care Refresh (Osmo Pocket 4)", "40,900원", "64,900원", "40,900원", "", "handheld")]);
+
+M("dji_action6", "카메라·촬영·드론", "DJI Osmo Action 6", "액션캠 · Care Refresh",
+  "서비스 비용 31,000원",
+  [djiCare("DJI Care Refresh (Osmo Action 6)", "38,000원", "57,800원", "31,000원", "", "handheld")]);
+
+M("dji_rs5", "카메라·촬영·드론", "DJI RS 5 (짐벌)", "짐벌 · Care Refresh",
+  "서비스 비용 92,900원 수준",
+  [djiCare("DJI Care Refresh (RS 5)", "44,200원", "75,900원", "92,900원", "", "handheld")]);
+
+M("dji_osmo_mobile8", "카메라·촬영·드론", "DJI Osmo Mobile 8 (짐벌)", "폰 짐벌 · Care Refresh",
+  "모델별 정액 교체",
+  [djiCare("DJI Care Refresh (Osmo Mobile 8)", "12,000원", "21,000원", "정액 (모델별)", "", "handheld")]);
+
+/* ---------------- 게임기·핸드헬드 ---------------- */
+M("switch2", "게임기·핸드헬드", "닌텐도 스위치 2", "휴대 콘솔 · 국내 파손보험 부재",
+  "한국닌텐도 1년 무상보증 (파손·침수·낙하·액정 깨짐은 유상)",
+  [
+    P({
+      name: "한국닌텐도 무상보증", ok: c => c.age !== "over60", why: "구입일로부터 1년 경과 — 유상 수리",
+      price: "무상 (제품가 포함) · 제품가 758,000원 (2026-09-01 인상)", ded: "없음 (정상 사용 고장)",
+      hit: "파손은 유상", loss: "없음",
+      note: "액정 깨짐·침수·낙하는 보증 제외. 구입 증명서 필요.",
+      src: SRC.nintendo, url: URLS.nintendo, cta: "닌텐도 수리 규정"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+M("steamdeck_oled", "게임기·핸드헬드", "스팀덱 OLED", "휴대 PC · 국내 파손보험 부재",
+  "코모도(KOMODO) 국내 유통 · 자체 보증 1년",
+  [
+    P({
+      name: "코모도(KOMODO) 보증", ok: () => true, why: "", price: "제품가에 포함",
+      ded: "없음 (결함 수리)", hit: "파손은 유상", loss: "없음",
+      note: "512GB 129만 8,000원 / 1TB 157만 8,000원(2026-06 인상 보도). 국내 재고·가격 변동 큼.",
+      src: SRC.asus, url: "https://komodo.co.kr", cta: "코모도 안내"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+M("rog_ally", "게임기·핸드헬드", "ROG Ally / ROG Xbox Ally", "휴대 PC · 국내 파손보험 부재",
+  "ASUS 무상보증 1년 · 배터리·SSD는 소모품 제외",
+  [
+    P({
+      name: "ASUS 무상보증", ok: c => c.age !== "over60", why: "보증기간(1년) 경과 — 유상 수리",
+      price: "무상 (제품가 포함)", ded: "없음 (결함 수리)", hit: "파손은 유상", loss: "없음",
+      note: "한국 판매가·재고는 ASUS 코리아 페이지에서 확인되지 않음(미국 599.99~999.99달러).",
+      src: SRC.asus, url: URLS.asus, cta: "ASUS 코리아"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+/* ---------------- AI 글래스·직구 웨어러블 ---------------- */
+M("rayban_meta", "AI 글래스·직구 웨어러블", "레이밴 메타 (2세대 69만 / 3세대 74만)", "AI 글래스 · 국내 단말보험 없음",
+  "국내 정식 발매(2026-05-25~) · 국내 단말보험 부재",
+  [
+    P({
+      name: "국내 전용 단말보험 없음", ok: () => false,
+      why: "이동통신 단말보험 대상 기종 아님 · 여행자보험 휴대품 특약에서 '안경'은 신체보조장구로 면책",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "금감원 2026-07 분쟁조정: 시력 교정용 안경 파손은 휴대품손해 특약에서 지급 거절. 스마트글래스도 안경 형태라 같은 면책 다툼이 생길 수 있음.",
+      src: SRC.fss, url: "https://www.meta.com/kr/", cta: "제조사 보증 안내"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+M("oakley_meta", "AI 글래스·직구 웨어러블", "오클리 메타 (HSTN 72만 / 뱅가드 90만)", "스포츠 AI 글래스 · 국내 단말보험 없음",
+  "국내 정식 발매 · IP67 방수·방진",
+  [
+    P({
+      name: "국내 전용 단말보험 없음", ok: () => false,
+      why: "단말보험 대상 아님 · 안경류 휴대품 특약 면책 가능",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "방수 등급이 있어도 침수 파손 보장은 없음. 도수 렌즈 장착 시 보증 범위 별도 확인.",
+      src: SRC.fss, url: "https://www.meta.com/kr/", cta: "제조사 보증 안내"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+M("even_g2", "AI 글래스·직구 웨어러블", "이븐 리얼리티즈 G2 (109.9만)", "디스플레이형 AI 글래스 · 국내 단말보험 없음",
+  "국내 정식 출시(2026-08) · 카메라 없음 · 36g",
+  [
+    P({
+      name: "국내 전용 단말보험 없음", ok: () => false,
+      why: "단말보험 대상 아님 · 안경류 휴대품 특약 면책 가능",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "본체 109만 9,000원, R1 링 45만 9,000원 별매. 한국 도수 렌즈 옵션은 '해당 국가 이용 불가' 표시.",
+      src: SRC.fss, url: URLS.even, cta: "제조사 안내"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+M("xreal", "AI 글래스·직구 웨어러블", "XREAL 1S / One Pro (XR 글래스)", "영상용 AR 글래스 · 국내 단말보험 없음",
+  "국내 정식 유통 · 해외직구품은 보증 다름",
+  [
+    P({
+      name: "국내 전용 단말보험 없음", ok: () => false, why: "단말보험 대상 아님 · 안경류 휴대품 특약 면책 가능",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "XREAL 1S 약 65만원. 해외직구품은 국내 A/S 불가, 도수 인서트는 별도 제작비.",
+      src: SRC.fss, url: URLS.xreal, cta: "XREAL 코리아"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+M("rayneo", "AI 글래스·직구 웨어러블", "RayNeo / 기타 직구 스마트글래스", "직구 웨어러블 · 보증 확인 필요",
+  "국내 정식 유통 제한 · 전파인증·A/S 확인 필요",
+  [
+    P({
+      name: "국내 전용 단말보험 없음", ok: () => false, why: "단말보험 대상 아님 · 직구품 보증 제한",
+      price: "-", ded: "-", hit: "-", loss: "-",
+      note: "직구 무선기기는 전파인증 미적용 시 1년 내 재판매 제한. 안경류 여행자보험 면책 주의.",
+      src: SRC.fss, url: "https://www.rayneo.com", cta: "제조사 안내"
+    }),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ]);
+
+/* =========================================================
+   3) 상태 · 화면
+   ========================================================= */
+const CATS = ["전체", "스마트폰", "노트북", "태블릿", "워치·오디오", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블"];
+
+let state = {
+  step: 1,
+  cat: "전체",
+  modelId: "iphone_duo",
+  customModel: "",
+  buy: "unlocked",
+  carrier: "mvno",
+  age: "d30",
+  query: ""
+};
+
+const AGE_LABEL = { d30: "30일 이내", d60: "31~60일 이내", over60: "60일 초과" };
+const BUY_LABEL = { unlocked: "자급제", kt: "KT 개통", skt: "SKT 개통", lgu: "LG U+ 개통" };
+const CARRIER_LABEL = { mvno: "알뜰폰", kt: "KT", skt: "SKT", lgu: "LG U+" };
+
+function currentModel() { return MODELS.find(m => m.id === state.modelId) || MODELS[0]; }
+function matchedPlans() { const m = currentModel(); return m.plans.filter(p => p.ok(state)); }
+
+function goStep(n) {
+  if (n === 3) {
+    if (state.step === 3) { render(); return; }
+    runLookup();
+    return;
+  }
+  state.step = n;
+  render();
+}
+
+function runLookup() {
+  const m = currentModel();
+  if (state.customModel) {
+    logQuery({ type: "custom", model: state.customModel, matchedCount: 0, note: "목록에 없는 기종 직접 입력" });
+  } else {
+    logQuery({ type: "lookup", model: m.name, matchedCount: matchedPlans().length, note: "STEP3 조건 대조" });
+  }
+  state.step = 3;
+  render();
+}
+
+function render() {
+  const m = currentModel();
+  document.getElementById("tab1Label").textContent = state.customModel ? state.customModel : m.name.split(" (")[0];
+  document.getElementById("tab2Label").textContent =
+    `${BUY_LABEL[state.buy]} · ${CARRIER_LABEL[state.carrier]} · ${AGE_LABEL[state.age]}`;
+
+  [1, 2, 3].forEach(i => {
+    const t = document.getElementById("tab" + i);
+    t.classList.remove("active", "done");
+    if (state.step === i) t.classList.add("active");
+    else if (state.step > i) t.classList.add("done");
+  });
+
+  const view = document.getElementById("stepView");
+  if (state.step === 1) view.innerHTML = renderStep1();
+  else if (state.step === 2) view.innerHTML = renderStep2();
+  else view.innerHTML = renderStep3();
+}
+
+function renderStep1() {
+  const q = state.query.trim().toLowerCase();
+  const list = MODELS.filter(x =>
+    (state.cat === "전체" || x.cat === state.cat) &&
+    (!q || x.name.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q))
+  );
+  return `
+    <div class="panel">
+      <div class="panel-title">1. 확인하려는 기종을 선택하세요</div>
+      <div class="cat-tabs">
+        ${CATS.map(c => `<button class="cat-tab ${state.cat === c ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`).join("")}
+      </div>
+      <input class="search-box" id="qBox" value="${escapeHtml(state.query)}" oninput="onSearch(this.value)" placeholder="기종명 검색 (예: 듀오, 18 프로, 폴드, 맥북, 아이패드, 드론, 스위치)">
+      <div class="model-grid">
+        ${list.length ? list.map(item => `
+          <button class="model-btn ${state.modelId === item.id && !state.customModel ? "active" : ""}" onclick="selectModel('${item.id}')">
+            <span class="m-name">${escapeHtml(item.name)}</span>
+            <span class="m-sub">${escapeHtml(item.sub)}</span>
+          </button>
+        `).join("") : `<div class="empty">검색 결과가 없습니다. 아래에 기종명을 직접 입력해 주세요.</div>`}
+      </div>
+      <div style="margin-top:14px;">
+        <div class="q-label">목록에 없는 기종은 직접 입력</div>
+        <div class="custom-row">
+          <input class="custom-box" id="customInput" value="${escapeHtml(state.customModel)}" placeholder="예: 아이패드 프로 M6 11형, 갤럭시 탭 S12">
+          <button class="btn" style="flex:0 0 auto;" onclick="submitCustom()">입력</button>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn primary" onclick="goStep(2)">다음: 구매·회선 조건 입력 →</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderStep2() {
+  return `
+    <div class="panel">
+      <div class="panel-title">2. 기기 구매 및 회선 조건</div>
+      <div class="q-block">
+        <div class="q-label">구매 경로</div>
+        <div class="pill-row">
+          ${pill("buy", "unlocked", "자급제 · 애플스토어")}
+          ${pill("buy", "kt", "KT 개통")}
+          ${pill("buy", "skt", "SKT 개통")}
+          ${pill("buy", "lgu", "LG U+ 개통")}
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-label">현재 사용 중인 회선</div>
+        <div class="pill-row">
+          ${pill("carrier", "mvno", "알뜰폰 (MVNO)")}
+          ${pill("carrier", "kt", "KT")}
+          ${pill("carrier", "skt", "SKT")}
+          ${pill("carrier", "lgu", "LG U+")}
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-label">구매·개통 후 경과일</div>
+        <div class="pill-row">
+          ${pill("age", "d30", "30일 이내")}
+          ${pill("age", "d60", "31~60일 이내")}
+          ${pill("age", "over60", "60일 초과")}
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn" onclick="goStep(1)">← 기종 다시 고르기</button>
+        <button class="btn primary" onclick="goStep(3)">공식 상품표 조건 대조하기 →</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderStep3() {
+  if (state.customModel) {
+    const name = escapeHtml(state.customModel);
+    return `
+      <div class="panel">
+        <div class="panel-title">'${name}' 직접 입력 결과</div>
+        <p class="sub" style="margin-bottom:10px;">
+          이 기종은 등록된 공식 상품표가 없어 자동 대조를 하지 않았습니다. 조회 기록에 익명으로 남겼습니다.
+          아래 공식 페이지에서 기종별 가입 대상·자기부담금을 직접 확인하시고, 필요하면 피클에게 자료 조사를 요청하세요.
+        </p>
+        <div class="res-list">
+          <article class="res-card">
+            <div class="res-head"><h3 class="res-name">공식 상품표 확인 경로</h3><span class="badge warn">수동 확인</span></div>
+            <p class="res-note">AppleCare+ · 삼성 케어플러스 · 통신사 폰케어는 기종 목록을 공식 페이지에서 검색할 수 있습니다. 카카오페이손해보험은 앱 가입 화면에서 기종 심사가 필요합니다.</p>
+            <a class="btn" href="${URLS.apple}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${URLS.apple}')">AppleCare+ 공식 ↗</a>
+            <a class="btn" href="${URLS.samsung}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${URLS.samsung}')">삼성 케어플러스 ↗</a>
+            <a class="btn" href="${URLS.kakao}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${URLS.kakao}')">카카오페이손해보험 ↗</a>
+            <div class="source-line">기준: 각 사 공식 공개 자료 (2026-12 확인)</div>
+          </article>
+        </div>
+        <div class="nav-row" style="margin-top:12px;">
+          <button class="btn" onclick="goStep(1)">← 기종 다시 고르기</button>
+          <button class="btn" onclick="clearCustom()">목록에서 다시 선택</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const m = currentModel();
+  const matched = m.plans.filter(p => p.ok(state));
+  const sorted = [...m.plans].sort((a, b) => (b.ok(state) ? 1 : 0) - (a.ok(state) ? 1 : 0));
+
+  return `
+    <div class="summary-strip">
+      <strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.repair)}<br>
+      <span style="color:var(--muted);">입력 조건: ${BUY_LABEL[state.buy]} · ${CARRIER_LABEL[state.carrier]} · ${AGE_LABEL[state.age]} → 공식 상품표 조건 부합 <strong style="color:var(--accent-ink);">${matched.length}건</strong> / 전체 ${m.plans.length}건</span>
+    </div>
+    <div class="res-list">
+      ${sorted.map(p => {
+        const ok = p.ok(state);
+        return `
+          <article class="res-card ${ok ? "fit" : "disabled"}">
+            <div class="res-head">
+              <h3 class="res-name">${escapeHtml(p.name)}</h3>
+              <span class="badge ${ok ? "ok" : "no"}">${ok ? "조건 부합" : "제외/불가"}</span>
+            </div>
+            ${!ok && p.why ? `<p class="res-note" style="color:var(--bad);"><strong>제외 사유:</strong> ${escapeHtml(p.why)}</p>` : ""}
+            <div class="kv">
+              <div><div class="kv-k">공식 요금</div><div class="kv-v">${escapeHtml(p.price)}</div></div>
+              <div><div class="kv-k">파손 1회 참고 총부담</div><div class="kv-v">${escapeHtml(p.hit)}</div></div>
+              <div><div class="kv-k">자기부담금</div><div class="kv-v">${escapeHtml(p.ded)}</div></div>
+              <div><div class="kv-k">분실·도난</div><div class="kv-v">${escapeHtml(p.loss)}</div></div>
+            </div>
+            <p class="res-note">${escapeHtml(p.note)}</p>
+            <div class="source-line">${escapeHtml(p.src)}</div>
+            ${p.url ? `<a class="btn ${ok ? "primary" : ""}" href="${p.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${p.url}')">${escapeHtml(p.cta || "공식 페이지 확인")} ↗</a>` : ""}
+          </article>
+        `;
+      }).join("")}
+    </div>
+    <div class="nav-row" style="margin-top:12px;">
+      <button class="btn" onclick="goStep(2)">← 조건 수정</button>
+      <button class="btn" onclick="goStep(1)">다른 기종 보기</button>
+    </div>
+  `;
+}
+
+function openExternal(ev, url) {
+  if (!url) return false;
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  let w = null;
+  try { w = window.open(url, "_blank"); } catch (e) { w = null; }
+  if (w) { try { w.opener = null; } catch (e) {} return false; }
+  try { window.location.href = url; } catch (e) {}
+  return false;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function pill(key, val, label) {
+  return `<button class="pill ${state[key] === val ? "active" : ""}" onclick="setCond('${key}','${val}')">${label}</button>`;
+}
+function setCond(key, val) {
+  state[key] = val;
+  if (key === "buy" && val !== "unlocked") state.carrier = val;
+  render();
+}
+function selectModel(id) { state.modelId = id; state.customModel = ""; render(); }
+function setCat(c) { state.cat = c; render(); }
+function onSearch(v) {
+  state.query = v; render();
+  const b = document.getElementById("qBox");
+  if (b) { b.focus(); b.setSelectionRange(v.length, v.length); }
+}
+function submitCustom() {
+  const inp = document.getElementById("customInput");
+  const v = inp ? inp.value.trim() : "";
+  if (!v) return;
+  state.customModel = v;
+  logQuery({ type: "custom", model: v, matchedCount: 0, note: "기종 직접 입력" });
+  state.step = 3;
+  render();
+}
+function clearCustom() { state.customModel = ""; state.step = 1; render(); }
+
+/* =========================================================
+   4) 익명 조회 로그 (localStorage + 웹훅)
+   ========================================================= */
+function readLogs() {
+  try {
+    const raw = localStorage.getItem(LOG_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+let lastSignature = "";
+let lastSignatureAt = 0;
+
+function logQuery(entry) {
+  // 같은 조건을 몇 초 안에 다시 조회한 경우(뒤로 갔다 다시 진입 등) 중복 기록을 남기지 않습니다.
+  const signature = [entry.type, entry.model, state.buy, state.carrier, state.age].join("|");
+  const nowMs = Date.now();
+  if (signature === lastSignature && nowMs - lastSignatureAt < 5000) return;
+  lastSignature = signature;
+  lastSignatureAt = nowMs;
+
+  const record = {
+    timestamp: new Date().toISOString(),
+    type: entry.type,
+    model: entry.model,
+    buy: state.buy,
+    carrier: state.carrier,
+    age: state.age,
+    matchedCount: entry.matchedCount,
+    note: entry.note || ""
+  };
+
+  // 1) 항상 로컬에 저장
+  try {
+    const logs = readLogs();
+    logs.push(record);
+    while (logs.length > LOG_LIMIT) logs.shift();
+    localStorage.setItem(LOG_KEY, JSON.stringify(logs));
+  } catch (e) { /* 저장 공간 부족 등은 무시 */ }
+
+  // 2) 웹훅이 설정되어 있으면 구글시트로 전송 (응답은 읽지 않음)
+  if (WEBHOOK_URL) {
+    try {
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(record)
+      }).catch(() => {});
+    } catch (e) { /* 네트워크 실패는 조회를 막지 않음 */ }
+  }
+
+  renderLogs();
+}
+
+function renderLogs() {
+  const logs = readLogs();
+  const now = Date.now();
+  const week = logs.filter(l => (now - new Date(l.timestamp).getTime()) < 7 * 24 * 3600 * 1000).length;
+  const lookups = logs.filter(l => l.type === "lookup").length;
+
+  document.getElementById("logStats").innerHTML = `
+    <div class="log-stat">전체 <b>${logs.length}</b>건</div>
+    <div class="log-stat">최근 7일 <b>${week}</b>건</div>
+    <div class="log-stat">조건 대조 <b>${lookups}</b>건</div>
+    <div class="log-stat">직접 입력 <b>${logs.length - lookups}</b>건</div>
+  `;
+
+  const recent = logs.slice(-5).reverse();
+  document.getElementById("logList").innerHTML = recent.length
+    ? recent.map(l => {
+        const t = new Date(l.timestamp);
+        const pad = n => String(n).padStart(2, "0");
+        const ts = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+        const tag = l.type === "custom" ? "직접입력" : "조건대조";
+        return `<li><span class="t">${ts}</span>[${tag}] ${escapeHtml(l.model)} · 부합 ${l.matchedCount}건</li>`;
+      }).join("")
+    : `<li style="color:var(--muted);border:0;">아직 기록이 없습니다. STEP 3까지 진행하면 자동으로 쌓입니다.</li>`;
+}
+
+function csvCell(v) {
+  const s = String(v == null ? "" : v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function downloadCsv() {
+  const logs = readLogs();
+  const head = ["기록시각", "조회유형", "기종명", "구매경로", "회선", "경과일", "부합상품수", "비고"];
+  const lines = [head.join(",")];
+  logs.forEach(l => {
+    lines.push([
+      l.timestamp, l.type === "custom" ? "직접입력" : "조건대조", l.model,
+      BUY_LABEL[l.buy] || l.buy, CARRIER_LABEL[l.carrier] || l.carrier,
+      AGE_LABEL[l.age] || l.age, l.matchedCount, l.note
+    ].map(csvCell).join(","));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "IT기기_조회로그_" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+render();
+renderLogs();
+</script>
+</body>
+</html>
