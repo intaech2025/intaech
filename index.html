@@ -1701,7 +1701,7 @@ function condText(m, st) {
 function buyOptions(m) {
   const k = catKind(m.cat);
   if (k === "phone") {
-    return [["unlocked", buyLabel("unlocked", m)], ["kt", "KT 개통"], ["skt", "SKT 개통"], ["lgu", "LG U+ 개통"], ["overseas", "해외직구"]];
+    return [["unlocked", buyLabel("unlocked", m)], ["skt", "SKT 개통"], ["kt", "KT 개통"], ["lgu", "LG U+ 개통"], ["overseas", "해외직구"]];
   }
   if (k === "optional") {
     return [["unlocked", "자급제(Wi-Fi)"], ["cellular", "셀룰러 개통"], ["overseas", "해외직구"]];
@@ -2116,10 +2116,10 @@ function renderStep2() {
         <div class="q-label">${catKind(m.cat) === "phone" ? "현재 사용 중인 회선" : "개통할 회선"}</div>
         <div class="pill-row">
           ${catKind(m.cat) === "phone" ? pill("carrier", "none", "회선 없음 (Wi-Fi 전용)") : ""}
-          ${pill("carrier", "mvno", "알뜰폰 (MVNO)")}
-          ${pill("carrier", "kt", "KT")}
           ${pill("carrier", "skt", "SKT")}
+          ${pill("carrier", "kt", "KT")}
           ${pill("carrier", "lgu", "LG U+")}
+          ${pill("carrier", "mvno", "알뜰폰 (MVNO)")}
         </div>
         <div style="font-size:11px;color:var(--muted);margin-top:6px;">${catKind(m.cat) === "phone"
           ? "통신 요금제 없이 쓰는 기기는 ‘회선 없음’을 고르세요. 통신사 전용 상품은 자동으로 제외됩니다."
