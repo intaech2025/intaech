@@ -1401,6 +1401,116 @@ EXTRA_MODELS.forEach(r => {
    - msrp는 출고가 참고값(원). 확인된 값은 false, 근사치는 true(msrpEst).
    - subs는 삼성 AI 구독클럽 가입 대상 여부(삼성닷컴 FAQ 2026-12 기준).
    ========================================================= */
+/* =========================================================
+   삼성 AI 구독클럽 데이터 — 웹에서는 data/subscription-club.json 을 읽어 덮어씁니다.
+   (아래 상수는 그 파일과 같은 내용의 내장 사본입니다. 파일만 고치면 화면이 따라갑니다.)
+   status: "closed" | "open"  ·  targets 에 기종을 추가하면 그 기종의 구독 카드가 자동으로 생깁니다.
+   ========================================================= */
+const SUB_CLUB = {
+  "programName": "갤럭시 AI 구독클럽",
+  "status": "closed",
+  "statusChecked": "2026-12-14",
+  "note": "기존 가입자는 약정 조건이 그대로 유지됩니다. 신규 신청은 현재 받지 않습니다(재개 시 업데이트).",
+  "targets": [
+    {
+      "model": "galaxy_fold8",
+      "modelName": "갤럭시 Z 폴드8 / 폴드8 울트라",
+      "terms": [
+        {
+          "months": 12,
+          "monthlyKrw": 9900,
+          "residualPct": 50
+        },
+        {
+          "months": 24,
+          "monthlyKrw": 9900,
+          "residualPct": 40
+        },
+        {
+          "months": 36,
+          "monthlyKrw": 14500,
+          "residualPct": 25
+        }
+      ],
+      "src": "삼성닷컴 New 갤럭시 AI 구독클럽 안내·FAQ",
+      "checked": "2026-12-14"
+    },
+    {
+      "model": "galaxy_flip8",
+      "modelName": "갤럭시 Z 플립8",
+      "terms": [
+        {
+          "months": 12,
+          "monthlyKrw": 8900,
+          "residualPct": 50
+        },
+        {
+          "months": 24,
+          "monthlyKrw": 8900,
+          "residualPct": 50
+        },
+        {
+          "months": 36,
+          "monthlyKrw": 11500,
+          "residualPct": 25
+        }
+      ],
+      "src": "삼성닷컴 New 갤럭시 AI 구독클럽 안내·FAQ",
+      "checked": "2026-12-14"
+    },
+    {
+      "model": "galaxy_s26fe",
+      "modelName": "갤럭시 S26 FE",
+      "terms": [
+        {
+          "months": 12,
+          "monthlyKrw": 6900,
+          "residualPct": 50
+        },
+        {
+          "months": 24,
+          "monthlyKrw": 6900,
+          "residualPct": 40
+        },
+        {
+          "months": 36,
+          "monthlyKrw": 8900,
+          "residualPct": 25
+        }
+      ],
+      "src": "삼성닷컴 New 갤럭시 AI 구독클럽 안내·FAQ",
+      "checked": "2026-12-14"
+    }
+  ]
+};
+
+function subTarget(m) {
+  return (SUB_CLUB.targets || []).find(t => t.model === (m && m.id)) || null;
+}
+function subTerm(t, term) {
+  return t ? (t.terms || []).find(x => Number(x.months) === Number(term)) || null : null;
+}
+function aiClubFee(m, term) {
+  const x = subTerm(subTarget(m), term);
+  return x ? Number(x.monthlyKrw) : null;
+}
+function aiClubRate(m, term) {
+  const x = subTerm(subTarget(m), term);
+  return x ? Number(x.residualPct) / 100 : 0.4;
+}
+function aiClubOpen() { return SUB_CLUB.status === "open"; }
+// 구독을 이번 계산에 넣을지: 가입 가능 상태면 구매 방식 선택, 종료 상태면 '기존 가입자 비교' 토글
+function subsInCalc(m, st) {
+  if (!m || !m.subsEligible) return false;
+  return aiClubOpen() ? st.subs === "ai_club" : !!st.includeSubs;
+}
+// 구입 방식 선택지: 비갤럭시는 숨김, 대상 아닌 갤럭시는 비활성, 대상 기기는 (종료 상태면) 안내 카드
+function subsUi(m) {
+  if (!m || m.cat !== "스마트폰" || m.brand !== "삼성") return "hidden";
+  if (!m.subsEligible) return "disabled";
+  return aiClubOpen() ? "enabled" : "closed";
+}
+
 const META = {
   // 스마트폰 · 애플
   iphone_duo:      { brand: "애플", series: "아이폰", msrp: 3290000 },
@@ -1497,7 +1607,7 @@ MODELS.forEach(m => {
   m.series = e.series || m.series || "기타";
   m.msrp = e.msrp || m.msrp || 0;
   m.msrpEst = !!e.est || !e.msrp;
-  m.subsEligible = !!e.subs;
+  m.subsEligible = !!e.subs || (SUB_CLUB.targets || []).some(t => t.model === m.id);
   // domestic: 국내 정식 발매 여부 / hasInsurance: 가입 가능한 보험·케어가 확인됐는지
   m.domestic = e.domestic !== false;
   m.hasInsurance = e.hasInsurance != null ? !!e.hasInsurance : m.plans.some(planIsInsurance);
@@ -1540,6 +1650,7 @@ let state = {
   care: "cover",
   subs: "none",
   subsTerm: "24",
+  includeSubs: false,
   query: ""
 }
 
@@ -1603,7 +1714,7 @@ function normalizeCond(m) {
   const valid = k === "phone" ? ["unlocked", "kt", "skt", "lgu", "overseas"]
     : k === "optional" ? ["unlocked", "cellular", "overseas"]
     : ["unlocked", "market", "overseas"];
-  if (!AI_CLUB.available && state.subs === "ai_club") state.subs = "none";
+  if (!aiClubOpen() && state.subs === "ai_club") state.subs = "none";
   if (valid.indexOf(state.buy) < 0) state.buy = "unlocked";
   if (k === "none") state.carrier = "none";
   else if (k === "optional") {
@@ -1622,74 +1733,40 @@ const OVERSEAS_WHY = "해외직구 단말 — 삼성·통신사·카카오페이
 const CARRIER_LABEL = { mvno: "알뜰폰", kt: "KT", skt: "SKT", lgu: "LG U+", none: "회선 없음 (Wi-Fi 전용)" };
 const NO_LINE_CATS = ["노트북", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블"];
 
-/* =========================================================
-   삼성 AI 구독클럽 — 공식 가입 대상 기기에만 (삼성닷컴 FAQ 2026-12 확인)
-   · 대상: 갤럭시 Z 폴드8 울트라 / 폴드8 / 플립8, 갤럭시 S26 FE
-   · 월 이용료(부가세 포함): 폴드8 계열 1·2년형 9,900 · 3년형 14,500
-                            플립8 8,900 · 11,500 / S26 FE 6,900 · 8,900
-   · 반납 잔존가: 1년형 50% · 2년형 40% · 3년형 25% (Z 플립8은 2년형도 50%)
-   · 1·2년형은 ‘삼성케어플러스 스마트폰 파손+’, 3년형은 분실·파손 36개월
-   · 중도 해지 환불 불가, IMEI 등록은 구매 후 60일 이내,
-     반납은 종료월 포함 2개월 이내 · 민팃 ATM
-   ========================================================= */
-const AI_CLUB = {
-  name: "삼성 AI 구독클럽",
-  termLabel: { 12: "1년형", 24: "2년형", 36: "3년형" },
-  feeByModel: {
-    galaxy_fold8: { 12: 9900, 24: 9900, 36: 14500 },
-    galaxy_flip8: { 12: 8900, 24: 8900, 36: 11500 },
-    galaxy_s26fe: { 12: 6900, 24: 6900, 36: 8900 }
-  },
-  rate: { 12: 0.50, 24: 0.40, 36: 0.25 },
-  rateException: { galaxy_flip8: { 24: 0.50 } },
-  available: false,                                   // 2026-12-14 기준 신규 가입 종료
-  closedNote: "2026-12-14 기준 신규 가입 종료",
-  caveat: "가입 대상 기기·요금은 삼성닷컴 FAQ에서 자주 바뀌니 결제 전 확인하세요."
-};
-function aiClubFee(m, term) {
-  const o = AI_CLUB.feeByModel[(m && m.id) || ""];
-  return o ? o[term] : null;
-}
-function aiClubRate(m, term) {
-  const e = AI_CLUB.rateException[(m && m.id) || ""];
-  return (e && e[term]) || AI_CLUB.rate[term] || 0.4;
-}
-// 구입 방식 선택지: 비갤럭시는 숨김, 대상 아닌 갤럭시는 비활성 + 사유
-function subsUi(m) {
-  if (!m || m.cat !== "스마트폰" || m.brand !== "삼성") return "hidden";
-  if (!m.subsEligible) return "disabled";
-  return AI_CLUB.available ? "enabled" : "closed";
-}
 function aiClubPlan(m, st) {
   const term = Number(st.subsTerm) || 24;
   const fee = aiClubFee(m, term) || 0;
   const rate = aiClubRate(m, term);
-  const label = AI_CLUB.termLabel[term] || "2년형";
+  const label = ({ 12: "1년형", 24: "2년형", 36: "3년형" })[term] || "2년형";
   const withLoss = term === 36;
+  const closed = !aiClubOpen();
   return P({
     name: "삼성 AI 구독클럽 " + label,
     isSubs: true,
     subsTerm: term,
     residualRate: rate,
-    ok: c => !!AI_CLUB.available && !!m.subsEligible && c.subs === "ai_club" && c.buy === "unlocked" && c.age !== "over60",
+    tag: closed ? (SUB_CLUB.statusChecked + " 기준 신규 가입 종료") : "신규 가입 가능",
+    ok: c => subsInCalc(m, c) && c.buy === "unlocked" && c.age !== "over60",
     why: !m.subsEligible
-      ? "현재 구독클럽 가입 대상 아님 (대상: Z 폴드8 울트라·폴드8·플립8, S26 FE)"
-      : (!AI_CLUB.available
-        ? "신규 가입 종료 — 삼성닷컴 안내에 '지금은 신규 신청이 불가능합니다'가 표시됩니다 (2026-12-14 기준)"
+      ? "현재 구독클럽 대상 기종이 아닙니다 (대상: " + (SUB_CLUB.targets || []).map(t => t.modelName).join("·") + ")"
+      : (closed
+        ? "신규 가입 종료 — 기존 가입자 약정 조건은 유지됩니다. STEP 4에서 '기존 가입자 조건으로 비교'를 켜면 계산에 들어갑니다."
         : "삼성닷컴·패밀리몰 자급제 구매 시 신청 대상이며, 이미 쓰던 기기(60일 초과)는 가입할 수 없습니다"),
     price: "월 " + fee.toLocaleString("ko-KR") + "원 (" + label + "·부가세 포함)",
     ded: "수리비의 25%" + (withLoss ? " · 분실 자기부담 25%" : ""),
     hit: label + " 구독료 " + won(fee * term) + " + 파손 자기부담 25%",
     loss: withLoss ? "포함 — 연 1회 · 자기부담 25%" : "미포함 (1·2년형은 파손형만 포함)",
-    note: "약정 종료 뒤 기기를 반납하면 삼성닷컴 기준가의 " + Math.round(rate * 100) + "%를 잔존가로 보장합니다. 파손 보상 횟수 무제한·생활 기스 반납 가능, 반납은 종료월 포함 2개월 이내 민팃 ATM. 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. " + AI_CLUB.caveat,
+    note: "약정 종료 뒤 기기를 반납하면 삼성닷컴 기준가의 " + Math.round(rate * 100) + "%를 잔존가로 보장합니다. 파손 보상 횟수 무제한·생활 기스 반납 가능, 반납은 종료월 포함 2개월 이내 민팃 ATM. 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. " + (SUB_CLUB.note || "") + " 삼성닷컴 공개 정보 기준입니다.",
     src: SRC.aiClub,
     url: URLS.aiClub,
     cta: "삼성닷컴 공식 안내 페이지"
   });
 }
+
 // STEP 2에서 고른 구매 방식이 실제로 적용될 때의 기간(개월)
 function monthsOf(st) {
-  return st.subs === "ai_club" ? (Number(st.subsTerm) || 24) : (Number(st.hold) || 24);
+  if (st.subs === "ai_club") return Number(st.subsTerm) || 24;
+  return Number(st.hold) || 24;
 }
 
 function currentModel() { return MODELS.find(m => m.id === state.modelId) || MODELS[0]; }
@@ -1996,21 +2073,22 @@ function renderStep2() {
           ${su === "closed" ? `<button class="pill disabled" disabled>삼성 AI 구독클럽 (선택 불가)</button>` : ""}
         </div>
         ${su === "hidden" ? `<div class="tiny">갤럭시 스마트폰 구매 시에만 해당합니다(아이폰·맥·아이패드는 AI 구독클럽 대상이 아님).</div>` : ""}
-        ${su === "closed" ? `<div class="tiny"><strong>선택 불가 · ${AI_CLUB.closedNote}</strong> — 삼성닷컴 안내에 '지금은 신규 신청이 불가능합니다 / 본 프로그램은 가입이 종료되었습니다'가 표시됩니다. 아래 요금·잔존가는 참고 정보이며 비교 계산에는 넣지 않습니다.</div>
+        ${su === "closed" ? `<div class="tiny"><strong>${escapeHtml(SUB_CLUB.statusChecked)} 기준 신규 가입 종료</strong> — ${escapeHtml(SUB_CLUB.note || "")} 삼성닷컴 안내에 '지금은 신규 신청이 불가능합니다 / 본 프로그램은 가입이 종료되었습니다'가 표시됩니다.</div>
         <div class="subs-box">
-          <div class="subs-head">삼성 AI 구독클럽 · 참고 정보</div>
-          <div class="subs-facts">
-            <div class="subs-fact">월 구독료(2년형)<b>${won(aiClubFee(m, 24))}</b></div>
-            <div class="subs-fact">반납 잔존가(2년형)<b>기준가의 ${Math.round(aiClubRate(m, 24) * 100)}%</b></div>
-            <div class="subs-fact">파손 보장<b>횟수 무제한 · 25%</b></div>
-            <div class="subs-fact">분실·도난<b>3년형만 포함</b></div>
-          </div>
-          <div class="tiny">${AI_CLUB.caveat}</div>
+          <div class="subs-head">삼성 AI 구독클럽 · 기존 가입자 조건 <span class="badge warn">${escapeHtml(SUB_CLUB.statusChecked)} 기준 신규 가입 종료</span></div>
+          <div class="tiny">기존 가입자는 약정 조건이 그대로 유지됩니다. 신규 신청은 현재 받지 않습니다(재개 시 업데이트). 아래는 기존 가입자가 자기 조건을 확인하기 위한 참고 정보입니다.</div>
+          <table class="cost-table" style="margin-top:8px;">
+            <thead><tr><th>약정</th><th>월 요금</th><th>반납 잔존가</th><th>분실·도난</th></tr></thead>
+            <tbody>
+              ${[12, 24, 36].map(tm => `<tr><td>${tm === 12 ? "1년형" : tm === 24 ? "2년형" : "3년형"}</td><td class="num">${won(aiClubFee(m, tm))}</td><td class="num">기준가의 ${Math.round(aiClubRate(m, tm) * 100)}%</td><td>${tm === 36 ? "포함" : "미포함"}</td></tr>`).join("")}
+            </tbody>
+          </table>
+          <div class="tiny">반납은 종료월 포함 2개월 이내·민팃 ATM, 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. 출고가·잔존가는 참고값이며 삼성닷컴 시세에 따라 달라집니다. 대상 기종: ${escapeHtml((SUB_CLUB.targets || []).map(t => t.modelName).join(" · "))}</div>
         </div>` : ""}
         ${su === "disabled" ? `<div class="tiny"><strong>현재 구독클럽 가입 대상 아님.</strong> ${escapeHtml(m.name)}은(는) 삼성닷컴 FAQ의 가입 대상 기기(Z 폴드8 울트라·폴드8·플립8, S26 FE)에 없습니다. 대상 기기를 고르면 이 선택지가 열립니다.</div>` : ""}
         ${subsOn ? `
         <div class="subs-box">
-          <div class="subs-head">삼성 AI 구독클럽 · ${AI_CLUB.termLabel[term]}</div>
+          <div class="subs-head">삼성 AI 구독클럽 · ${{ 12: "1년형", 24: "2년형", 36: "3년형" }[term]} <span class="badge ok">신규 가입 가능</span></div>
           <div class="pill-row" style="margin-top:8px;">
             ${pill("subsTerm", "12", "1년형")}${pill("subsTerm", "24", "2년형")}${pill("subsTerm", "36", "3년형")}
           </div>
@@ -2020,7 +2098,7 @@ function renderStep2() {
             <div class="subs-fact">파손 보장<b>횟수 무제한 · 25%</b></div>
             <div class="subs-fact">분실·도난<b>${term === 36 ? "연 1회 포함" : "1·2년형 미포함"}</b></div>
           </div>
-          <div class="tiny">월 구독료는 부가세 포함이고 기기값은 구매할 때 따로 냅니다. 반납은 종료월 포함 2개월 이내·민팃 ATM, 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. 출고가·잔존가는 참고값이며 삼성닷컴 시세에 따라 달라집니다. ${AI_CLUB.caveat}</div>
+          <div class="tiny">월 구독료는 부가세 포함이고 기기값은 구매할 때 따로 냅니다. 반납은 종료월 포함 2개월 이내·민팃 ATM, 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. 출고가·잔존가는 참고값이며 삼성닷컴 시세에 따라 달라집니다. 삼성닷컴 공개 정보 기준입니다.</div>
         </div>` : ""}
       </div>
       <div class="q-block">
@@ -2111,7 +2189,7 @@ function renderStep3() {
     ${tabletGuide}
     <div class="summary-strip">
       <strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.repair)}<br>
-      <span style="color:var(--muted);">입력 조건: ${condText(m, state)}${state.subs === "ai_club" && m.subsEligible ? " · AI 구독클럽 " + AI_CLUB.termLabel[Number(state.subsTerm)] : ""} → 공식 상품표 조건 부합 <strong style="color:var(--accent-ink);">${matched.length}건</strong> / 전체 ${allPlans.length}건</span>
+      <span style="color:var(--muted);">입력 조건: ${condText(m, state)}${subsInCalc(m, state) ? " · AI 구독클럽 " + ({ 12: "1년형", 24: "2년형", 36: "3년형" }[Number(state.subsTerm)] || "") : ""} → 공식 상품표 조건 부합 <strong style="color:var(--accent-ink);">${matched.length}건</strong> / 전체 ${allPlans.length}건</span>
     </div>
     <div class="res-list">
       ${sorted.map(p => {
@@ -2120,7 +2198,7 @@ function renderStep3() {
         return `
           <article class="res-card ${ok ? "fit" : "disabled"}">
             <div class="res-head">
-              <h3 class="res-name">${escapeHtml(p.name)}</h3>
+              <h3 class="res-name">${escapeHtml(p.name)}${p.tag ? ` <span class="badge warn">${escapeHtml(p.tag)}</span>` : ""}</h3>
               <span class="badge ${ok ? "ok" : "no"}">${ok ? "조건 부합" : "제외/불가"}</span>
             </div>
             ${!ok && why ? `<p class="res-note" style="color:var(--bad);"><strong>제외 사유:</strong> ${escapeHtml(why)}</p>` : ""}
@@ -2594,7 +2672,7 @@ function renderStep4() {
   const m = currentModel();
   const months = monthsOf(state);
   const probs = riskProbs(state);
-  const subOn = state.subs === "ai_club" && !!m.subsEligible && AI_CLUB.available;
+  const subOn = subsInCalc(m, state);
   const matched = plansFor(m, state);
   const ev = expectedEvents(state);
 
@@ -2614,10 +2692,18 @@ function renderStep4() {
       <div class="q-block">
         <div class="q-label">이 기기를 몇 년 쓰실 계획인가요?</div>
         ${subOn
-          ? `<div class="tiny">AI 구독클럽 ${AI_CLUB.termLabel[Number(state.subsTerm)]} 약정에 맞춰 ${months}개월로 계산합니다. 기간은 STEP 2 구매 방식에서 바꿀 수 있습니다.</div>`
+          ? `<div class="tiny">AI 구독클럽 ${{ 12: "1년형", 24: "2년형", 36: "3년형" }[Number(state.subsTerm)] || ""} 약정(${months}개월)으로 계산합니다. 기간은 STEP 2 구매 방식에서 바꿀 수 있습니다.</div>`
           : `<div class="pill-row">${pill("hold", "12", "1년 이내")}${pill("hold", "24", "2년 정도")}${pill("hold", "36", "3년 이상")}</div>
         <div class="tiny">보험료·구독료를 그 개월 수만큼 쌓아 계산하고, 마지막 달에 잔존가 회수를 반영합니다.</div>`}
       </div>
+      ${m.subsEligible ? `<div class="q-block">
+        <div class="q-label">AI 구독클럽 기존 가입자 조건으로 비교</div>
+        <div class="pill-row"><button class="pill ${state.includeSubs ? "active" : ""}" onclick="toggleSubsCompare()">${state.includeSubs ? "비교에 포함됨" : "비교에 포함"}</button></div>
+        <div class="tiny">${aiClubOpen()
+          ? "지금은 신규 가입이 가능한 상태라 구매 방식에서 고른 구독이 그대로 계산에 들어갑니다."
+          : escapeHtml(SUB_CLUB.statusChecked) + " 기준 신규 가입 종료된 프로그램입니다. 기존 가입자라면 약정 조건을 이 계산에 넣어 비교할 수 있습니다(기본은 제외)."}
+        </div>
+      </div>` : ""}
       <div class="q-block">
         <div class="q-label">보험료와 보장 중 어느 쪽에 비중을 더 두시나요?</div>
         <div class="pill-row">${pill("care", "budget", "보험료 아끼는 쪽")}${pill("care", "cover", "보장 넓은 쪽")}</div>
@@ -2632,7 +2718,7 @@ function renderStep4() {
   const head = `
     <div class="summary-strip">
       <strong>${escapeHtml(m.name)}</strong> · 출고가 ${m.msrp ? won(m.msrp) + (m.msrpEst ? " (참고값)" : "") : "미확인"}<br>
-      <span style="color:var(--muted);">${condText(m, state)}${subOn ? " · AI 구독클럽 " + AI_CLUB.termLabel[Number(state.subsTerm)] : ""} · ${months}개월 기준<br>
+      <span style="color:var(--muted);">${condText(m, state)}${subOn ? " · AI 구독클럽 " + ({ 12: "1년형", 24: "2년형", 36: "3년형" }[Number(state.subsTerm)] || "") : ""} · ${months}개월 기준<br>
       기대 사고: 파손 ${expectedEvents(state).damage.toFixed(2)}회 · 분실 ${expectedEvents(state).loss.toFixed(2)}회</span>
     </div>`;
 
@@ -2662,7 +2748,7 @@ function renderStep4() {
   if (!opt.picked.length) return noCalc("계산에 쓸 수 있는 요금 정보가 없습니다. 아래 전 상품 목록을 확인하세요.");
 
   let subCombo = opt.bestSub;
-  if (!subCombo && m.subsEligible && AI_CLUB.available) subCombo = subsHypo(m, state);
+  if (!subCombo && m.subsEligible && (aiClubOpen() || state.includeSubs)) subCombo = subsHypo(m, state);
   const insCombo = opt.bestNoSub;
 
   /* --- 두 정렬 기준: 기대비용 / 최악 1회 부담 --- */
@@ -2894,8 +2980,46 @@ function escapeHtml(s) {
 function pill(key, val, label) {
   return `<button class="pill ${state[key] === val ? "active" : ""}" onclick="setCond('${key}','${val}')">${label}</button>`;
 }
+// data/subscription-club.json 이 있으면 그 값으로 덮어씁니다(파일만 고치면 화면이 따라감).
+function applySubClubData(d) {
+  if (!d) return false;
+  if (d.programName) SUB_CLUB.programName = d.programName;
+  if (d.status) SUB_CLUB.status = d.status;
+  if (d.statusChecked) SUB_CLUB.statusChecked = d.statusChecked;
+  if (d.note) SUB_CLUB.note = d.note;
+  if (Array.isArray(d.targets)) SUB_CLUB.targets = d.targets;
+  // 데이터에만 있는 대상 기종(예: 갤럭시 S27)은 기종 스텁을 만들어 트리에 자동으로 올립니다.
+  (SUB_CLUB.targets || []).forEach(t => {
+    if (!t || !t.model || MODELS.some(m => m.id === t.model)) return;
+    MODELS.push({
+      id: t.model, cat: "스마트폰", brand: "삼성",
+      series: /FE|S\d/.test(t.modelName || "") ? "갤럭시 S" : "갤럭시 Z",
+      name: t.modelName || t.model, sub: "구독클럽 대상 · 출고가 확인 필요",
+      repair: "공식 수리비 확인 필요", plans: [], msrp: 0, msrpEst: true,
+      domestic: true, hasInsurance: false, status: "standby", lastChecked: SRC.checked, watchFor: "insurance"
+    });
+  });
+  MODELS.forEach(m => { m.subsEligible = (SUB_CLUB.targets || []).some(t => t.model === m.id); });
+  if (!aiClubOpen() && state.subs === "ai_club") state.subs = "none";
+  return true;
+}
+function loadSubscriptionClub() {
+  try {
+    if (typeof fetch !== "function") return;
+    const r = fetch("data/subscription-club.json", { cache: "no-cache" });
+    if (!r || typeof r.then !== "function") return;
+    r.then(res => (res && res.ok && typeof res.json === "function") ? res.json() : null)
+      .then(d => { if (applySubClubData(d)) render(); })
+      .catch(() => {});
+  } catch (e) { /* 내장 사본으로 동작 */ }
+}
+function toggleSubsCompare() {
+  state.includeSubs = !state.includeSubs;
+  if (state.includeSubs) state.subsTerm = String(Number(state.hold) || 24);
+  render();
+}
 function setCond(key, val) {
-  if (key === "subs" && val === "ai_club" && !AI_CLUB.available) return;   // 가입 종료
+  if (key === "subs" && val === "ai_club" && !aiClubOpen()) return;   // 신규 가입 종료
   state[key] = val;
   if (key === "buy" && (val === "kt" || val === "skt" || val === "lgu")) state.carrier = val;
   // 구독클럽은 자급제 구매에서만 신청할 수 있습니다.
@@ -3040,6 +3164,7 @@ function downloadCsv() {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
+loadSubscriptionClub();
 applyHash();
 render();
 renderLogs();
