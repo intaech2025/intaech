@@ -1962,8 +1962,8 @@ function applyHash() {
   }
   if (!found) {
     // 해시에 기종이 없으면 그 브랜드·시리즈의 첫 기종으로 맞춥니다.
-    const pool = MODELS.filter(x => x.cat === state.cat && x.brand === state.brand && (!state.series || x.series === state.series));
-    const first = pool[0] || MODELS.filter(x => x.cat === state.cat)[0];
+    const pool = modelsForTab(state.cat).filter(x => x.brand === state.brand && (!state.series || x.series === state.series));
+    const first = pool[0] || modelsForTab(state.cat)[0];
     if (first) { state.modelId = first.id; state.series = first.series; state.customModel = ""; }
   }
   normalizeCond(currentModel());
