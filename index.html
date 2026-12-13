@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>IT 기기 구매 가이드 | 구독과 보험 조건 대조 (공식 자료 기준)</title>
+<title>IT 기기 보험 비교 가이드 | 구독·보험 조건 대조 (공식 자료 기준)</title>
 <meta name="description" content="지금 사려는 기기의 AI 구독클럽·단말보험·제조사 케어를 같은 기준으로 비교합니다. 국내 정식 발매 기종만, 가입 가능한 보험이 확인된 기종만 표시하며 보험 모집·중개가 아닙니다.">
-<meta property="og:title" content="IT 기기 구매 가이드 · 구독과 보험 조건 대조">
+<meta property="og:title" content="IT 기기 보험 비교 가이드 · 구독과 보험 조건 대조">
 <meta property="og:description" content="기종별 보험료·자기부담·잔존가를 같은 기준으로 계산해 비교합니다. 공식 자료 기준·참고용.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -161,9 +161,9 @@
 
   footer {
     margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px; font-size: 12px; color: var(--muted);
+    padding: 14px; font-size: 10.5px; color: var(--muted); line-height: 1.65;
   }
-  footer strong { color: var(--ink); }
+  footer strong { color: var(--ink); font-size: 11px; }
   footer a { color: var(--accent); }
 
   /* 로그 패널 */
@@ -172,7 +172,7 @@
     padding: 14px; font-size: 12px; color: var(--muted);
   }
   .log-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .log-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .log-title { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .log-stats { display: flex; gap: 6px; flex-wrap: wrap; }
   .log-stat { background: var(--surface-2); border-radius: 8px; padding: 6px 9px; font-size: 11px; }
   .log-stat b { font-family: var(--mono); color: var(--ink); font-size: 12px; }
@@ -269,8 +269,9 @@
   .calc-details summary { font-size: 12px; font-weight: 700; cursor: pointer; }
   .calc-body { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
   .calc-body code { font-family: var(--mono); font-size: 10.5px; color: var(--ink); background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
-  .legal { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 11px; color: var(--muted); line-height: 1.6; }
-  .legal strong { color: var(--ink); }
+  .legal { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 10.5px; color: var(--muted); line-height: 1.65; }
+  .legal strong { color: var(--ink); font-size: 11px; }
+  .subs-note { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10px; line-height: 1.55; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -282,8 +283,8 @@
 
   <header>
     <div class="kicker">DEVICE BUY GUIDE · 2026.12</div>
-    <h1>IT 기기 구매 가이드 · 구독과 보험 조건 대조</h1>
-    <p class="sub">지금 사려는 기기를 고르면, AI 구독클럽과 단말보험의 예상 비용을 같은 기준으로 3분 안에 비교합니다.</p>
+    <h1>IT 기기 보험 비교 가이드 · 구독과 보험 조건 대조</h1>
+    <p class="sub">사려는 기기거나 이미 가입한 보험·구독이면, 조건을 넣고 같은 기준으로 나란히 대조합니다. 새로 가입할 때와 기존 가입자 모두 같은 표로 비교합니다.</p>
   </header>
 
   <div class="stepper">
@@ -1503,13 +1504,13 @@ function aiClubOpen() { return SUB_CLUB.status === "open"; }
 // 구독을 이번 계산에 넣을지: 가입 가능 상태면 구매 방식 선택, 종료 상태면 '기존 가입자 비교' 토글
 function subsInCalc(m, st) {
   if (!m || !m.subsEligible) return false;
-  return aiClubOpen() ? st.subs === "ai_club" : !!st.includeSubs;
+  return st.subs === "ai_club";
 }
 // 구입 방식 선택지: 비갤럭시는 숨김, 대상 아닌 갤럭시는 비활성, 대상 기기는 (종료 상태면) 안내 카드
 function subsUi(m) {
   if (!m || m.cat !== "스마트폰" || m.brand !== "삼성") return "hidden";
   if (!m.subsEligible) return "disabled";
-  return aiClubOpen() ? "enabled" : "closed";
+  return "enabled";
 }
 
 const META = {
@@ -1715,7 +1716,7 @@ function normalizeCond(m) {
   const valid = k === "phone" ? ["unlocked", "kt", "skt", "lgu", "overseas"]
     : k === "optional" ? ["unlocked", "cellular", "overseas"]
     : ["unlocked", "market", "overseas"];
-  if (!aiClubOpen() && state.subs === "ai_club") state.subs = "none";
+  if (!m.subsEligible && state.subs === "ai_club") state.subs = "none";
   if (valid.indexOf(state.buy) < 0) state.buy = "unlocked";
   if (k === "none") state.carrier = "none";
   else if (k === "optional") {
@@ -1751,7 +1752,7 @@ function aiClubPlan(m, st) {
     why: !m.subsEligible
       ? "현재 구독클럽 대상 기종이 아닙니다 (대상: " + (SUB_CLUB.targets || []).map(t => t.modelName).join("·") + ")"
       : (closed
-        ? "신규 가입 종료 — 기존 가입자 약정 조건은 유지됩니다. STEP 4에서 '기존 가입자 조건으로 비교'를 켜면 계산에 들어갑니다."
+        ? "신규 가입은 종료됐지만, 이미 가입한 약정 조건을 같은 기준으로 대조할 수 있습니다. 자급제 구매 이력이 있는 기기만 대상입니다."
         : "삼성닷컴·패밀리몰 자급제 구매 시 신청 대상이며, 이미 쓰던 기기(60일 초과)는 가입할 수 없습니다"),
     price: "월 " + fee.toLocaleString("ko-KR") + "원 (" + label + "·부가세 포함)",
     ded: "수리비의 25%" + (withLoss ? " · 분실 자기부담 25%" : ""),
@@ -2068,23 +2069,25 @@ function renderStep2() {
         <div class="q-label">구매 방식</div>
         <div class="pill-row">
           ${pill("subs", "none", "자급제 단독 구매")}
-          ${su === "hidden" || su === "closed" ? "" : (su === "enabled"
-            ? pill("subs", "ai_club", "삼성 AI 구독클럽으로 구매")
+          ${su === "hidden" ? "" : (su === "enabled"
+            ? pill("subs", "ai_club", aiClubOpen() ? "삼성 AI 구독클럽으로 구매" : "삼성 AI 구독클럽 조건으로 대조")
             : `<button class="pill disabled" disabled>삼성 AI 구독클럽 (대상 아님)</button>`)}
-          ${su === "closed" ? `<button class="pill disabled" disabled>삼성 AI 구독클럽 (선택 불가)</button>` : ""}
         </div>
         ${su === "hidden" ? `<div class="tiny">갤럭시 스마트폰 구매 시에만 해당합니다(아이폰·맥·아이패드는 AI 구독클럽 대상이 아님).</div>` : ""}
-        ${su === "closed" ? `<div class="tiny"><strong>${escapeHtml(SUB_CLUB.statusChecked)} 기준 신규 가입 종료</strong> — ${escapeHtml(SUB_CLUB.note || "")} 삼성닷컴 안내에 '지금은 신규 신청이 불가능합니다 / 본 프로그램은 가입이 종료되었습니다'가 표시됩니다.</div>
-        <div class="subs-box">
-          <div class="subs-head">삼성 AI 구독클럽 · 기존 가입자 조건 <span class="badge warn">${escapeHtml(SUB_CLUB.statusChecked)} 기준 신규 가입 종료</span></div>
-          <div class="tiny">기존 가입자는 약정 조건이 그대로 유지됩니다. 신규 신청은 현재 받지 않습니다(재개 시 업데이트). 아래는 기존 가입자가 자기 조건을 확인하기 위한 참고 정보입니다.</div>
+        ${su === "closed" ? `<div class="subs-box">
+          <div class="subs-head">삼성 AI 구독클럽 · 기존 가입자 조건</div>
+          <div class="tiny">정상 가입자라면 약정 조건이 그대로 유지됩니다. 다른 보험과 같은 기준으로 대조해 보세요.</div>
           <table class="cost-table" style="margin-top:8px;">
             <thead><tr><th>약정</th><th>월 요금</th><th>반납 잔존가</th><th>분실·도난</th></tr></thead>
             <tbody>
               ${[12, 24, 36].map(tm => `<tr><td>${tm === 12 ? "1년형" : tm === 24 ? "2년형" : "3년형"}</td><td class="num">${won(aiClubFee(m, tm))}</td><td class="num">기준가의 ${Math.round(aiClubRate(m, tm) * 100)}%</td><td>${tm === 36 ? "포함" : "미포함"}</td></tr>`).join("")}
             </tbody>
           </table>
-          <div class="tiny">반납은 종료월 포함 2개월 이내·민팃 ATM, 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. 출고가·잔존가는 참고값이며 삼성닷컴 시세에 따라 달라집니다. 대상 기종: ${escapeHtml((SUB_CLUB.targets || []).map(t => t.modelName).join(" · "))}</div>
+          <div class="subs-note">
+            <span class="badge warn">${escapeHtml(SUB_CLUB.statusChecked)} 기준 신규 가입 종료</span><br>
+            ${escapeHtml(SUB_CLUB.note || "")} 삼성닷컴 안내에 '지금은 신규 신청이 불가능합니다 / 본 프로그램은 가입이 종료되었습니다'가 표시됩니다. 신규 신청이 재개되면 업데이트합니다.<br>
+            반납은 종료월 포함 2개월 이내·민팃 ATM, 중도 해지 시 환불 없음, IMEI 등록은 구매 후 60일 이내. 출고가·잔존가는 참고값이며 삼성닷컴 시세에 따라 달라집니다. 대상 기종: ${escapeHtml((SUB_CLUB.targets || []).map(t => t.modelName).join(" · "))}
+          </div>
         </div>` : ""}
         ${su === "disabled" ? `<div class="tiny"><strong>현재 구독클럽 가입 대상 아님.</strong> ${escapeHtml(m.name)}은(는) 삼성닷컴 FAQ의 가입 대상 기기(Z 폴드8 울트라·폴드8·플립8, S26 FE)에 없습니다. 대상 기기를 고르면 이 선택지가 열립니다.</div>` : ""}
         ${subsOn ? `
@@ -2703,7 +2706,7 @@ function renderStep4() {
         <div class="pill-row"><button class="pill ${state.includeSubs ? "active" : ""}" onclick="toggleSubsCompare()">${state.includeSubs ? "비교에 포함됨" : "비교에 포함"}</button></div>
         <div class="tiny">${aiClubOpen()
           ? "지금은 신규 가입이 가능한 상태라 구매 방식에서 고른 구독이 그대로 계산에 들어갑니다."
-          : escapeHtml(SUB_CLUB.statusChecked) + " 기준 신규 가입 종료된 프로그램입니다. 기존 가입자라면 약정 조건을 이 계산에 넣어 비교할 수 있습니다(기본은 제외)."}
+          : escapeHtml(SUB_CLUB.statusChecked) + " 기준 신규 가입이 종료된 프로그램입니다. 이미 가입했다면 약정 조건을 그대로 넣어 다른 보험과 대조할 수 있습니다."}
         </div>
       </div>` : ""}
       <div class="q-block">
@@ -2750,7 +2753,7 @@ function renderStep4() {
   if (!opt.picked.length) return noCalc("계산에 쓸 수 있는 요금 정보가 없습니다. 아래 전 상품 목록을 확인하세요.");
 
   let subCombo = opt.bestSub;
-  if (!subCombo && m.subsEligible && (aiClubOpen() || state.includeSubs)) subCombo = subsHypo(m, state);
+  if (!subCombo && subsInCalc(m, state)) subCombo = subsHypo(m, state);
   const insCombo = opt.bestNoSub;
 
   /* --- 두 정렬 기준: 기대비용 / 최악 1회 부담 --- */
@@ -3002,7 +3005,6 @@ function applySubClubData(d) {
     });
   });
   MODELS.forEach(m => { m.subsEligible = (SUB_CLUB.targets || []).some(t => t.model === m.id); });
-  if (!aiClubOpen() && state.subs === "ai_club") state.subs = "none";
   return true;
 }
 function loadSubscriptionClub() {
@@ -3016,12 +3018,13 @@ function loadSubscriptionClub() {
   } catch (e) { /* 내장 사본으로 동작 */ }
 }
 function toggleSubsCompare() {
-  state.includeSubs = !state.includeSubs;
+  state.subs = state.subs === "ai_club" ? "none" : "ai_club";
+  state.includeSubs = state.subs === "ai_club";
   if (state.includeSubs) state.subsTerm = String(Number(state.hold) || 24);
   render();
 }
 function setCond(key, val) {
-  if (key === "subs" && val === "ai_club" && !aiClubOpen()) return;   // 신규 가입 종료
+  if (key === "subs" && val === "ai_club" && !aiClubOpen()) { /* 신규 가입은 종료됐지만 기존 가입자 대조를 위해 선택은 허용 */ }
   state[key] = val;
   if (key === "buy" && (val === "kt" || val === "skt" || val === "lgu")) state.carrier = val;
   // 구독클럽은 자급제 구매에서만 신청할 수 있습니다.
