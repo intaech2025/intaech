@@ -247,6 +247,8 @@
   .series-arrow { color: var(--muted); font-size: 10px; }
   .series-group .model-grid { margin-top: 4px; }
   .m-price { display: block; font-size: 10.5px; color: var(--accent-ink); margin-top: 3px; font-family: var(--mono); }
+  .m-cat { display: inline-block; font-size: 9.5px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 5px; padding: 1px 5px; margin-bottom: 3px; }
+  .title-tag { font-size: 10.5px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 2px 6px; vertical-align: middle; }
 
   /* 전 상품 목록 표 */
   .all-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 8px; table-layout: fixed; }
@@ -1415,7 +1417,7 @@ const META = {
   galaxy_s25:      { brand: "삼성", series: "갤럭시 S", msrp: 1155000 },
   galaxy_a:        { brand: "삼성", series: "갤럭시 A", msrp: 499400 },
   // 스마트폰 · 그 외 제조사
-  pixel_11:        { brand: "구글", series: "픽셀", msrp: 0, est: true },
+  pixel_11:        { brand: "구글", series: "픽셀", msrp: 0, est: true, domestic: false, hasInsurance: false },
   xiaomi_17_ultra: { brand: "샤오미", series: "샤오미 17", msrp: 0, est: true },
   xiaomi_17t:      { brand: "샤오미", series: "샤오미 17T", msrp: 0, est: true },
   xiaomi_15tpro:   { brand: "샤오미", series: "샤오미 15T", msrp: 0, est: true },
@@ -1483,6 +1485,12 @@ const META = {
   rayneo:          { brand: "RayNeo", series: "스마트글래스", msrp: 590000, est: true }
 };
 
+// 보험·케어 상품이 실제로 있는지(카드 구매보호·제조사 무상보증만 있는 경우는 false)
+function planIsInsurance(p) {
+  const t = (p.name || "") + " " + (p.cta || "");
+  if (/구매보호|카드 보호/.test(t)) return false;
+  return /AppleCare|케어플러스|카카오|KT|SKT|LG U\+|올케어|폰케어|폰안심|Xiaomi Care|EHS|ADP|Premium Care|여행자보험|Care Refresh|그램케어/.test(t);
+}
 MODELS.forEach(m => {
   const e = META[m.id] || {};
   m.brand = e.brand || m.brand || "기타";
@@ -1490,12 +1498,27 @@ MODELS.forEach(m => {
   m.msrp = e.msrp || m.msrp || 0;
   m.msrpEst = !!e.est || !e.msrp;
   m.subsEligible = !!e.subs;
+  // domestic: 국내 정식 발매 여부 / hasInsurance: 가입 가능한 보험·케어가 확인됐는지
+  m.domestic = e.domestic !== false;
+  m.hasInsurance = e.hasInsurance != null ? !!e.hasInsurance : m.plans.some(planIsInsurance);
+  m.referenceOnly = e.domestic === false;   // 트리 대신 '참고' 줄에만 노출
+  // status: active(보험 있음) / standby(보험 대기). 보험이 확인되면 자동으로 주 범주로 이동합니다.
+  m.status = m.hasInsurance ? "active" : "standby";
+  m.lastChecked = SRC.checked;
+  m.watchFor = "insurance";
 });
+
+/* 전수 조사(data/domestic-models.json) 결과가 들어오면 true 로 바꾸면
+   국내 정식 발매 + 보험 확인 기종만 트리에 남고 나머지는 자동으로 빠집니다. */
+const SURVEY_COMPLETE = false;
+function modelVisible(m) {
+  return !!m.domestic && (!!m.hasInsurance || !SURVEY_COMPLETE);
+}
 
 /* =========================================================
    3) 상태 · 화면
    ========================================================= */
-const CATS = ["스마트폰", "노트북", "태블릿", "워치·오디오", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블", "전체"];
+const CATS = ["스마트폰", "태블릿", "노트북", "워치·오디오", "카메라·촬영·드론", "게임기·핸드헬드", "AI 글래스·직구 웨어러블", "기타 물품", "전체"];
 
 // 시작 화면은 기종 하나(아이폰 듀오)에 맞춰 범주·브랜드·시리즈가 펼쳐진 상태로 시작합니다.
 const DEFAULT_MODEL = MODELS.find(m => m.id === "iphone_duo") || MODELS[0];
@@ -1729,7 +1752,20 @@ function render() {
 
 /* ---------------- 기종 탐색 트리: 범주 → 브랜드 → 시리즈 → 기종 ---------------- */
 function uniq2(arr) { return arr.filter((v, i, a) => a.indexOf(v) === i); }
-function modelsOfCat() { return MODELS.filter(x => state.cat === "전체" || x.cat === state.cat); }
+// 탭별 노출 규칙 — '기타 물품'은 정발됐지만 보험이 아직 없는 대기 품목입니다.
+function modelsForTab(cat) {
+  return MODELS.filter(m => {
+    if (!m.domestic) return false;
+    if (cat === "기타 물품") return !m.hasInsurance;
+    if (cat === "전체") return m.hasInsurance;
+    return m.cat === cat && m.hasInsurance;
+  });
+}
+function modelsOfCat() { return modelsForTab(state.cat); }
+// 트리에서 빠지지만 안내가 필요한 기종(국내 미출시 등)
+function referenceModels() {
+  return MODELS.filter(x => (state.cat === "전체" || x.cat === state.cat) && !modelVisible(x));
+}
 function brandsInCat() { return uniq2(modelsOfCat().map(m => m.brand)); }
 function seriesInBrand() { return uniq2(modelsOfCat().filter(m => m.brand === state.brand).map(m => m.series)); }
 function priceLabel(m) {
@@ -1770,7 +1806,7 @@ function toggleSeries(s) { state.seriesOpen[s] = !state.seriesOpen[s]; render();
 /* ---------------- URL 해시: #camera/dji/osmo 같은 딥링크로 위치 유지 ---------------- */
 const CAT_SLUG = {
   "스마트폰": "phone", "노트북": "laptop", "태블릿": "tablet", "워치·오디오": "audio",
-  "카메라·촬영·드론": "camera", "게임기·핸드헬드": "game", "AI 글래스·직구 웨어러블": "glasses", "전체": "all"
+  "카메라·촬영·드론": "camera", "게임기·핸드헬드": "game", "AI 글래스·직구 웨어러블": "glasses", "기타 물품": "standby", "전체": "all"
 };
 const NAME_SLUG = {
   "애플": "apple", "삼성": "samsung", "구글": "google", "샤오미": "xiaomi", "레노버": "lenovo",
@@ -1861,8 +1897,9 @@ function crumbsHTML() {
   return `<div class="crumbs">${html}</div>`;
 }
 function modelBtn(item, flat) {
+  const catBadge = state.cat === "기타 물품" ? `<span class="m-cat">${escapeHtml(item.cat)}</span>` : "";
   return `<button class="model-btn ${state.modelId === item.id && !state.customModel ? "active" : ""}" onclick="selectModel('${item.id}')">
-      <span class="m-name">${escapeHtml(item.name)}</span>
+      ${catBadge}<span class="m-name">${escapeHtml(item.name)}</span>
       <span class="m-sub">${escapeHtml(flat ? item.brand + " · " + item.series : item.sub)}</span>
       <span class="m-price">${escapeHtml(priceLabel(item))}</span>
     </button>`;
@@ -1893,8 +1930,10 @@ function renderStep1() {
 
   return `
     <div class="panel">
-      <div class="panel-title">1. 지금 사려는 기종을 고르세요</div>
-      <p class="tiny" style="margin:-4px 0 10px;">구매 전에 기종을 고르면 AI 구독클럽과 단말보험의 예상 비용을 같은 기준으로 비교합니다.</p>
+      <div class="panel-title">1. 지금 사려는 기종을 고르세요${state.cat === "기타 물품" ? ` <span class="title-tag">보험 대기 품목</span>` : ""}</div>
+      ${state.cat === "기타 물품"
+        ? `<p class="tiny" style="margin:-4px 0 10px;">국내 정식 발매 기종 중, 현재 가입 가능한 보험이 확인되지 않아 대기 중인 기종입니다. 보험이 출시되면 해당 범주로 이동합니다.</p>`
+        : `<p class="tiny" style="margin:-4px 0 10px;">구매 전에 기종을 고르면 AI 구독클럽과 단말보험의 예상 비용을 같은 기준으로 비교합니다.</p>`}
       <div class="cat-tabs">
         ${CATS.map(c => `<button class="cat-tab ${state.cat === c ? "active" : ""}" onclick="setCat('${escapeHtml(c)}')">${c}</button>`).join("")}
       </div>
@@ -1909,8 +1948,14 @@ function renderStep1() {
           return `<button class="brand-chip ${state.brand === b ? "active" : ""}" onclick="setBrand('${escapeHtml(b)}')">${escapeHtml(b)}<span class="chip-n">${n}</span></button>`;
         }).join("")}</div>` : `<div class="empty">현재 등록된 기종이 없습니다.</div>`}
         ${state.cat === "스마트폰" || state.cat === "전체" ? `<div class="tiny">제3사 기기는 제조사 케어·알뜰폰 파손보험·쿠팡케어 정도만 선택지가 있습니다.</div>` : ""}
-        <div class="series-wrap">${panels || `<div class="empty">준비 중 — 등록된 기종이 없습니다.</div>`}</div>
+        <div class="series-wrap">${panels || (MODELS.some(x => x.domestic && !x.hasInsurance && x.cat === state.cat)
+          ? `<div class="empty">이 범주의 기종은 모두 <strong>보험 대기 품목</strong>입니다. 가입 가능한 보험이 확인되지 않아 '기타 물품' 탭에 모아 두었습니다.<br><button class="btn" style="margin-top:8px" onclick="setCat('기타 물품')">기타 물품에서 보기 →</button></div>`
+          : `<div class="empty">준비 중 — 등록된 기종이 없습니다.</div>`)}</div>
       `}
+      ${(searchHits ? "" : (referenceModels().length ? `<div class="tiny" style="margin-top:10px;">참고: ${referenceModels().map(x => `<button class="crumb" onclick="selectModel('${x.id}')">${escapeHtml(x.name)}</button>`).join(" · ")} — 국내 미출시·보험 미확인 기종이라 트리에는 넣지 않았습니다. 눌러서 안내 카드를 볼 수 있습니다.</div>` : ""))}
+      <div class="tiny" style="margin-top:8px;">${state.cat === "기타 물품"
+        ? "보험 대기 품목 · 확인일 " + SRC.checked + " — 현재 확인된 보험 없음. 보험이 출시되면 해당 범주로 이동합니다."
+        : "국내 정식 발매 기종 중 가입 가능한 보험이 확인된 기종만 표시됩니다."}</div>
       <div style="margin-top:14px;">
         <div class="q-label">목록에 없는 기종은 직접 입력</div>
         <div class="custom-row">
@@ -2029,6 +2074,11 @@ function renderStep3() {
 
   const m = currentModel();
   const allPlans = planList(m, state);
+  const alts = m.hasInsurance ? [] : m.plans.filter(p => p.url && /구매보호|여행자보험/.test(p.name));
+  const standbyPanel = m.hasInsurance ? "" : `<div class="legal" style="margin-bottom:10px;">
+      <strong>보험 대기 품목 · 확인일 ${escapeHtml(SRC.checked)}</strong> — 국내 정식 발매 기종이지만 현재 가입 가능한 보험이 확인되지 않았습니다.
+      ${alts.length ? "확인된 대안: " + alts.map(a => `<a href="${a.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.name)}</a>`).join(" · ") : "확인된 대안 상품이 없습니다."}
+    </div>`;
   const tabletGuide = (m.cat === "태블릿" && (m.brand === "Microsoft" || m.brand === "레노버"))
     ? `<div class="legal" style="margin-bottom:10px;">
         <strong>국내 단말보험 대상이 아닙니다.</strong> 카카오페이손해보험·통신사 단말보험은 국내 출시 스마트폰 기준이라 윈도우·레노버 태블릿은 가입 대상이 아닙니다.
@@ -2039,6 +2089,7 @@ function renderStep3() {
   const sorted = [...allPlans].sort((a, b) => (planOk(b, state) ? 1 : 0) - (planOk(a, state) ? 1 : 0));
 
   return `
+    ${standbyPanel}
     ${tabletGuide}
     <div class="summary-strip">
       <strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.repair)}<br>
@@ -2579,6 +2630,16 @@ function renderStep4() {
   if (!m.msrp) return noCalc("출고가·보험료가 공개되지 않은 기종이라 예상 비용 계산에서 제외했습니다. 아래 전 상품 목록에서 조건과 사유를 확인하세요.");
   if (!matched.length) return noCalc("입력하신 조건에 부합하는 상품이 없어 비교할 대상이 없습니다. 아래 전 상품 목록에서 사유를 확인하세요.");
 
+  if (!m.hasInsurance) {
+    return `${qs}${head}
+      <div class="panel">
+        <div class="panel-title">비교 대상이 아닙니다</div>
+        <p class="res-note">이 기종은 <strong>보험 대기 품목</strong>입니다. 국내 정식 발매 기종이지만 현재 가입 가능한 보험이 확인되지 않아 비용 비교(STEP 4)를 하지 않습니다. 보험이 출시되면 해당 범주로 옮겨 비교할 수 있습니다.</p>
+        ${allPlansTable(m, state, months)}
+        <div class="legal" style="margin-top:10px;">${NOTICE_TEXT}</div>
+        <div class="nav-row"><button class="btn" onclick="goStep(3)">← 결과 목록</button><button class="btn" onclick="goStep(1)">기종 다시 고르기</button></div>
+      </div>`;
+  }
   const opt = optimize(m, state);
   if (!opt.picked.length) return noCalc("계산에 쓸 수 있는 요금 정보가 없습니다. 아래 전 상품 목록을 확인하세요.");
 
