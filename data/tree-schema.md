@@ -17,10 +17,23 @@
 | `msrpEst` | 출고가가 근사치·미확인인지 | `true` / `false` |
 | `repair` | 공식 수리비 요약(모르면 "확인 필요") | `화면 55.9만 …` |
 | `subsEligible` | 삼성 AI 구독클럽 가입 대상 여부 | `true`(폴드8·플립8·S26 FE) |
+| `domestic` | 국내 정식 발매 여부 (false면 트리 대신 '참고' 줄에만) | `true` / `false` |
+| `hasInsurance` | 가입 가능한 보험·케어가 확인됐는지 | `true` / `false` |
+| `status` | `active`(보험 있음) / `standby`(보험 대기 품목) | `standby` |
+| `lastChecked` | 마지막 확인일 | `2026-12-14` |
+| `watchFor` | 대기 중 감시 대상 | `insurance` |
 | `plans` | 보험·케어 상품 카드 배열 | 아래 참고 |
 
 `plans[]`의 각 항목: `name`, `price`(문자열), `ded`, `hit`, `loss`, `note`, `src`, `url`, `cta`,
 `ok(state)`, `why`, `unknown`(요금 미공개 → 비용 계산 제외), `isSubs`(구독 상품).
+
+## 탭 노출 규칙
+
+- 주 범주 탭(스마트폰·태블릿·노트북·워치/오디오·카메라·게임기·AI글래스·전체): `domestic && hasInsurance`
+- `기타 물품`(보험 대기 품목): `domestic && !hasInsurance` — 기종의 원래 `cat` 배지를 함께 표시하고 STEP 4 비교에서는 제외합니다.
+- `domestic === false`(예: 국내 미출시 픽셀): 트리에서 빠지고 목록 아래 '참고' 줄에서만 열 수 있습니다.
+
+`hasInsurance`를 `true`로 바꾸고 `status`를 `active`로 바꾸면 그 기종은 다음 렌더에서 자동으로 주 범주로 올라갑니다(코드에 별도 분기 없음).
 
 ## URL 해시
 
