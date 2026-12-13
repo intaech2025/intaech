@@ -2185,7 +2185,7 @@ function renderStep2() {
         ${su === "disabled" ? `<div class="tiny"><strong>현재 구독클럽 가입 대상 아님.</strong> ${escapeHtml(m.name)}은(는) 삼성닷컴 FAQ의 가입 대상 기기(Z 폴드8 울트라·폴드8·플립8, S26 FE)에 없습니다. 대상 기기를 고르면 이 선택지가 열립니다.</div>` : ""}
         ${subsOn ? `
         <div class="subs-box">
-          <div class="subs-head">삼성 AI 구독클럽 · ${{ 12: "1년형", 24: "2년형", 36: "3년형" }[term]} <span class="badge ok">신규 가입 가능</span></div>
+          <div class="subs-head">삼성 AI 구독클럽 · ${{ 12: "1년형", 24: "2년형", 36: "3년형" }[term]} <span class="badge ${aiClubOpen() ? "ok" : "warn"}">${aiClubOpen() ? "신규 가입 가능" : "기존 가입자 조건 · 신규 가입 종료"}</span></div>
           <div class="pill-row" style="margin-top:8px;">
             ${pill("subsTerm", "12", "1년형")}${pill("subsTerm", "24", "2년형")}${pill("subsTerm", "36", "3년형")}
           </div>
