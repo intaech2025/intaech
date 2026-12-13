@@ -783,7 +783,7 @@ M("galaxy_s26fe", "스마트폰", "갤럭시 S26 FE", "삼성 보급 플래그�
     P({
       name: "KT 365 폰케어 VVIP / 고급", ok: c => c.carrier === "kt", why: "KT 회선 개통·등록 필요",
       price: "VVIP 월 10,500원 / 고급 월 7,500원", ded: "25% (최소 3만원)", hit: "2년 약 25.2만원 (VVIP)",
-      loss: "포함", note: "출고가 100만원 안與 모델은 '고급' 구간으로 안내됩니다.",
+      loss: "포함", note: "출고가 100만원 안팎 모델은 '고급' 구간으로 안내됩니다.",
       src: SRC.kt365, url: URLS.kt365, cta: "KT 365 폰케어 공식 안내 페이지"
     }),
     kakaoPhone("최대 보상한도 130만원. 출시 2년 이내 단말.")
@@ -2764,7 +2764,7 @@ function renderStep4() {
       <tbody>${byExp.map(c => `<tr><td>${escapeHtml(comboLabel(c))}</td><td class="num">${fmtMan(c.expected)} <span style="color:var(--muted)">${byExp.indexOf(c) + 1}위</span></td><td class="num">${fmtMan(c.worst)} <span style="color:var(--muted)">${byWorst.indexOf(c) + 1}위</span></td></tr>`).join("")}</tbody>
     </table>
     <div class="tiny">${byExp[0] && byWorst[0] && byExp[0] !== byWorst[0]
-      ? "기대비용은 " + escapeHtml(comboLabel(byExp[0])) + "가, 최악 1회 부담은 " + escapeHtml(comboLabel(byWorst[0])) + "가 낮게 계산됩니다. 사고가 드물면 앞쪽이, 잦으면 뒤쪽이 유리해집니다."
+      ? "기대비용은 " + escapeHtml(comboLabel(byExp[0])) + " 쪽이, 최악 1회 부담은 " + escapeHtml(comboLabel(byWorst[0])) + " 쪽이 낮게 계산됩니다. 사고가 드물면 앞쪽이, 잦으면 뒤쪽이 유리해집니다."
       : "기대비용 1위와 최악 1회 부담 1위가 같습니다 (" + escapeHtml(comboLabel(byExp[0] || opt.none)) + "). 사고가 잦아질 때 순위가 바뀌는지는 아래 사고 횟수별 표에서 확인할 수 있습니다."}</div>
   </div>`;
 
@@ -2885,8 +2885,8 @@ function renderStep4() {
     <table class="cost-table">
       <thead><tr><th>안</th><th>보험·구독료</th><th>수리 자기부담</th><th>잔존가 회수</th><th>실질비용</th></tr></thead>
       <tbody>
-        ${costRow("구독 포함", subCombo)}
-        ${costRow("구독 없이", insCombo)}
+        ${costRow(subCombo ? "구독 포함" : "보험 조합", subCombo || insCombo)}
+        ${subCombo && insCombo ? costRow("구독 없이", insCombo) : ""}
         ${costRow("보험 없음", opt.none)}
       </tbody>
     </table>
