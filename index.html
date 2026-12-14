@@ -4835,7 +4835,7 @@ function priceLinksHTML(m) {
     { n: "중고나라 시세", s: "등록가·판매가 요약", u: "https://web.joongna.com/search-price" }
   ];
   return `<div class="plink-grid">${L.map(x => `<a class="plink" href="${x.u}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${x.u}')"><b>${escapeHtml(x.n)} ↗</b><span>${escapeHtml(x.s)}</span></a>`).join("")}</div>
-    <div class="tiny">버튼이 새 탭에서 열리면 기종·용량을 골라 지금 값을 확인하세요. 이 페이지는 시세를 자동으로 긁어오지 않습니다(번개장터·당근 약관상 자동 수집 금지). 확인한 숫자를 아래에 넣으면 바로 다시 계산합니다.</div>`;
+    <div class="tiny">눌러서 지금 값을 확인하고, 아래에 넣으면 바로 다시 계산해요.</div>`;
 }
 // 수리비를 누가 내는가: 4번 추천 조합 / 내 현재 조건 / 자비
 function repairBasis(m, st) {
@@ -4995,7 +4995,7 @@ function s5ResultsHTML(m, st) {
   const notes = out.paths.filter(p => p.note).map(p => `<li><b>${escapeHtml(p.label)}</b> — ${escapeHtml(p.note)}</li>`).join("");
   return `<section class="hero">
       <div class="hero-k">지금 처분하면</div>
-      <div class="hero-name">${escapeHtml(best.label)}가 가장 남아요</div>
+      <div class="hero-name">가장 남는 건 <b>${escapeHtml(best.label)}</b>이에요</div>
       <div class="hero-big">${won(best.net)}</div>
       ${second ? `<div class="hero-total">다음 안(${escapeHtml(second.label)})보다 <b>+${won(diff)}</b><em>${escapeHtml(out.deviceState === "normal" ? "정상 기기 기준" : "지금 상태 기준")}</em></div>` : ""}
       <div class="hero-why">${escapeHtml(why)}</div>
