@@ -466,7 +466,10 @@
   .price-edit { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
   .price-num { flex: 0 1 180px; min-width: 0; margin-left: auto; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; }
   .price-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
-  .price-ref { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .price-ref { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .price-ref b { color: var(--ink); font-weight: 700; }
+  .price-ref .src-line { color: var(--muted); opacity: .9; }
+  .price-ref a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
   .hbar { display: grid; gap: 8px; margin: 10px 0 4px; }
   .hbar-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 92px; align-items: center; gap: 6px; }
   .hbar-lab { font-size: 10.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
@@ -725,7 +728,7 @@
   <div id="coverView"></div>
 
   <div class="notice-top" id="noticeTop">
-    <strong>보험 모집·중개가 아닌 참고용 도구</strong> · 공식 상품표를 같은 기준으로 대조했어요. 최종 업데이트 2026-12-14
+    <strong>보험 모집·중개가 아닌 참고용 도구</strong> · 공식 상품표를 같은 기준으로 대조했어요. 최종 업데이트 2026-12-15
   </div>
 
   <header id="pageHead">
@@ -2614,7 +2617,7 @@ function renderCover() {
       </ul>
     </section>
   </div>
-  <p class="cover-legal rv" style="--d:600ms">보험 모집·중개·청약 대리가 아니며 제휴 수수료를 받지 않습니다 · 최종 업데이트 <span style="white-space:nowrap">2026-12-14</span></p>`;
+  <p class="cover-legal rv" style="--d:600ms">보험 모집·중개·청약 대리가 아니며 제휴 수수료를 받지 않습니다 · 최종 업데이트 <span style="white-space:nowrap">2026-12-15</span></p>`;
 }
 
 // 커버 화면과 위저드 화면의 표시를 전환합니다.
@@ -4735,6 +4738,140 @@ function renderStep4() {
    - 대신 기종명이 반영된 공개 시세 페이지로 바로 보내고, 사용자가 확인한 값을
      넣으면 그 자리에서 다시 계산합니다. 거짓 '실시간 API'는 쓰지 않습니다.
    ========================================================= */
+/* =========================================================
+   STEP 5 참고 중고가 — 2026-12-15 실측 시세표
+   - 실측: 공개 시세 페이지(세티즌·신중·피씨시세·중고모아·CamPrice·모아줌·TTM)에서 2026-12-15에
+     직접 읽은 중간값입니다. lo~hi 는 같은 페이지가 밝힌 거래 구간, n 은 집계 표본 수,
+     cap 은 그 값이 기준으로 삼은 용량·구성입니다.
+   - 추정: 실측값이 없는 기종. 같은 계열 실측값 × 출고가 비율로만 계산했고 화면에 "추정"으로 표시합니다.
+   - 미확인: 근거가 될 실측·출고가가 모두 없어 값을 만들지 않았습니다(null). 화면은 직접 입력을 안내합니다.
+   - data/used-prices.json 이 있으면 그 파일 값으로 덮어씁니다(파일만 고치면 화면이 따라감).
+   ========================================================= */
+const USED_MARKET = {
+  checked: "2026-12-15",
+  items: {
+  "iphone_duo": {"m": 2950000, "lo": 2640000, "hi": 3550000, "n": 56, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/iphone-duo"},
+  "iphone_18pm": {"m": 2070000, "lo": 1790000, "hi": 2500000, "n": 52, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/iphone-18-pro-max"},
+  "iphone_18p": {"m": 1715000, "lo": 1500000, "hi": 1970000, "n": 48, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/iphone-18-pro"},
+  "iphone_17": {"m": 984000, "lo": 800000, "hi": 1200000, "n": 35, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/iphone-17"},
+  "iphone_17e": {"m": 655000, "lo": null, "hi": null, "n": null, "cap": "256GB", "src": "세티즌", "basis": "실측", "note": "세티즌 실거래 평균", "url": "https://price.cetizen.com/price.php?product_no=8870&storage=256"},
+  "iphone_air": {"m": 1100000, "lo": 830000, "hi": 1300000, "n": 53, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/iphone-air"},
+  "galaxy_fold8": {"m": 1850000, "lo": 1500000, "hi": 2180000, "n": 65, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "폴드8 울트라 256GB는 별도 180만원 선", "url": "https://sinjoong.kr/price/galaxy-z-fold8"},
+  "galaxy_flip8": {"m": 1210000, "lo": 980000, "hi": 1450000, "n": 56, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/galaxy-z-flip8"},
+  "galaxy_s26": {"m": 781000, "lo": 700000, "hi": 940000, "n": 27, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "S26 울트라 256GB는 별도 125만원 선", "url": "https://sinjoong.kr/price/galaxy-s26"},
+  "galaxy_s25": {"m": 620000, "lo": 570000, "hi": 670000, "n": 37, "cap": "256GB", "src": "신중 시세집계", "basis": "실측", "note": "S25 울트라 256GB는 별도 88.3만원", "url": "https://sinjoong.kr/price/galaxy-s25"},
+  "galaxy_a": {"m": 420000, "lo": null, "hi": null, "n": null, "cap": "128GB", "src": "세티즌", "basis": "실측", "note": "갤럭시A37 실거래 평균", "url": "https://price.cetizen.com/price.php?product_no=8898&storage=128"},
+  "galaxy_s26fe": {"m": 761000, "lo": null, "hi": null, "n": null, "cap": "256GB", "src": "세티즌", "basis": "실측", "note": "세티즌 실거래 평균", "url": "https://price.cetizen.com/price.php?product_no=8983&storage=256"},
+  "pixel_11": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "xiaomi_17t": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "xiaomi_17_ultra": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "xiaomi_15tpro": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "redmi_note14pro": {"m": 240000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "홍미노트13프로 세티즌 실거래 25만 기준, 후속 모델 소폭 하향", "url": ""},
+  "macbook_air13": {"m": 1865000, "lo": 1600000, "hi": 2450000, "n": 68, "cap": "13인치", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/macbook-air-m5"},
+  "macbook_air15": {"m": 2120000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "맥북 에어 13 실측 × 출고가 비율(249만/219만)", "url": ""},
+  "macbook_pro14": {"m": 2500000, "lo": 2000000, "hi": 2900000, "n": 27, "cap": "14인치", "src": "신중 시세집계", "basis": "실측", "note": "16GB/512GB 중심", "url": "https://sinjoong.kr/price/macbook-pro-m5"},
+  "macbook_pro16": {"m": 3790000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "맥북 프로 14 실측 × 출고가 비율(499만/329만)", "url": ""},
+  "macbook_neo": {"m": 1010000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "맥북 에어 13 실측 잔존율(85%)을 출고가 119만에 적용", "url": ""},
+  "galaxy_book_pro": {"m": 1600000, "lo": 1350000, "hi": 1900000, "n": 22, "cap": "16인치", "src": "신중 시세집계", "basis": "실측", "note": "갤럭시북5 프로 기준", "url": "https://sinjoong.kr/price/galaxy-book5-pro"},
+  "galaxy_book": {"m": 1100000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "갤럭시북 프로 실측 잔존율(54%)을 출고가 203.5만에 적용", "url": ""},
+  "lg_gram": {"m": 612000, "lo": 299000, "hi": 890000, "n": 78, "cap": "기본형", "src": "모아줌", "basis": "실측", "note": "울트라·프로 계열이 섞인 기본형 중간값", "url": "https://moajung.com/price/LG%EA%B7%B8%EB%9E%A8"},
+  "laptop_other": {"m": 470000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "그램·갤럭시북 실측 잔존율 약 50%를 출고가 130만에 적용", "url": ""},
+  "ipad_pro13": {"m": 2175000, "lo": 1700000, "hi": 2670000, "n": 12, "cap": "13인치", "src": "중고모아", "basis": "실측", "note": "13인치 표본 평균", "url": "https://junggomoa.kr/price/ipad-pro-m5"},
+  "ipad_pro11": {"m": 1300000, "lo": 1090000, "hi": 1500000, "n": 75, "cap": "11인치 256GB Wi-Fi", "src": "피씨시세", "basis": "실측", "note": "호가 중앙값", "url": "https://pcsise.space/price/태블릿/iPad-Pro-11-M5"},
+  "ipad_air13": {"m": 1150000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "아이패드 에어 11 실측 × 출고가 비율(154.9만/124.9만)", "url": ""},
+  "ipad_air11": {"m": 928000, "lo": null, "hi": null, "n": null, "cap": "11인치 128GB Wi-Fi", "src": "세티즌", "basis": "실측", "note": "세티즌 실거래 평균", "url": "https://price.cetizen.com/price.php?product_no=8853&storage=128"},
+  "ipad_mini": {"m": 620000, "lo": 550000, "hi": 790000, "n": 68, "cap": "8.3인치", "src": "신중 시세집계", "basis": "실측", "note": "아이패드 미니 7 기준", "url": "https://sinjoong.kr/price/ipad-mini-7"},
+  "ipad_base": {"m": 550000, "lo": 450000, "hi": 720000, "n": 44, "cap": "11인치", "src": "신중 시세집계", "basis": "실측", "note": "아이패드 11세대(A16) 기준", "url": "https://sinjoong.kr/price/ipad-11"},
+  "galaxy_tab_s": {"m": 900000, "lo": 750000, "hi": 1130000, "n": 29, "cap": "탭S10+", "src": "신중 시세집계", "basis": "실측", "note": "탭S11 울트라는 별도 126만원", "url": "https://sinjoong.kr/price/galaxy-tab-s10-plus"},
+  "galaxy_tab_a": {"m": 339000, "lo": null, "hi": null, "n": null, "cap": "128GB", "src": "세티즌", "basis": "실측", "note": "갤럭시탭A11+ 실거래 평균", "url": "https://price.cetizen.com/price.php?product_no=8955&storage=128"},
+  "lenovo_ideatab_pro127": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "lenovo_legion_y700": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "lenovo_ideatab": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "surface_pro12": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "surface_pro12_qc": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "surface_pro11": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "surface_pro10": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "apple_watch_series": {"m": 470000, "lo": 329000, "hi": 885000, "n": 65, "cap": "45mm", "src": "신중 시세집계", "basis": "실측", "note": "애플워치 11(직전 세대) 실측", "url": "https://sinjoong.kr/price/apple-watch-11"},
+  "apple_watch_ultra": {"m": 820000, "lo": 720000, "hi": 900000, "n": 45, "cap": "49mm", "src": "신중 시세집계", "basis": "실측", "note": "애플워치 울트라 3(직전 세대) 실측", "url": "https://sinjoong.kr/price/apple-watch-ultra-3"},
+  "apple_watch_hermes": {"m": 1410000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "애플워치 울트라 실측 잔존율(66%)을 출고가 214.9만에 적용", "url": ""},
+  "apple_watch_se": {"m": 266000, "lo": null, "hi": null, "n": null, "cap": "40mm", "src": "세티즌", "basis": "실측", "note": "애플워치 SE3 세티즌 실거래", "url": "https://price.cetizen.com/price.php?product_no=8909&storage=0"},
+  "airpods_pro3": {"m": 228000, "lo": 180000, "hi": 265000, "n": 76, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/airpods-pro-3"},
+  "airpods_5": {"m": 120000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "에어팟 프로3 실측 22.8만의 보급형 비율(0.53)", "url": ""},
+  "airpods_max2": {"m": 395000, "lo": 290000, "hi": 500000, "n": 76, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "에어팟 맥스 실측", "url": "https://sinjoong.kr/price/airpods-max"},
+  "galaxy_watch": {"m": 260000, "lo": 220000, "hi": 338000, "n": 50, "cap": "44mm", "src": "신중 시세집계", "basis": "실측", "note": "갤럭시 워치8 실측", "url": "https://sinjoong.kr/price/galaxy-watch8"},
+  "galaxy_watch_ultra": {"m": 480000, "lo": 335000, "hi": 658000, "n": 55, "cap": "LTE", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/galaxy-watch-ultra"},
+  "galaxy_buds": {"m": 88000, "lo": 60000, "hi": 150000, "n": 14, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "버즈3 표본 14건", "url": "https://sinjoong.kr/price/galaxy-buds3"},
+  "galaxy_ring": {"m": 260000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "갤럭시 워치 실측 잔존율(52%)을 출고가 49.94만에 적용", "url": ""},
+  "sony_wf1000xm6": {"m": 220000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "WH-1000XM6 실측 37만의 이어폰 비율(0.6)", "url": ""},
+  "sony_mirrorless": {"m": 2390000, "lo": 2060000, "hi": 2830000, "n": 39, "cap": "A7 V 바디", "src": "CamPrice", "basis": "실측", "note": "대표 모델 A7 V(A7M5) 실측", "url": "https://camprice.kr/cameras/sony-a7-v"},
+  "sony_lens": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "sony_a7v": {"m": 2390000, "lo": 2060000, "hi": 2830000, "n": 39, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "판매완료 평균 / 보통 거래 구간", "url": "https://camprice.kr/cameras/sony-a7-v"},
+  "sony_a1ii": {"m": 5920000, "lo": 5800000, "hi": 6050000, "n": 7, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "최근 90일 거래 7건", "url": "https://camprice.kr/cameras/sony-a1-ii"},
+  "sony_zve10m2": {"m": 1095000, "lo": 940000, "hi": 1350000, "n": 34, "cap": "바디", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/sony-zv-e10-m2"},
+  "sony_a7cm2": {"m": 1850000, "lo": 1680000, "hi": 2300000, "n": 55, "cap": "바디", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/sony-a7c2"},
+  "canon_body": {"m": 2510000, "lo": 2280000, "hi": 2680000, "n": 20, "cap": "R6 Mark III", "src": "CamPrice", "basis": "실측", "note": "대표 모델 R6 Mark III 실측", "url": "https://camprice.kr/cameras/canon-eos-r6-iii"},
+  "canon_lens": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "dji_mavic4": {"m": 1640000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "미니 4 프로 실측(85만/출고가 119만=71%)을 Mavic 4 Pro 출고가 229만에 적용", "url": ""},
+  "dji_mini5": {"m": 1195000, "lo": 950000, "hi": 1400000, "n": 36, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/dji-mini-5-pro"},
+  "dji_air3s": {"m": 1140000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "미니 4 프로 실측 잔존율(71%)을 Air 3S 출고가 159만에 적용", "url": ""},
+  "dji_pocket4": {"m": 540000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "오즈모 포켓3 실측 50만 기준, 후속 모델 소폭 상향", "url": ""},
+  "dji_action6": {"m": 430000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "오즈모 액션5 프로 실측 45만 기준, 최신 모델 소폭 하향", "url": ""},
+  "dji_rs5": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "dji_osmo_mobile8": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "switch2": {"m": 655000, "lo": 500000, "hi": 749000, "n": 44, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/nintendo-switch-2"},
+  "steamdeck_oled": {"m": 760000, "lo": 650000, "hi": 920000, "n": 56, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/steam-deck-oled"},
+  "rog_ally": {"m": 550000, "lo": 460000, "hi": 620000, "n": 20, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "Ally X는 별도 86.5만원", "url": "https://sinjoong.kr/price/rog-ally"},
+  "rayban_meta": {"m": 585000, "lo": 500000, "hi": 700000, "n": 12, "cap": "2세대", "src": "신중 시세집계", "basis": "실측", "note": "3세대는 별도 69.5만원", "url": "https://sinjoong.kr/price/rayban-meta-2"},
+  "oakley_meta": {"m": 710000, "lo": 700000, "hi": 800000, "n": 11, "cap": "뱅가드", "src": "신중 시세집계", "basis": "실측", "note": "HSTN은 별도 50만원", "url": "https://sinjoong.kr/price/oakley-meta-vanguard"},
+  "even_g2": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "xreal": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "rayneo": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "sony_zve1": {"m": 1630000, "lo": 1590000, "hi": 1740000, "n": 7, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "최근 30일 거래 7건", "url": "https://camprice.kr/cameras/sony-zv-e1"},
+  "sony_fx3": {"m": 3320000, "lo": 3130000, "hi": 3900000, "n": 7, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "최근 30일 거래 7건", "url": "https://camprice.kr/cameras/sony-fx3"},
+  "canon_r6m3": {"m": 2510000, "lo": 2280000, "hi": 2680000, "n": 20, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "", "url": "https://camprice.kr/cameras/canon-eos-r6-iii"},
+  "canon_r50": {"m": 650000, "lo": 620000, "hi": 700000, "n": 10, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "", "url": "https://camprice.kr/cameras/canon-eos-r50"},
+  "canon_g7x3": {"m": 1300000, "lo": null, "hi": null, "n": 30, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "집계 매물 30건 중간값", "url": "https://sinjoong.kr/price/canon-g7x-mark-iii"},
+  "nikon_z6iii": {"m": 1980000, "lo": 1780000, "hi": 2250000, "n": 12, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "", "url": "https://camprice.kr/cameras/nikon-z6-iii"},
+  "nikon_z8": {"m": 3030000, "lo": 2400000, "hi": 3600000, "n": 11, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "판매완료 최저~최고", "url": "https://camprice.kr/cameras/nikon-z8"},
+  "nikon_p1100": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "fuji_xt5": {"m": 1700000, "lo": 1500000, "hi": 1950000, "n": 41, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "", "url": "https://camprice.kr/cameras/fujifilm-x-t5"},
+  "fuji_gfx100s2": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "lumix_s5ii": {"m": 1510000, "lo": 1300000, "hi": 1900000, "n": 10, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "", "url": "https://camprice.kr/cameras/panasonic-lumix-s5-ii"},
+  "lumix_gh7": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "om1mk2": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "leica_q3": {"m": 7260000, "lo": 6200000, "hi": 9000000, "n": 7, "cap": "일체형", "src": "CamPrice", "basis": "실측", "note": "최근 90일 거래 7건", "url": "https://camprice.kr/cameras/leica-q3"},
+  "leica_m11": {"m": 9000000, "lo": null, "hi": null, "n": 1, "cap": "바디", "src": "CamPrice", "basis": "실측", "note": "최근 1년 1건뿐 — 표본 부족", "url": "https://camprice.kr/cameras/leica-m11"},
+  "gopro_hero13": {"m": 430000, "lo": 300000, "hi": 670000, "n": 21, "cap": "기본", "src": "CamPrice", "basis": "실측", "note": "", "url": "https://camprice.kr/cameras/gopro-hero13-black"},
+  "insta360_x4air": {"m": 420000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "인스타360 X4 실측 40만 기준", "url": ""},
+  "insta360_go3s": {"m": 300000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "인스타360 X4 실측 40만의 75%(초소형)", "url": ""},
+  "insta360_acepro2": {"m": 430000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "액션캠 실측(액션5 프로 45만) 기준", "url": ""},
+  "switch_lite": {"m": 160000, "lo": 115000, "hi": 215000, "n": 56, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/nintendo-switch-lite"},
+  "ps5": {"m": 750000, "lo": 500000, "hi": 900000, "n": 79, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "슬림 디스크 89.5만 / 디지털 76.5만", "url": "https://sinjoong.kr/price/ps5"},
+  "ps5_pro": {"m": 1600000, "lo": 1200000, "hi": 1700000, "n": 37, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/ps5-pro"},
+  "ps_portal": {"m": 350000, "lo": 280000, "hi": 450000, "n": 24, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/playstation-portal"},
+  "xbox_series_x": {"m": 640000, "lo": 499000, "hi": 890000, "n": 27, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/xbox-series-x"},
+  "xbox_series_s": {"m": 430000, "lo": 300000, "hi": 500000, "n": 25, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/xbox-series-s"},
+  "steamdeck_lcd": {"m": 570000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "스팀덱 OLED 실측의 75%(LCD 구형)", "url": ""},
+  "ally_x": {"m": 865000, "lo": 700000, "hi": 1100000, "n": 26, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/rog-ally-x"},
+  "legion_go": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "legion_go_s": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "msi_claw": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "ayaneo_pocket_s": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "sony_wh1000xm6": {"m": 370000, "lo": 320000, "hi": 420000, "n": 57, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/sony-wh-1000xm6"},
+  "bose_qcultra": {"m": 330000, "lo": 250000, "hi": 395000, "n": 54, "cap": "기본", "src": "신중 시세집계", "basis": "실측", "note": "", "url": "https://sinjoong.kr/price/bose-qc-ultra"},
+  "senn_mtws4": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "garmin_forerunner": {"m": 400000, "lo": null, "hi": null, "n": null, "cap": null, "src": "추정", "basis": "추정", "note": "포러너 265 실측 약 38만 기준, 신형 275 소폭 상향", "url": ""},
+  "garmin_fenix": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "pixel_watch": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "lenovo_thinkpad": {"m": 433500, "lo": 384000, "hi": 494000, "n": 5, "cap": "14인치", "src": "TTM(리퍼 실거래)", "basis": "실측", "note": "X1 카본 Gen7 리퍼 실거래", "url": "https://shop.ttm.im/price/lenovo-laptop"},
+  "lenovo_ideapad": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "asus_zenbook": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "hp_spectre": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "dell_xps14": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  "xiaomi_pad7": {"m": null, "lo": null, "hi": null, "n": null, "cap": null, "src": "", "basis": "미확인", "note": "공개 시세·출고가 모두 확인되지 않음", "url": ""},
+  }
+};
+
 const DEV_STATES = [
   { key: "normal", label: "정상 작동", sub: "생활 기스만 있음" },
   { key: "screen", label: "액정·외관 파손", sub: "화면 깨짐·찍힘·휨" },
@@ -4742,7 +4879,9 @@ const DEV_STATES = [
 ];
 const MKT_STORE = "di_market";
 const MKT_INSTANT_FACTOR = 0.79;   // 민팃 즉시매입 ≈ 시장 실거래 × 0.79 (2026-12-14 실측: 915,000 / 1,165,000)
-const MKT_DAMAGED_RATIO = 0.55;    // 파손·수리필요 시작값 = 정상 시세 × 0.55 (가정값)
+const MKT_DAMAGED_RATIO = 0.45;    // 파손·수리필요 시작값 = 정상 시세 × 0.45 (2026-12-15 실측 근거)
+//   민팃 D급(파손)이 A급의 34%(S26U 91.5만→31만), 파손 매물 호가가 정상의 38~40%(아이패드 프로 11 M5 액정파손 49.9만 vs 정상 130만).
+//   위 값은 화면 깨짐 같은 중증 파손 기준이라, 수리 가능한 경증 파손에 맞춰 45%를 시작값으로 씁니다.
 
 function loadMarketMap() {
   try {
@@ -4812,12 +4951,43 @@ function marketRateAt(m, months) {
   }
   return pts[pts.length - 1][1];
 }
-// 참고 기준가: 출고가 × 실측 잔존율 추정 곡선.
+// 실측 시세표에서 이 기종의 값을 찾습니다(없으면 null).
+function usedMarket(m) { return (m && m.id && USED_MARKET.items[m.id]) || null; }
+// 기준 중고가: 2026-12-15 실측 중간값 → 없으면 출고가 × 잔존율 곡선(추정)
 function marketRef(m, st) {
   const msrp = m.msrp || 0;
+  const u = usedMarket(m);
+  if (u && u.m) {
+    return {
+      normal: u.m, damaged: roundMan(u.m * MKT_DAMAGED_RATIO),
+      rate: msrp ? u.m / msrp : 0, msrp: msrp, used: u,
+      cls: u.basis === "실측" ? "실측 중간값" : "직전 세대·동급 실측 기반 추정"
+    };
+  }
   const rate = marketRateAt(m, monthsOf(st));
   const normal = roundMan(msrp * rate);
-  return { normal: normal, damaged: roundMan(normal * MKT_DAMAGED_RATIO), rate: rate, msrp: msrp, cls: (MKT_CURVES[marketClass(m)] || MKT_CURVES.other).label };
+  return { normal: normal, damaged: roundMan(normal * MKT_DAMAGED_RATIO), rate: rate, msrp: msrp, used: null, cls: (MKT_CURVES[marketClass(m)] || MKT_CURVES.other).label };
+}
+// 짧은 금액 표기: 185만 원 / 8,000원
+function manWon(v) {
+  v = Math.max(0, Math.round(Number(v) || 0));
+  if (v >= 100000000) { const e = v / 100000000; return (Math.round(e * 10) / 10).toString().replace(/\.0$/, "") + "억 원"; }
+  if (v >= 10000) { const m = v / 10000; return (m >= 100 ? Math.round(m) : Math.round(m * 10) / 10).toString().replace(/\.0$/, "") + "만 원"; }
+  return won(v);
+}
+// 시세 한 줄: 값 + 거래 구간 + 출처·표본·기준일. 추정은 문장에서 바로 구분합니다.
+function usedMarketHTML(u) {
+  if (!u || !u.m) return "";
+  if (u.basis !== "실측") {
+    return `<b>추정 ${manWon(u.m)}</b> · 근거 ${escapeHtml(u.note || "동급 실측값")}<br><span class="src-line">실측 시세가 확인되지 않아 추정값으로 시작합니다 · ${USED_MARKET.checked}</span>`;
+  }
+  const range = (u.lo && u.hi) ? ` · 거래 <b>${manWon(u.lo).replace(/ 원$/, "")}~${manWon(u.hi)}</b>` : "";
+  const srcTxt = u.src + (u.n ? " " + u.n + "건" : "");
+  const srcHtml = u.url
+    ? `<a href="${u.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${u.url}')">${escapeHtml(srcTxt)}</a>`
+    : escapeHtml(srcTxt);
+  const meta = [u.cap, srcHtml, USED_MARKET.checked + " 기준"].filter(Boolean).join(" · ");
+  return `<b>실측 중간값 ${manWon(u.m)}</b>${range}<br><span class="src-line">${meta}</span>`;
 }
 function marketOf(m, st) {
   const ref = marketRef(m, st);
@@ -5055,12 +5225,16 @@ function renderStep5() {
   const months = monthsOf(state);
   const mk = marketOf(m, state);
   const maxV = Math.max(1000000, roundMan((m.msrp || mk.normal || 1000000) * 1.2));
-  const refTxt = mk.ref.msrp
-    ? `참고 기준가 = 출고가 ${won(mk.ref.msrp)} × ${Math.round(mk.ref.rate * 100)}%(${months}개월 · ${escapeHtml(mk.ref.cls)} 실측 추정) = ${won(mk.ref.normal)}.`
-    : "출고가가 공개되지 않은 기종이에요. 조회한 시세를 직접 넣어 주세요.";
+  const refTxt = mk.ref.used && mk.ref.used.m
+    ? (mk.ref.used.basis === "실측"
+      ? `기본 시세는 2026-12-15 공개 시세의 실측 중간값 ${won(mk.ref.normal)}입니다(${escapeHtml(mk.ref.used.cap || "")} ${escapeHtml(mk.ref.used.src)}${mk.ref.used.n ? " " + mk.ref.used.n + "건" : ""}). 출고가 대비 잔존율 ${Math.round(mk.ref.rate * 100)}%.`
+      : `기본 시세는 실측값이 없어 추정값 ${won(mk.ref.normal)}으로 시작합니다(근거: ${escapeHtml(mk.ref.used.note || "동급 실측값")}).`)
+    : (mk.ref.msrp
+      ? `실측 시세가 확인되지 않아 출고가 ${won(mk.ref.msrp)} × ${Math.round(mk.ref.rate * 100)}%(${months}개월 · ${escapeHtml(mk.ref.cls)} 추정 곡선) = ${won(mk.ref.normal)}로 계산했습니다.`
+      : "출고가·공개 시세가 모두 확인되지 않은 기종이에요. 조회한 시세를 직접 넣어 주세요.");
   const head = `<div class="sumline">
       <b>${escapeHtml(state.customModel || m.name)}</b>
-      <span>출고가 ${m.msrp ? won(m.msrp) : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${m.subsEligible ? " · 구독클럽 대상" : ""}</span>
+      <span>출고가 ${m.msrp ? won(m.msrp) : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${m.subsEligible ? " · 구독클럽 대상" : ""} · 시세 ${USED_MARKET.checked}</span>
     </div>`;
   const priceBox = (kind, name, sub) => `
     <div class="price-box">
@@ -5070,6 +5244,7 @@ function renderStep5() {
         <input type="number" class="price-num" id="s5Num${kind}" min="0" step="10000" value="${mk[kind]}" inputmode="numeric" aria-label="${name} 시세 직접 입력" oninput="s5Type('${kind}', this.value)">
         <span class="price-unit">원</span>
       </div>
+      <div class="price-ref">${kind === "normal" ? (usedMarketHTML(mk.ref.used) || "실측 시세가 없어 출고가 × 잔존율로 추정했습니다.") : `정상 시세 × ${Math.round(MKT_DAMAGED_RATIO * 100)}%로 시작합니다. 민팃 D급(파손)이 A급의 34%, 파손 매물 호가가 정상의 38~40%(2026-12-15 실측)라 수리 가능한 경증 파손 기준으로 잡았습니다.`}</div>
     </div>`;
   const via = [
     { key: "best", label: "4번 계산 A" },
@@ -5082,7 +5257,7 @@ function renderStep5() {
     <div id="s5Out">${s5ResultsHTML(m, state)}</div>
     <section class="sec">
       <h2 class="sec-h">지금 시세 확인</h2>
-      <p class="sec-sub">한 번 눌러 확인하고, 숫자를 넣으면 바로 다시 계산해요.</p>
+      <p class="sec-sub">기본값은 2026-12-15 공개 시세 실측 중간값이에요. 한 번 눌러 오늘 값을 확인하고, 숫자를 넣으면 바로 다시 계산해요.</p>
       ${priceLinksHTML(m)}
     </section>
     <div class="chart-card">
@@ -5099,14 +5274,14 @@ function renderStep5() {
       ${priceBox("normal", "정상", "생활 기스 정도")}
       ${priceBox("damaged", "파손", "수리 필요")}
       <div class="tiny" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
-        <span id="s5Saved">${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(fmtSavedAt(mk.at)) + " 저장" : "") : "참고 기준값"}</span>
+        <span id="s5Saved">${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(fmtSavedAt(mk.at)) + " 저장" : "") : (mk.ref.used && mk.ref.used.m ? (mk.ref.used.basis === "실측" ? "2026-12-15 실측 중간값" : "출고가 비율 추정값") : "추정 곡선값")}</span>
         <button class="mini-btn" onclick="s5Reset()">기준값으로</button>
       </div>
     </div>
     <details class="more">
       <summary>시세 기준·주의사항 보기</summary>
       <div class="calc-body">
-        <p>${refTxt} 파손 시세 시작값 = 정상 시세 × ${Math.round(MKT_DAMAGED_RATIO * 100)}%(가정). 민팃·세티즌에서 확인한 값을 넣으면 바로 반영됩니다.</p>
+        <p>${refTxt} 파손 시세는 정상 시세 × ${Math.round(MKT_DAMAGED_RATIO * 100)}%로 시작합니다(민팃 D급 34%·파손 매물 호가 38~40% 실측을 반영한 경증 파손 기준). 민팃·세티즌에서 확인한 값을 넣으면 바로 반영됩니다.</p>
         <p>이 페이지는 시세를 자동으로 긁어오지 않습니다(번개장터·당근 약관상 자동 수집 금지). 입력값은 이 브라우저에만 저장됩니다.</p>
         <p><b>처분 판단 전에</b> — ${m.subsEligible ? "구독클럽 반납액은 중고 시세를 따라가지 않고 출고가 × 고정 비율(50%/40%/25%)입니다. 민팃 ATM에서만, 약정 종료월 포함 2개월 이내, 외관·전원·계정 3조건을 통과해야 하며 강화유리·프레임 파손은 거절됩니다. " : ""}중고 시세는 상태·구성품·지역에 따라 달라지고, 표시된 값은 참고용입니다. 이 페이지는 거래를 중개·알선하지 않습니다.</p>
       </div>
@@ -5166,6 +5341,22 @@ function loadSubscriptionClub() {
     if (!r || typeof r.then !== "function") return;
     r.then(res => (res && res.ok && typeof res.json === "function") ? res.json() : null)
       .then(d => { if (applySubClubData(d)) render(); })
+      .catch(() => {});
+  } catch (e) { /* 내장 사본으로 동작 */ }
+}
+function applyUsedMarket(d) {
+  if (!d || !d.items || typeof d.items !== "object") return false;
+  if (d.checked) USED_MARKET.checked = d.checked;
+  USED_MARKET.items = d.items;
+  return true;
+}
+function loadUsedMarket() {
+  try {
+    if (typeof fetch !== "function") return;
+    const r = fetch("data/used-prices.json", { cache: "no-cache" });
+    if (!r || typeof r.then !== "function") return;
+    r.then(res => (res && res.ok && typeof res.json === "function") ? res.json() : null)
+      .then(d => { if (applyUsedMarket(d)) render(); })
       .catch(() => {});
   } catch (e) { /* 내장 사본으로 동작 */ }
 }
@@ -5320,6 +5511,7 @@ function downloadCsv() {
 }
 
 loadSubscriptionClub();
+loadUsedMarket();   // data/used-prices.json 이 있으면 시세표를 그 값으로 덮어씁니다
 state.myPlans = loadMyPlans();   // 이 브라우저에 저장해 둔 '내 현재 조건'(기종별)
 // 기종이 담긴 주소(#스마트폰/애플/…)로 들어오면 바로 그 화면을 열고, 그렇지 않으면 커버부터 보여줍니다.
 if (applyHash()) state.cover = false;
