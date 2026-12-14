@@ -4396,6 +4396,14 @@ function syncMarket() {
   state.mktFor = state.modelId;
 }
 function roundMan(v) { return Math.round(Math.max(0, v) / 10000) * 10000; }
+// 저장 시각을 이 브라우저의 현지 시간으로 표시합니다(UTC ISO 저장값을 그대로 보여 주지 않음).
+function fmtSavedAt(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
 /* 참고 감가 곡선 — 2026-12-14 실측 잔존율(세티즌·민팃)을 잇는 추정값입니다.
    폴더블: 폴드8 4개월 67.4% / 폴드7 17개월 35.2%
    삼성 바형: S26U 9개월 64.8% / S25U 22개월 49.4%
@@ -4516,7 +4524,7 @@ function step5Paths(m, st) {
     const rq = ds === "screen" ? repairQuote(m, st, ds) : null;
     const net = rq ? Math.max(0, gross - rq.pay) : gross;
     list.push({
-      key: "return", label: "구독클럽 반납" + (rq ? " (수리 후)" : ""), sub: term + "개월형 · 기준가의 " + Math.round(rate * 100) + "%",
+      key: "return", label: "구독클럽 반납" + (rq ? " (수리 후)" : ""), sub: term + "개월형 · 기준가의 " + Math.round(rate * 100) + "%" + (subsInCalc(m, st) ? "" : " · 기존 가입자 기준"),
       gross: gross, cost: rq ? rq.pay : 0, net: net, valid: !rq || gross > rq.pay,
       note: "반납액은 시세가 아니라 삼성닷컴 기준가(출고가) × 고정 비율입니다. 외관·전원·계정 3조건을 통과해야 하고 약정 종료월 포함 2개월 안에 민팃 ATM에서 반납해야 합니다. 강화유리·프레임 파손은 거절되어 수리 자기부담을 뺐습니다. 남은 이용료가 있으면 정산됩니다."
     });
@@ -4601,7 +4609,9 @@ function s5BarHTML(out) {
 function s5ResultsHTML(m, st) {
   const out = step5Paths(m, st);
   const why = out.best ? disposeWhy(m, st, out) : "";
-  return s5TableHTML(out) + s5BarHTML(out) + (why ? `<div class="win-line">가장 유리한 선택: ${escapeHtml(out.best.label)}<span>${why}</span></div>` : "") +
+  return s5TableHTML(out) + s5BarHTML(out)
+    + (why ? `<div class="win-line">가장 유리한 선택: ${escapeHtml(out.best.label)}<span>${why}</span></div>`
+      : `<div class="be-banner nowin">예상 시세가 0원이라 처분 경로를 계산할 수 없습니다. 위 ②에서 정상·파손 시세를 넣어 주세요.</div>`) +
     `<div class="tiny" style="margin-top:8px;">시세는 상태·구성품·지역에 따라 달라집니다. 여기 값은 참고용 계산이며 거래를 중개·보장하지 않습니다. 반납 자격·잔존가율·남은 이용료는 삼성닷컴·민팃 안내가 우선합니다.</div>`;
 }
 function renderS5Out() {
@@ -4615,7 +4625,7 @@ function renderS5Out() {
   });
   const sv = document.getElementById("s5Saved");
   if (sv) sv.textContent = mk.custom
-    ? "직접 입력한 값" + (mk.at ? " · " + mk.at.slice(0, 16).replace("T", " ") + " 저장" : "")
+    ? "직접 입력한 값" + (mk.at ? " · " + fmtSavedAt(mk.at) + " 저장" : "")
     : "참고 기준값 (직접 입력 전)";
 }
 function s5Slide(kind, v) {
@@ -4682,7 +4692,7 @@ function renderStep5() {
       ${priceBox("normal", "정상 (S/A급)", "생활 기스·배터리 정상")}
       ${priceBox("damaged", "파손·수리 필요", "액정 깨짐·배터리 노화 등")}
       <div class="tiny" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
-        <span id="s5Saved">${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(mk.at.slice(0, 16).replace("T", " ")) + " 저장" : "") : "참고 기준값 (직접 입력 전)"}</span>
+        <span id="s5Saved">${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(fmtSavedAt(mk.at)) + " 저장" : "") : "참고 기준값 (직접 입력 전)"}</span>
         <button class="mini-btn" onclick="s5Reset()">기준값으로 되돌리기</button>
       </div>
     </div>
