@@ -512,6 +512,7 @@
   .axis-when span { display: block; font-size: 10px; line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
   .axis-off-txt { font-size: 10.5px; line-height: 1.5; color: var(--muted); margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
   .axis-off-txt b { color: var(--ink); display: block; margin-bottom: 2px; }
+  .axis-off-hint { display: block; font-style: normal; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 9.5px; color: var(--muted); }
   @media (max-width: 600px) {
     .axis-grid { grid-template-columns: 1fr; gap: 7px; }
     .axis-card { padding: 10px 11px; }
@@ -3999,7 +4000,7 @@ function axisCardHTML(m, st, row, ctx) {
   if (!b) {
     return `<article class="axis-card off">
       <div class="axis-head"><span class="axis-name">${def.label}<small>${def.sub}</small></span><span class="badge no">해당 없음</span></div>
-      <p class="axis-off-txt"><b>현재 조건 해당 없음</b>${escapeHtml(axisBlockReason(m, st, def.key, row.plans))}</p>
+      <p class="axis-off-txt"><b>현재 조건 해당 없음</b>${escapeHtml(axisBlockReason(m, st, def.key, row.plans))}<em class="axis-off-hint">구매 경로·회선·가입 시점을 바꾸면 이 축도 계산됩니다.</em></p>
     </article>`;
   }
   const p = b.list[0];
