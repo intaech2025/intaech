@@ -3702,7 +3702,7 @@ function renderStep4() {
     // 한도에 처음 걸리는 사고가 몇 번째인지: 그 열에서 초과분이 시작되는 위치
     const bi = cells.findIndex((x, i) => i > 0 && x.beyond > 0);
     const bound = bi > 0 ? `${bi - cells[bi].beyond + 1}회째부터 전액 부담` : "5회까지 한도 내";
-    return `<tr><td>${escapeHtml(label)}</td><td class="num">${win ? win + "회부터" : "5회 내 없음"}</td><td class="num">${diff5 >= 0 ? "−" + fmtMan(diff5) : "+" + fmtMan(-diff5)}</td><td style="text-align:left;">${escapeHtml(bound)}</td></tr>`;
+    return `<tr><td>${escapeHtml(label)}<div class="src">${escapeHtml(bound)}</div></td><td class="num">${win ? win + "회부터" : "5회 내 없음"}</td><td class="num">${diff5 >= 0 ? "−" + fmtMan(diff5) : "+" + fmtMan(-diff5)}</td></tr>`;
   };
   const pairText = (() => {
     if (occRows.length < 2) return "";
@@ -3716,10 +3716,10 @@ function renderStep4() {
   })();
   const beTable = !occRows.length ? "" : `<div class="chart-card">
     <div class="chart-title">손익분기 — 몇 회부터 뒤집히는가</div>
-    <div class="chart-sub">'보험 없이 모두 자비로 고쳤을 때'와 비교해 이 안이 처음 낮아지는 사고 횟수입니다. 차액은 5회 기준(마이너스 = 보험 쪽이 그만큼 절감).</div>
+    <div class="chart-sub">'보험 없이 모두 자비로 고쳤을 때'와 비교해 이 안이 처음 낮아지는 사고 횟수입니다. 차액은 5회 기준(마이너스 = 보험 쪽이 그만큼 절감)이고, 상품명 아래 작은 글씨가 그 안의 보상 한도에 닿는 지점입니다.</div>
     <div class="tbl-scroll">
-      <table class="cost-table occ-table" style="min-width:420px">
-        <thead><tr><th>안</th><th>보험 없음 대비</th><th>5회 차액</th><th style="text-align:left">한도가 걸리는 지점</th></tr></thead>
+      <table class="cost-table occ-table" style="min-width:0;">
+        <thead><tr><th>안</th><th>보험 없음 대비</th><th>5회 차액</th></tr></thead>
         <tbody>${occRows.map(r => beRow(r.label, r.cells, r.c.list)).join("")}</tbody>
       </table>
     </div>
