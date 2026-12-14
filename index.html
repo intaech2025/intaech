@@ -589,6 +589,7 @@
     .cover-cta { font-size: 16px; padding: 15px 12px; }
     .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .flow li { padding: 9px 9px 10px; text-align: left; }
+    .flow li:last-child { grid-column: 1 / -1; }
     .flow-t { font-size: 12px; margin-top: 5px; }
     .flow em { display: block; margin-top: 2px; font-size: 10px; line-height: 1.45; color: var(--muted); font-style: normal; }
     .trust li { font-size: 12px; }
@@ -3817,6 +3818,9 @@ function myCompareCard(m, st) {
    실질 보유 비용이 가장 낮은 안을 나란히 놓고, 왜 그런 차이가 나는지를
    '역할 분담 → 릴레이 → 보험료 대 자기부담' 순서로 풀어 설명합니다. */
 function comboPickSize(opt, k) {
+  // 4번 계산 결과 카드(A·B·C)와 같은 안을 쓰도록 picked를 먼저 봅니다.
+  const fromPicked = (opt.picked || []).find(c => c.list.length === k);
+  if (fromPicked) return fromPicked;
   const pool = (opt.combos || []).filter(c => c.list.length === k);
   pool.sort((a, b) => (a.net - b.net) || (a.expected - b.expected));
   return pool[0] || null;
@@ -3838,13 +3842,14 @@ function caseCardHTML(opt) {
       <div class="case-cell"><b>${c3 ? c3 + "건" : "—"}</b><span>3개 조합</span></div>
       <div class="case-cell"><b>${total}건</b><span>전체 조합</span></div>
     </div>
-    <div class="tiny">${n >= 2 ? "2개 조합은 " + n + "×" + (n - 1) + "÷2 = " + c2 + "건" + (rest > 0 ? ", 4개 이상 조합은 " + rest + "건" : "") + "입니다. " : "상품이 1개뿐이라 조합은 1가지입니다. "}전체는 2<sup>${n}</sup>−1 = ${total}가지이고, 그중 조합 크기별로 실질 보유 비용이 가장 낮은 안 하나씩을 골라 아래에서 나란히 비교합니다.</div>
+    <div class="tiny">${n >= 2 ? "2개 조합은 " + n + "×" + (n - 1) + "÷2 = " + c2 + "건" + (rest > 0 ? ", 4개 이상 조합은 " + rest + "건" : "") + "입니다. " : "상품이 1개뿐이라 조합은 1가지입니다. "}전체는 2<sup>${n}</sup>−1 = ${total}가지이고, 그중 조합 크기별로 고른 대표 안 하나씩을 아래에서 나란히 비교합니다.</div>
   </div>`;
 }
 function duoCardHTML(m, st, opt) {
   const one = comboPickSize(opt, 1);
   if (!one) return "";
   const pair = comboPickSize(opt, 2);
+  const three = comboPickSize(opt, 3);
   const cols = [one, pair].filter(Boolean);
   const names = ["1개 단독", "2개 조합"];
   const label = c => c.list.map(p => shortName(p)).join(" + ");
@@ -3852,7 +3857,7 @@ function duoCardHTML(m, st, opt) {
   const coverLen = c => coverLabels(c).length;
   return `<div class="chart-card">
     <div class="chart-title">${cols.length > 1 ? "1개 단독 vs 2개 조합 — 나란히 비교" : "1개 단독 — 비교할 조합이 없습니다"}</div>
-    <div class="chart-sub">같은 기간(${monthsOf(st)}개월)·같은 사고 가정으로 계산한 결과입니다. 표의 숫자는 조합 크기별로 실질 보유 비용이 가장 낮았던 안입니다.</div>
+    <div class="chart-sub">같은 기간(${monthsOf(st)}개월)·같은 사고 가정으로 계산한 결과입니다. 표의 숫자는 4번 계산에서 조합 크기별로 고른 대표 안입니다(보장 비중 선택 반영).</div>
     <div class="tbl-scroll">
       <table class="cost-table duo-table" style="min-width:0;">
         <thead><tr><th>항목</th>${cols.map((c, i) => `<th>${names[i]}</th>`).join("")}</tr></thead>
@@ -3867,7 +3872,7 @@ function duoCardHTML(m, st, opt) {
       </table>
     </div>
     <div class="tiny">보험료·기대 총비용·실질 보유 비용은 모두 ${monthsOf(st)}개월 기준입니다. 실질 보유 비용 = 출고가 + 보험료 − 잔존가 + 예상 수리 자기부담.</div>
-    ${comboWhyHTML(one, cols[1] || null, cols[2] || null, m, st)}
+    ${comboWhyHTML(one, pair, three, m, st)}
   </div>`;
 }
 function comboWhyHTML(one, two, three, m, st) {
