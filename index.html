@@ -464,17 +464,17 @@
   input[type="range"].price-range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--accent-soft); }
   input[type="range"].price-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
   .price-edit { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-  .price-num { flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; }
+  .price-num { flex: 0 1 180px; min-width: 0; margin-left: auto; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; }
   .price-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
   .price-ref { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
   .hbar { display: grid; gap: 8px; margin: 10px 0 4px; }
-  .hbar-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 80px; align-items: center; gap: 6px; }
+  .hbar-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 92px; align-items: center; gap: 6px; }
   .hbar-lab { font-size: 10.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
   .hbar-lab small { display: block; font-size: 9px; color: var(--muted); font-weight: 500; }
   .hbar-track { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
   .hbar-fill { height: 100%; background: var(--accent); border-radius: 7px; opacity: 0.35; }
   .hbar-row.best .hbar-fill { opacity: 1; }
-  .hbar-val { font-family: var(--mono); font-size: 11px; font-weight: 800; text-align: right; color: var(--ink); white-space: nowrap; }
+  .hbar-val { font-family: var(--mono); font-size: 10.5px; font-weight: 800; text-align: right; color: var(--ink); white-space: nowrap; }
   .hbar-row.best .hbar-val { color: var(--accent-ink); }
   .hbar-row.invalid .hbar-fill { opacity: 0.12; }
   .hbar-row.invalid .hbar-val { color: var(--muted); font-weight: 600; }
@@ -484,10 +484,14 @@
   .duo-table td.num { white-space: nowrap; }
   .win-line { background: var(--accent-tint); border: 1px solid var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 800; color: var(--accent-ink); line-height: 1.5; margin: 10px 0 0; }
   .win-line span { display: block; font-weight: 500; color: var(--ink); font-size: 11px; margin-top: 4px; }
+  .disp-table th:first-child, .disp-table td:first-child { width: auto; }
+  .disp-table td:first-child { line-height: 1.4; }
+  .disp-table td.num { white-space: nowrap; vertical-align: middle; }
   @media (max-width: 430px) {
-    .hbar-row { grid-template-columns: 66px minmax(0, 1fr) 72px; }
-    .hbar-val { font-size: 10.5px; }
+    .hbar-row { grid-template-columns: 64px minmax(0, 1fr) 86px; }
+    .hbar-val { font-size: 10px; }
     .plink b { font-size: 11.5px; }
+    .disp-table td { padding: 6px 4px; }
   }
 
   /* ── 커버(소개) 화면: 첫 방문자가 이 페이지가 무엇인지 한 화면에서 파악 ── */
@@ -2329,6 +2333,13 @@ function stepSummary(n) {
     const all = planList(m, state).length;
     const mine = myPlanOf(m, state);
     return ok + "건 부합 / 전체 " + all + "건" + (mine ? " · 내 현재 조건: " + mine.name : "");
+  }
+  if (n === 4) {
+    const opt = optimize(m, state);
+    const best = opt.picked[0];
+    return best
+      ? "최선: " + comboLabel(best) + " · 실질 " + fmtMan(best.net) + " (조합 " + opt.combos.length + "가지)"
+      : "계산 가능한 조합 없음";
   }
   if (n === 5) {
     const p = step5Paths(m, state);
@@ -4545,11 +4556,9 @@ function s5TableHTML(out) {
   const rows = out.paths.slice().sort((a, b) => (b.valid ? b.net : -1) - (a.valid ? a.net : -1)).map(p => {
     const isBest = !!out.best && p.valid && Math.abs(p.net - top) < 10000;
     return `<tr>
-      <td>${escapeHtml(p.label)}<div class="src">${escapeHtml(p.sub)}</div></td>
-      <td class="num">${won(p.gross)}</td>
-      <td class="num">${p.cost ? "−" + won(p.cost) : "0원"}</td>
+      <td>${escapeHtml(p.label)}${isBest ? ' <span class="badge best">가장 유리</span>' : (p.valid ? "" : ' <span class="badge no">불가</span>')}
+        <div class="src">${escapeHtml(p.sub)}<br>받는 돈 ${won(p.gross)} · 드는 돈 ${p.cost ? "−" + won(p.cost) : "0원"}</div></td>
       <td class="num"><b>${p.valid ? won(p.net) : "불가"}</b></td>
-      <td>${isBest ? '<span class="badge best">가장 유리</span>' : (p.valid ? "" : '<span class="badge no">불가</span>')}</td>
     </tr>`;
   }).join("");
   const notes = out.paths.filter(p => p.note).map(p => `<li><b>${escapeHtml(p.label)}</b> — ${escapeHtml(p.note)}</li>`).join("");
@@ -4557,12 +4566,15 @@ function s5TableHTML(out) {
     <div class="chart-title">처분 경로별 손익</div>
     <div class="chart-sub">지금 기기 상태(${escapeHtml((DEV_STATES.find(d => d.key === out.deviceState) || DEV_STATES[0]).label)})에서 실제로 손에 남는 돈입니다. 받는 돈에서 수리 자기부담·수수료를 뺐습니다.</div>
     <div class="tbl-scroll">
-      <table class="cost-table" style="min-width:0;">
-        <thead><tr><th>경로</th><th>받는 돈</th><th>드는 돈</th><th>순수익</th><th></th></tr></thead>
+      <table class="cost-table disp-table" style="min-width:0;">
+        <thead><tr><th>경로</th><th>순수익</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <div class="tiny"><ul style="margin:4px 0 0;padding-left:14px;">${notes}</ul></div>
+    <details class="calc-details" style="margin:8px 0 0;">
+      <summary>경로별 근거·주의사항</summary>
+      <div class="calc-body"><ul style="margin:0;padding-left:14px;">${notes}</ul></div>
+    </details>
   </div>`;
 }
 function s5BarHTML(out) {
