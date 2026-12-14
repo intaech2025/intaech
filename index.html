@@ -4485,7 +4485,9 @@ function repairBasis(m, st) {
 }
 function repairQuote(m, st, kind) {
   const peril = kind === "battery" ? "battery" : "screen";
-  const repair = repairPeril(m, peril);
+  // 배터리 교체비는 repairPeril의 기기별 비율이 너무 작게 나올 수 있어 최소 6만원으로 잡습니다(추정값).
+  const rawRepair = repairPeril(m, peril);
+  const repair = peril === "battery" ? Math.max(60000, rawRepair) : rawRepair;
   const basis = repairBasis(m, st);
   const months = monthsOf(st);
   const cov = (basis.list || []).filter(p => covers(p, peril));
@@ -4712,7 +4714,7 @@ function renderStep5() {
       ${state.devState !== "normal" ? `<div class="q-block" style="margin-top:10px;">
         <div class="q-label">수리비는 누가 내나요</div>
         <div class="pill-row">${via.filter(v => v.key !== "mine" || hasMine).map(v => `<button class="pill ${state.repairVia === v.key ? "active" : ""}" onclick="setCond('repairVia','${v.key}')">${escapeHtml(v.label)}</button>`).join("")}</div>
-        <div class="tiny">${rq ? "수리비 " + won(rq.repair) + " 중 본인 부담 <b>" + won(rq.pay) + "</b> (" + escapeHtml(rq.label) + (rq.why ? " · " + escapeHtml(rq.why) : "") + ")" : ""}</div>
+        <div class="tiny">${rq ? "수리비 " + won(rq.repair) + " 중 본인 부담 <b>" + won(rq.pay) + "</b> (" + escapeHtml(rq.label) + (rq.why ? " · " + escapeHtml(rq.why) : "") + ")" + (state.devState === "battery" ? " · 배터리 교체비는 추정값입니다." : "") : ""}</div>
       </div>` : ""}
     </div>
     <div id="s5Out">${s5ResultsHTML(m, state)}</div>
