@@ -2971,7 +2971,7 @@ function renderStep2() {
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label">최근 3년간 이 종류 기기에서 사고를 몇 번 겪으셨나요?</div>
+      <div class="q-label">최근 3년 사고 횟수</div>
       <div class="pill-row">${EXP_LEVELS.map(x => pill("exp", x[0], EXP_PILL[x[0]])).join("")}</div>
       <div class="tiny">많이 겪었을수록 다음 사고 확률을 높게 잡아요.</div>
     </div>
@@ -3611,7 +3611,7 @@ function shortName(p) {
 function comboLabel(c) {
   if (!c || !c.list || !c.list.length) return "보험 없음";
   // 'AppleCare+'처럼 이름이 +로 끝나는 상품과 붙어 'AppleCare++카카오'가 되지 않게 합니다.
-  return c.list.map(shortName).join("+").replace(/\+{2,}/g, "+");
+  return c.list.map(shortName).join(" · ");
 }
 /* 그래프 글자가 선·점 위에 겹쳐도 읽히도록 배경색 테두리를 깔아 둡니다(paint-order). */
 const TXT_HALO = "paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round;";
