@@ -359,6 +359,10 @@
     .step-title { font-size: 13.5px; }
     .step-sum { font-size: 11.5px; }
     .step-next { font-size: 13.5px; padding: 12px 10px; }
+    /* 좁은 폭에서는 라벨·값을 한 줄씩 쌓아 두 칸에 눌리지 않게 합니다 */
+    .kv { grid-template-columns: 1fr; gap: 7px; }
+    .kv > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .kv-v { text-align: right; }
   }
   .cost-table td, .all-table td, .mini-table td { word-break: keep-all; overflow-wrap: anywhere; }
   .cost-table td.num { font-variant-numeric: tabular-nums; }
