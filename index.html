@@ -3523,7 +3523,7 @@ function lineChart(cfg) {
   /* 교차 마커: 원형 포인트 + 짧은 콜아웃. 같은 라벨의 마커가 붙어 있으면 콜아웃 하나로 묶습니다. */
   const markList = (cfg.marks || []).slice().sort((a, b) => a.x - b.x);
   const dots = markList.map(mk =>
-    `<circle cx="${X(mk.x).toFixed(1)}" cy="${Y(mk.y).toFixed(1)}" r="4.2" style="fill:var(--surface);stroke:${mk.color};stroke-width:2.2"/>`).join("");
+    `<circle cx="${X(mk.x).toFixed(1)}" cy="${Y(mk.y).toFixed(1)}" r="3.4" style="fill:var(--surface);stroke:${mk.color};stroke-width:2"/>`).join("");
   const groups = [];
   markList.forEach(mk => {
     if (!mk.label) return;
@@ -3542,10 +3542,10 @@ function lineChart(cfg) {
     stack = Math.abs(g.cx - lastCx) < 30 ? stack + 1 : 0;
     lastCx = g.cx;
     const below = g.side;
-    let ly = g.cy + (below ? 14 + stack * 11 : -11 - stack * 11);
+    let ly = g.cy + (below ? 15 + stack * 11 : -14 - stack * 11);
     ly = Math.min(padT + plotH - 3, Math.max(padT + 9, ly));
     const lx = Math.min(W - padR - 22, Math.max(padL + 22, g.cx));
-    const leader = g.n === 1 ? `<line x1="${g.cx.toFixed(1)}" y1="${(g.cy + (below ? 4 : -4)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + (below ? -4 : 4)).toFixed(1)}" style="stroke:${g.color};stroke-width:0.9;stroke-dasharray:2 2"/>` : "";
+    const leader = g.n === 1 ? `<line x1="${g.cx.toFixed(1)}" y1="${(g.cy + (below ? 3 : -3)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + (below ? -4 : 4)).toFixed(1)}" style="stroke:${g.color};stroke-width:0.9;stroke-dasharray:2 2"/>` : "";
     return leader + `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" style="fill:${g.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(g.label)}</text>`;
   }).join("");
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${escapeHtml(cfg.aria || "비용 그래프")}">${shade}${grid}${xTicks}${lines}${tags}${dots}${marks}</svg>`;
@@ -3919,7 +3919,7 @@ function renderStep4() {
     <div class="chart-sub">굵은 슬레이트 점선이 '보험 없이 모두 자비로 고친' 기준선입니다. 각 선이 이 점선 아래로 내려가면 그 사고 횟수부터 보험이 더 쌉니다. x축 0~5회 · 보험·구독료 + 그 횟수만큼의 본인 부담.</div>
     <div class="be-chips">${occChips.join("")}</div>
     ${occMarks.length ? "" : `<div class="be-banner nowin">0~5회 범위 안에서는 '보험 없음(자비 수리)'이 항상 더 낮습니다 — 범위 내 역전 없음</div>`}
-    ${lineChart({ series: occSeries, xMax: 5, h: 210, xTicks: [0, 1, 2, 3, 4, 5], xUnit: "회", padR: 10, shade: occShade ? { series: 0, none: occSeries.length - 1, from: occShade.cp, color: "var(--accent)" } : null, marks: occMarks, aria: "사고 횟수별 총비용 곡선 — 보험 없음 기준" })}
+    ${lineChart({ series: occSeries, xMax: 5, h: 224, xTicks: [0, 1, 2, 3, 4, 5], xUnit: "회", padR: 10, shade: occShade ? { series: 0, none: occSeries.length - 1, from: occShade.cp, color: "var(--accent)" } : null, marks: occMarks, aria: "사고 횟수별 총비용 곡선 — 보험 없음 기준" })}
     <div class="legend">${occPicked.map((r, i) => `<span><i class="sw" style="background:${occColors[i]}"></i>${escapeHtml(r.label)}</span>`).join("")}<span><i class="sw dash" style="--c:var(--none)"></i><b>보험 없음 (자비 수리)</b></span></div>
     <div class="tiny">원형 표시(●)는 두 선이 만나는 정확한 지점이고, 라벨은 사고 횟수를 1회 단위로 끊어 읽은 값입니다. 선이 꺾이는 곳은 그 상품의 보상 횟수·금액 한도에 닿는 지점입니다.</div>
   </div>`;
