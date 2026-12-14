@@ -3891,7 +3891,7 @@ function renderStep4() {
   const occPicked = occRows.slice(0, 3);
   const occNonePts = OCC_N.map((n, k) => ({ x: n, y: occNoneCells[k] }));
   const occSeries = occPicked.map((r, i) => ({
-    color: occColors[i], width: i === 0 ? 2.6 : 2, dash: i === 2 ? "5 3" : "",
+    color: occColors[i], width: i === 0 ? 2.6 : 2, dash: i === 1 ? "5 3" : "",
     points: OCC_N.map((n, k) => ({ x: n, y: r.cells[k].total }))
   }));
   occSeries.push({
@@ -3920,7 +3920,7 @@ function renderStep4() {
     <div class="be-chips">${occChips.join("")}</div>
     ${occMarks.length ? "" : `<div class="be-banner nowin">0~5회 범위 안에서는 '보험 없음(자비 수리)'이 항상 더 낮습니다 — 범위 내 역전 없음</div>`}
     ${lineChart({ series: occSeries, xMax: 5, h: 224, xTicks: [0, 1, 2, 3, 4, 5], xUnit: "회", padR: 10, shade: occShade ? { series: 0, none: occSeries.length - 1, from: occShade.cp, color: "var(--accent)" } : null, marks: occMarks, aria: "사고 횟수별 총비용 곡선 — 보험 없음 기준" })}
-    <div class="legend">${occPicked.map((r, i) => `<span><i class="sw" style="background:${occColors[i]}"></i>${escapeHtml(r.label)}</span>`).join("")}<span><i class="sw dash" style="--c:var(--none)"></i><b>보험 없음 (자비 수리)</b></span></div>
+    <div class="legend">${occPicked.map((r, i) => `<span><i class="sw ${i === 1 ? "dash" : ""}" style="--c:${occColors[i]};background:${occColors[i]}"></i>${escapeHtml(r.label)}</span>`).join("")}<span><i class="sw dash" style="--c:var(--none)"></i><b>보험 없음 (자비 수리)</b></span></div>
     <div class="tiny">원형 표시(●)는 두 선이 만나는 정확한 지점이고, 라벨은 사고 횟수를 1회 단위로 끊어 읽은 값입니다. 선이 꺾이는 곳은 그 상품의 보상 횟수·금액 한도에 닿는 지점입니다.</div>
   </div>`;
 
@@ -3957,7 +3957,7 @@ function renderStep4() {
       curMarks.push({ x: cp.x, y: cp.y, color: s.color, label: when, side: "below" });
       curChips.push(`<span class="be-chip"><i class="dot" style="background:${s.color}"></i><b>${escapeHtml(s.label)}</b> ${cp.atStart ? "처음부터 유리" : (nearEnd ? months + "개월 처분 시 유리" : Math.ceil(cp.x) + "개월차부터 유리")} <em>${diffTxt}</em></span>`);
     } else {
-      curChips.push(`<span class="be-chip"><i class="dot" style="background:${s.color}"></i><b>${escapeHtml(s.label)}</b> 기간 내 역전 없음 <em class="${diff > 0 ? "add" : ""}">${diffTxt}</em></span>`);
+      curChips.push(`<span class="be-chip"><i class="dot" style="background:${s.color}"></i><b>${escapeHtml(s.label)}</b> 역전 없음 <em class="${diff > 0 ? "add" : ""}">${diffTxt}</em></span>`);
     }
   });
   const curve = `<div class="chart-card">
