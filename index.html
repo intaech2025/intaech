@@ -2439,6 +2439,7 @@ function renderStep3() {
   if (state.customModel) {
     const name = escapeHtml(state.customModel);
     return `
+      <div class="summary-strip"><strong>${name}</strong> · 직접 입력한 기종<br><span style="color:var(--muted);">등록된 공식 상품표가 없어 자동 대조를 하지 않았습니다.</span></div>
       <p class="step-lead">이 기종은 등록된 공식 상품표가 없어 자동 대조를 하지 않았습니다. 조회 기록에 익명으로 남겼습니다. 아래 공식 페이지에서 기종별 가입 대상·자기부담금을 직접 확인하시기 바랍니다.</p>
       <div class="res-list">
         <article class="res-card">
