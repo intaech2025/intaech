@@ -9,19 +9,19 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="/intaech/"></iframe>
 <script>
   var p = new URLSearchParams(location.search);
-  var f = document.getElementById("f");
-  var h = p.get("hash");
+  var f = document.createElement("iframe");
+  var h = p.get("hash") || "";
   f.src = "/intaech/" + (h ? "#" + h : "");
-  f.addEventListener("load", function () {
+  f.onload = function () {
     try {
       var w = f.contentWindow;
       if (p.get("step")) w.goStep(Number(p.get("step")));
       if (p.get("js")) w.eval(p.get("js"));
     } catch (e) { document.title = "ERR " + e.message; }
-  });
+  };
+  document.body.appendChild(f);
 </script>
 </body>
 </html>
