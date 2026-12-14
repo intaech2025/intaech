@@ -4972,7 +4972,7 @@ function marketRef(m, st) {
 function manWon(v) {
   v = Math.max(0, Math.round(Number(v) || 0));
   if (v >= 100000000) { const e = v / 100000000; return (Math.round(e * 10) / 10).toString().replace(/\.0$/, "") + "억 원"; }
-  if (v >= 10000) { const m = v / 10000; return (m >= 100 ? Math.round(m) : Math.round(m * 10) / 10).toString().replace(/\.0$/, "") + "만 원"; }
+  if (v >= 10000) { return (Math.round(v / 1000) / 10).toString().replace(/\.0$/, "") + "만 원"; }
   return won(v);
 }
 // 시세 한 줄: 값 + 거래 구간 + 출처·표본·기준일. 추정은 문장에서 바로 구분합니다.
