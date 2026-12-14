@@ -30,6 +30,7 @@
     --warn-soft: #fef3c7;
     --bad: #b91c1c;
     --bad-soft: #fee2e2;
+    --none: #475569;              /* 무보험(자비 수리) 기준선: 짙은 슬레이트 */
     --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -53,6 +54,7 @@
       --warn-soft: rgba(251, 191, 36, 0.14);
       --bad: #f87171;
       --bad-soft: rgba(248, 113, 113, 0.14);
+      --none: #94a3b8;
     }
   }
 
@@ -302,6 +304,9 @@
   .occ-table .now { background: var(--accent-tint); }
   .occ-table th.now { color: var(--accent-ink); }
   .occ-table td.best { color: var(--accent-ink); font-weight: 700; }
+  /* 보험 없음(기준) 행: 기준선 색으로 고정해 행이 눈에 먼저 들어오게 */
+  .occ-table tr.ref td { background: var(--surface-2); color: var(--none); font-weight: 800; }
+  .occ-table tr.ref td.best { color: var(--accent-ink); }
   .limit-tag {
     display: inline-block; font-size: 10px; font-weight: 700; line-height: 1.4; color: var(--muted);
     border: 1px solid var(--line); border-radius: 6px; padding: 0 4px; margin: 1px 3px 1px 0; white-space: nowrap;
@@ -313,6 +318,28 @@
   .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 10.5px; color: var(--muted); }
   .legend span { display: inline-flex; align-items: center; gap: 4px; }
   .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+  /* 점선 계열 범례: 선 모양 그대로 보이도록 점선 무늬 스와치 */
+  .sw.dash { width: 14px; height: 3px; border-radius: 0; background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px) !important; }
+  .legend b { color: var(--ink); font-weight: 800; }
+  .legend em { font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--accent-ink); }
+  .legend em.add { color: var(--warn); }
+  /* 무보험 대비 손익 칩 */
+  .be-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .be-chip {
+    display: inline-flex; align-items: center; gap: 4px; background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px;
+    font-size: 10.5px; color: var(--ink); line-height: 1.45; max-width: 100%;
+  }
+  .be-chip b { font-weight: 800; }
+  .be-chip em { font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
+  .be-chip em.add { color: var(--warn); }
+  .be-chip .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+  .be-banner {
+    display: flex; align-items: center; gap: 6px; border-radius: 10px; padding: 6px 9px;
+    font-size: 11px; font-weight: 700; line-height: 1.45; margin: 0 0 8px;
+  }
+  .be-banner.nowin { background: var(--surface-2); color: var(--none); border: 1px dashed var(--none); }
+  .be-banner.win { background: var(--accent-tint); color: var(--accent-ink); border: 1px solid var(--accent-soft); }
   .assume { font-size: 10.5px; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 6px; line-height: 1.5; }
   .verdict { font-size: 12.5px; font-weight: 700; }
 
@@ -3340,6 +3367,16 @@ function fmtMan(w) {
   if (Math.abs(w) < 10000) return Math.round(w).toLocaleString("ko-KR") + "원";
   return Math.round(w / 10000).toLocaleString("ko-KR") + "만";
 }
+// '만 원' 표기 + 단위 (무보험 대비 절감·추가 금액용)
+function manUnit(w) {
+  if (w == null) return "-";
+  return Math.abs(w) < 10000 ? Math.round(w).toLocaleString("ko-KR") + "원" : fmtMan(w) + " 원";
+}
+// 월별 누적값 배열 두 개가 교차하는 개월(소수점 포함, 없으면 null)
+function crossMonth(aNets, bNets) {
+  const cp = crossPoint(aNets.map((y, i) => ({ x: i, y: y })), bNets.map((y, i) => ({ x: i, y: y })), 0.0001);
+  return cp ? cp.x : null;
+}
 function shortName(p) {
   if (p.isSubs) return "구독클럽";
   const n = p.name || "";
@@ -3361,45 +3398,144 @@ function comboLabel(c) {
   // 'AppleCare+'처럼 이름이 +로 끝나는 상품과 붙어 'AppleCare++카카오'가 되지 않게 합니다.
   return c.list.map(shortName).join("+").replace(/\+{2,}/g, "+");
 }
+/* 그래프 글자가 선·점 위에 겹쳐도 읽히도록 배경색 테두리를 깔아 둡니다(paint-order). */
+const TXT_HALO = "paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round;";
+// 꺾은선의 x 지점 y (선형 보간) — 교차점 마커와 라벨 위치에 씁니다.
+function yAtX(points, x) {
+  if (!points || !points.length) return 0;
+  if (x <= points[0].x) return points[0].y;
+  for (let i = 1; i < points.length; i++) {
+    if (x <= points[i].x) {
+      const a = points[i - 1], b = points[i];
+      const t = b.x === a.x ? 0 : (x - a.x) / (b.x - a.x);
+      return a.y + (b.y - a.y) * t;
+    }
+  }
+  return points[points.length - 1].y;
+}
+// 두 선이 처음 교차하는 정확한 지점(x, y). 처음(0)부터 한쪽이 계속 낮으면 atStart.
+function crossPoint(aPts, bPts, xMin) {
+  const lo = typeof xMin === "number" ? xMin : 0;
+  let firstDiff = 0;
+  for (let i = 1; i < aPts.length; i++) {
+    const x0 = aPts[i - 1].x, x1 = aPts[i].x;
+    const d0 = aPts[i - 1].y - bPts[i - 1].y;
+    const d1 = aPts[i].y - bPts[i].y;
+    if (firstDiff === 0 && d1 !== 0) firstDiff = d1;
+    if (x1 <= lo) continue;
+    if (d0 === 0 && d1 === 0) continue;
+    if (d0 > 0 && d1 <= 0) {
+      const t = d0 === d1 ? 1 : d0 / (d0 - d1);
+      const x = x0 + (x1 - x0) * t;
+      return { x: x, y: yAtX(bPts, x) };
+    }
+  }
+  // 0 지점부터 이미 더 낮고 그대로 이어지는 경우
+  if (firstDiff < 0) return { x: aPts[0].x, y: aPts[0].y, atStart: true };
+  return null;
+}
 function lineChart(cfg) {
   const W = 360, H = cfg.h || 190;
-  const padL = 34, padR = 12, padT = 18, padB = 26;
+  const padL = cfg.padL != null ? cfg.padL : 34;
+  const padR = cfg.padR != null ? cfg.padR : 12;
+  const padT = cfg.padT != null ? cfg.padT : 18;
+  const padB = cfg.padB != null ? cfg.padB : 26;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const xMax = cfg.xMax || 36;
   let yTop = 1;
   cfg.series.forEach(s => s.points.forEach(p => { if (p.y > yTop) yTop = p.y; }));
+  (cfg.marks || []).forEach(mk => { if (mk.y > yTop) yTop = mk.y; });
   const step = niceStep(yTop / 4);
   const yMax = Math.ceil(yTop / step) * step;
   const X = v => padL + (v / xMax) * plotW;
   const Y = v => padT + plotH - (v / yMax) * plotH;
+  const dashOf = s => s.dash === true ? "6 4" : (typeof s.dash === "string" ? s.dash : "");
   const ticks = [];
   for (let v = 0; v <= yMax + 1; v += step) ticks.push(v);
   const grid = ticks.map(v =>
     `<line x1="${padL}" x2="${W - padR}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--line);stroke-width:0.8"/>`
     + `<text x="${padL - 4}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" style="fill:var(--muted);font-size:9px">${v === 0 ? "0" : fmtMan(v)}</text>`
   ).join("");
-  const xTicks = (cfg.xTicks || [0, 12, 24, 36]).filter(v => v <= xMax).map(v =>
-    `<text x="${X(v).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="fill:var(--muted);font-size:9px">${v}${cfg.xUnit || "개월"}</text>`).join("");
+  const xTicks = (cfg.xTicks || [0, 12, 24, 36]).filter(v => v <= xMax).map(v => {
+    const tx = X(v);
+    const anchor = tx > W - padR - 14 ? "end" : (tx < padL + 10 ? "start" : "middle");
+    const lx = tx > W - padR - 14 ? Math.min(W - padR, tx) : (tx < padL + 10 ? Math.max(padL - 6, tx) : tx);
+    return `<text x="${lx.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" style="fill:var(--muted);font-size:9px">${v}${cfg.xUnit || "개월"}</text>`;
+  }).join("");
+  /* 무보험 기준선 아래(=보험이 유리한) 구간을 옅게 칠합니다. */
+  let shade = "";
+  if (cfg.shade && cfg.shade.from != null) {
+    const a = cfg.series[cfg.shade.series], b = cfg.series[cfg.shade.none];
+    if (a && b) {
+      const from = Math.max(cfg.shade.from, a.points[0].x);
+      const aPts = [{ x: from, y: yAtX(a.points, from) }].concat(a.points.filter(p => p.x > from));
+      const bPts = [{ x: from, y: yAtX(b.points, from) }].concat(b.points.filter(p => p.x > from));
+      const poly = aPts.map(p => X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1))
+        .concat(bPts.slice().reverse().map(p => X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1))).join(" ");
+      shade = `<polygon points="${poly}" style="fill:${cfg.shade.color || "var(--accent)"};opacity:.10"/>`;
+    }
+  }
   const lines = cfg.series.map(s => {
     const d = s.points.map((p, i) => (i ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1)).join(" ");
     const lastP = s.points[s.points.length - 1];
     const ex = X(lastP.x).toFixed(1);
+    const dash = dashOf(s);
     let extra = "";
     if (typeof s.stepTo === "number") {
-      extra = `<line x1="${ex}" x2="${ex}" y1="${Y(lastP.y).toFixed(1)}" y2="${Y(s.stepTo).toFixed(1)}" style="stroke:${s.color};stroke-width:${s.width || 1.8};stroke-dasharray:3 2"/>`
-        + `<circle cx="${ex}" cy="${Y(s.stepTo).toFixed(1)}" r="2.6" style="fill:${s.color}"/>`;
+      extra = `<line x1="${ex}" x2="${ex}" y1="${Y(lastP.y).toFixed(1)}" y2="${Y(s.stepTo).toFixed(1)}" style="stroke:${s.color};stroke-width:${(s.width || 1.8) * 0.8};stroke-dasharray:3 2"/>`
+        + `<circle cx="${ex}" cy="${Y(s.stepTo).toFixed(1)}" r="2.4" style="fill:${s.color}"/>`;
     }
-    return `<path d="${d}" fill="none" style="stroke:${s.color};stroke-width:${s.width || 1.8};${s.dash ? "stroke-dasharray:4 3;" : ""}"/>` + extra;
+    return `<path d="${d}" fill="none" style="stroke:${s.color};stroke-width:${s.width || 1.8};${dash ? "stroke-dasharray:" + dash + ";" : ""}stroke-linecap:round;stroke-linejoin:round"/>` + extra;
   }).join("");
-  const marks = (cfg.marks || []).map(mk => {
+  /* 선 위 라벨(주로 '보험 없음' 기준선). 교차 마커·다른 선과 가장 덜 부딪히는 자리를 골라 붙입니다. */
+  const markXs = (cfg.marks || []).map(mk => X(mk.x));
+  const tags = cfg.series.filter(s => s.tag && s.tag.text).map(s => {
+    const fr = s.tag.at != null ? [s.tag.at] : [0.5, 0.66, 0.82, 0.34, 0.92];
+    const sides = s.tag.side ? [s.tag.side === "above"] : [true, false];
+    const tw = s.tag.text.length * 9 + 2;
+    const cands = [];
+    fr.forEach(f => sides.forEach(above => {
+      const tx = f * xMax;
+      const px = X(tx), py = Y(yAtX(s.points, tx));
+      let ly = py + (above ? -8 : 13);
+      if (ly < padT + 7 || ly > padT + plotH - 2) return;
+      if (px - tw / 2 < padL - 2 || px + tw / 2 > W - padR + 2) return;
+      let gapLine = 1e9;
+      cfg.series.forEach(o => { if (o === s) return; gapLine = Math.min(gapLine, Math.abs(Y(yAtX(o.points, tx)) - ly)); });
+      let gapMark = 1e9;
+      markXs.forEach(mx => { gapMark = Math.min(gapMark, Math.abs(mx - px)); });
+      cands.push({ px: px, ly: ly, score: Math.min(gapLine, 30) * 0.7 + Math.min(gapMark, 46) });
+    }));
+    if (!cands.length) {
+      const tx = 0.5 * xMax, px = Math.min(W - padR - tw / 2, Math.max(padL + tw / 2, X(tx)));
+      return `<text x="${px.toFixed(1)}" y="${(padT + 9).toFixed(1)}" text-anchor="middle" style="fill:${s.tag.color || s.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(s.tag.text)}</text>`;
+    }
+    cands.sort((a, b) => b.score - a.score);
+    const best = cands[0];
+    const anchor = "middle";
+    return `<text x="${best.px.toFixed(1)}" y="${best.ly.toFixed(1)}" text-anchor="${anchor}" style="fill:${s.tag.color || s.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(s.tag.text)}</text>`;
+  }).join("");
+  /* 교차 마커: 원형 포인트 + 짧은 콜아웃(가까운 마커끼리는 위아래로 쌓아 겹침 방지). */
+  const markList = (cfg.marks || []).slice().sort((a, b) => a.x - b.x);
+  let lastCx = -1e9, stack = 0;
+  const marks = markList.map(mk => {
     const cx = X(mk.x), cy = Y(mk.y);
-    const lx = Math.min(W - padR - 30, Math.max(padL + 30, cx));
-    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" style="fill:var(--surface);stroke:${mk.color};stroke-width:1.8"/>`
-      + (mk.label ? `<text x="${lx.toFixed(1)}" y="${(cy - 8).toFixed(1)}" text-anchor="middle" style="fill:${mk.color};font-size:9px;font-weight:700">${escapeHtml(mk.label)}</text>` : "");
+    stack = Math.abs(cx - lastCx) < 30 ? stack + 1 : 0;
+    lastCx = cx;
+    const below = mk.side === "below";
+    let ly = cy + (below ? 13 + stack * 11 : -10 - stack * 11);
+    ly = Math.min(padT + plotH - 2, Math.max(padT + 8, ly));
+    const lx = Math.min(W - padR - 20, Math.max(padL + 20, cx));
+    const leader = Math.abs(ly - (cy + (below ? 6 : -6))) > 3
+      ? `<line x1="${cx.toFixed(1)}" y1="${(cy + (below ? 4 : -4)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + (below ? -2 : 2)).toFixed(1)}" style="stroke:${mk.color};stroke-width:0.8;stroke-dasharray:2 2"/>`
+      : "";
+    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" style="fill:var(--surface);stroke:${mk.color};stroke-width:2.2"/>`
+      + leader
+      + (mk.label ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" style="fill:${mk.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(mk.label)}</text>` : "");
   }).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${escapeHtml(cfg.aria || "비용 그래프")}">${grid}${xTicks}${lines}${marks}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${escapeHtml(cfg.aria || "비용 그래프")}">${shade}${grid}${xTicks}${lines}${tags}${marks}</svg>`;
 }
-function barChart(items) {
+function barChart(items, opts) {
   const W = 360, H = 190;
   const padL = 30, padR = 8, padT = 20, padB = 46;
   const plotW = W - padL - padR, plotH = H - padT - padB;
@@ -3418,17 +3554,30 @@ function barChart(items) {
     const x = cx - barW / 2;
     const yPrem = Y(it.premium);
     const yUp = Y(it.premium + it.repair);
-    let s = `<rect x="${x.toFixed(1)}" y="${yPrem.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, yZero - yPrem).toFixed(1)}" style="fill:var(--accent-ink);opacity:.85"/>`;
+    const isNone = it.isNone;
+    let s = `<rect x="${x.toFixed(1)}" y="${yPrem.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, yZero - yPrem).toFixed(1)}" style="fill:${isNone ? "var(--none)" : "var(--accent-ink)"};opacity:${isNone ? "0.9" : "0.85"}"/>`;
     s += `<rect x="${x.toFixed(1)}" y="${yUp.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, yPrem - yUp).toFixed(1)}" style="fill:var(--muted);opacity:.7"/>`;
     if (it.residual > 0) {
-      s += `<rect x="${x.toFixed(1)}" y="${yZero.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, Y(-it.residual) - yZero).toFixed(1)}" style="fill:var(--warn);opacity:.75"/>`;
+      s += `<rect x="${x.toFixed(1)}" y="${yZero.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, Y(-it.residual) - yZero).toFixed(1)}" style="fill:${isNone ? "var(--none)" : "var(--warn)"};opacity:${isNone ? "0.45" : "0.75"}"/>`;
     }
-    s += `<text x="${cx.toFixed(1)}" y="${(yUp - 5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font-size:9px;font-weight:700">${fmtMan(it.net)}</text>`;
-    s += `<text x="${cx.toFixed(1)}" y="${H - 26}" text-anchor="middle" style="fill:var(--muted);font-size:9px">${escapeHtml(it.short)}</text>`;
+    s += `<text x="${cx.toFixed(1)}" y="${(yUp - 5).toFixed(1)}" text-anchor="middle" style="fill:${isNone ? "var(--none)" : "var(--ink)"};font-size:9px;font-weight:700;${TXT_HALO}">${fmtMan(it.net)}</text>`;
+    s += `<text x="${cx.toFixed(1)}" y="${H - 26}" text-anchor="middle" style="fill:${isNone ? "var(--none)" : "var(--muted)"};font-size:9px;${isNone ? "font-weight:800" : ""}">${escapeHtml(it.short)}</text>`;
     return s;
   }).join("");
+  /* 무보험 막대의 지출 높이를 가로 기준선으로 그어 '이 선보다 높으면 더 쓴 것'이 보이게 합니다. */
+  let baseLine = "";
+  const bi = opts && typeof opts.baseIndex === "number" ? opts.baseIndex : -1;
+  if (bi >= 0 && items[bi]) {
+    const by = Y(items[bi].premium + items[bi].repair);
+    const leftSide = bi >= items.length - 1;
+    const tx = leftSide ? padL + 1 : W - padR - 1;
+    const ty = Math.min(H - 40, by + 9.5);
+    baseLine = `<line x1="${padL}" x2="${W - padR}" y1="${by.toFixed(1)}" y2="${by.toFixed(1)}" style="stroke:var(--none);stroke-width:1.6;stroke-dasharray:6 3;stroke-opacity:.85"/>`
+      + `<text x="${tx}" y="${ty.toFixed(1)}" text-anchor="${leftSide ? "start" : "end"}" style="fill:var(--none);font-size:9px;font-weight:800;${TXT_HALO}">보험 없음 지출</text>`;
+  }
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="기간 말 총액 구성">
     <line x1="${padL}" x2="${W - padR}" y1="${yZero.toFixed(1)}" y2="${yZero.toFixed(1)}" style="stroke:var(--line);stroke-width:0.9"/>
+    ${baseLine}
     ${bars}
   </svg>`;
 }
@@ -3686,7 +3835,7 @@ function renderStep4() {
         <thead><tr><th>안</th>${OCC_N.map((n, i) => `<th class="${i === occNowIdx ? "now" : ""}">${n === 5 ? "5회+" : n + "회"}</th>`).join("")}</tr></thead>
         <tbody>
           ${occRows.map(r => `<tr><td>${escapeHtml(r.label)}</td>${r.cells.map((x, i) => `<td class="num ${i === occNowIdx ? "now" : ""}${x.total === colMin[i] ? " best" : ""}">${fmtMan(x.total)}</td>`).join("")}</tr>`).join("")}
-          <tr class="sum"><td>보험 없음 (자비 수리)</td>${occNoneCells.map((v, i) => `<td class="num ${i === occNowIdx ? "now" : ""}${v === colMin[i] ? " best" : ""}">${fmtMan(v)}</td>`).join("")}</tr>
+          <tr class="sum ref"><td>보험 없음 (자비 수리)</td>${occNoneCells.map((v, i) => `<td class="num ${i === occNowIdx ? "now" : ""}${v === colMin[i] ? " best" : ""}">${fmtMan(v)}</td>`).join("")}</tr>
         </tbody>
       </table>
     </div>
@@ -3715,8 +3864,8 @@ function renderStep4() {
     return `${head}는 파손 ${n}회부터 ${b.label} 쪽이 낮아집니다(5회 기준 ${fmtMan(Math.abs(d5))} 차이).`;
   })();
   const beTable = !occRows.length ? "" : `<div class="chart-card">
-    <div class="chart-title">손익분기 — 몇 회부터 뒤집히는가</div>
-    <div class="chart-sub">'보험 없이 모두 자비로 고쳤을 때'와 비교해 이 안이 처음 낮아지는 사고 횟수입니다. 차액은 5회 기준(마이너스 = 보험 쪽이 그만큼 절감)이고, 상품명 아래 작은 글씨가 그 안의 보상 한도에 닿는 지점입니다.</div>
+    <div class="chart-title">손익분기 — 보험 없음 대비 몇 회부터</div>
+    <div class="chart-sub">'보험 없이 모두 자비로 고쳤을 때'와 비교해 이 안이 처음 낮아지는 사고 횟수입니다. 차액은 5회 기준(마이너스 = 보험 쪽이 그만큼 절감)이고, 상품명 아래 작은 글씨가 그 안의 보상 한도에 닿는 지점입니다. 정확한 교차 지점은 아래 곡선의 원형 표시로 봅니다.</div>
     <div class="tbl-scroll">
       <table class="cost-table occ-table" style="min-width:0;">
         <thead><tr><th>안</th><th>보험 없음 대비</th><th>5회 차액</th></tr></thead>
@@ -3726,71 +3875,116 @@ function renderStep4() {
     ${pairText ? `<div class="tiny" style="font-weight:700;color:var(--ink);margin-top:6px;">${escapeHtml(pairText)}</div>` : ""}
     <div class="tiny">한도 초과는 상품 데이터에 적힌 보상 횟수·금액 한도를 그대로 적용한 결과입니다. 0회에서는 어떤 안이든 보험료만큼 손해이므로 1회부터 비교했습니다.</div>
   </div>`;
-  /* --- 사고 횟수별 총비용 곡선 --- */
+  /* --- 사고 횟수별 총비용 곡선: '보험 없음' 기준선 + 손익분기 교차 마커 --- */
   const occColors = ["var(--accent-ink)", "var(--accent)", "var(--warn)"];
-  const occSeries = occRows.slice(0, 3).map((r, i) => ({
-    color: occColors[i], width: 2, dash: i === 2,
+  const occPicked = occRows.slice(0, 3);
+  const occNonePts = OCC_N.map((n, k) => ({ x: n, y: occNoneCells[k] }));
+  const occSeries = occPicked.map((r, i) => ({
+    color: occColors[i], width: i === 0 ? 2.6 : 2, dash: i === 2 ? "5 3" : "",
     points: OCC_N.map((n, k) => ({ x: n, y: r.cells[k].total }))
   }));
-  occSeries.push({ color: "var(--muted)", width: 1.6, dash: true, points: OCC_N.map((n, k) => ({ x: n, y: occNoneCells[k] })) });
+  occSeries.push({
+    color: "var(--none)", width: 3.2, dash: "7 4", points: occNonePts,
+    tag: { text: "보험 없음", color: "var(--none)" }
+  });
+  const occMarks = [], occChips = [], occCrosses = [];
+  occPicked.forEach((r, i) => {
+    const pts = OCC_N.map((n, k) => ({ x: n, y: r.cells[k].total }));
+    const cp = crossPoint(pts, occNonePts, 0.0001);
+    const d5 = r.cells[5].total - occNoneCells[5];            // + 면 5회에서도 더 씀
+    const d5txt = (Math.abs(d5) < 1000 ? "차이 없음" : (d5 <= 0 ? "−" + fmtMan(-d5) : "+" + fmtMan(d5)));
+    if (cp) {
+      const from = cp.atStart ? 0 : Math.max(1, Math.ceil(cp.x - 0.0001));
+      occCrosses.push({ i: i, cp: cp.x });
+      occMarks.push({ x: cp.x, y: cp.y, color: occColors[i], label: (from <= 0 ? "처음부터" : from + "회부터") });
+      occChips.push(`<span class="be-chip"><i class="dot" style="background:${occColors[i]}"></i><b>${escapeHtml(r.label)}</b> ${from <= 0 ? "처음부터" : from + "회부터"} 유리 <em>5회 ${d5txt}</em></span>`);
+    } else {
+      occChips.push(`<span class="be-chip"><i class="dot" style="background:${occColors[i]}"></i><b>${escapeHtml(r.label)}</b> 범위 내 역전 없음 <em class="add">5회 ${d5txt}</em></span>`);
+    }
+  });
+  const occShade = occCrosses.filter(x => x.i === 0)[0];
   const occChart = !occRows.length ? "" : `<div class="chart-card">
-    <div class="chart-title">사고 횟수별 총비용 곡선</div>
-    <div class="chart-sub">x축 0~5회 · 보험·구독료 + 그 횟수만큼의 본인 부담. 선이 꺾이는 곳이 상품의 보상 횟수·금액 한도에 닿는 지점입니다.</div>
-    ${lineChart({ series: occSeries, xMax: 5, h: 200, xTicks: [0, 1, 2, 3, 4, 5], xUnit: "회", aria: "사고 횟수별 총비용 곡선" })}
-    <div class="legend">${occRows.slice(0, 3).map((r, i) => `<span><i class="sw" style="background:${occColors[i]}"></i>${escapeHtml(r.label)}</span>`).join("")}<span><i class="sw" style="background:var(--muted)"></i>보험 없음</span></div>
+    <div class="chart-title">사고 횟수별 총비용 — 보험 없음과 비교</div>
+    <div class="chart-sub">굵은 슬레이트 점선이 '보험 없이 모두 자비로 고친' 기준선입니다. 각 선이 이 점선 아래로 내려가면 그 사고 횟수부터 보험이 더 쌉니다. x축 0~5회 · 보험·구독료 + 그 횟수만큼의 본인 부담.</div>
+    <div class="be-chips">${occChips.join("")}</div>
+    ${occMarks.length ? "" : `<div class="be-banner nowin">0~5회 범위 안에서는 '보험 없음(자비 수리)'이 항상 더 낮습니다 — 범위 내 역전 없음</div>`}
+    ${lineChart({ series: occSeries, xMax: 5, h: 210, xTicks: [0, 1, 2, 3, 4, 5], xUnit: "회", padR: 10, shade: occShade ? { series: 0, none: occSeries.length - 1, from: occShade.cp, color: "var(--accent)" } : null, marks: occMarks, aria: "사고 횟수별 총비용 곡선 — 보험 없음 기준" })}
+    <div class="legend">${occPicked.map((r, i) => `<span><i class="sw" style="background:${occColors[i]}"></i>${escapeHtml(r.label)}</span>`).join("")}<span><i class="sw dash" style="--c:var(--none)"></i><b>보험 없음 (자비 수리)</b></span></div>
+    <div class="tiny">원형 표시(●)는 두 선이 만나는 정확한 지점이고, 라벨은 사고 횟수를 1회 단위로 끊어 읽은 값입니다. 선이 꺾이는 곳은 그 상품의 보상 횟수·금액 한도에 닿는 지점입니다.</div>
   </div>`;
 
-  /* --- 누적 지출 곡선 (최대 4선) --- */
+  /* --- 월별 누적 지출 곡선: '보험 없음' 기준선 + 개월 손익분기 --- */
   const scen = [];
   const push = (c, label, color, dash, width) => {
-    if (!c || !c.tl || scen.some(s => s.c === c) || scen.length >= 4) return;
+    if (!c || !c.tl || scen.some(s => s.c === c) || scen.length >= 3) return;   // 무보험 자리 하나는 남깁니다
     scen.push({ c: c, label: label, color: color, dash: dash, width: width });
   };
-  push(opt.picked[0], "계산 A · " + comboLabel(opt.picked[0]), "var(--accent-ink)", false, 2.4);
-  push(opt.picked[1], "계산 B · " + comboLabel(opt.picked[1]), "var(--accent)", true, 1.8);
-  if (subCombo) push(subCombo, "구독 · " + comboLabel(subCombo), "var(--warn)", false, 2);
-  push(opt.none, "보험 없음", "var(--muted)", true, 1.6);
+  push(opt.picked[0], "계산 A · " + comboLabel(opt.picked[0]), "var(--accent-ink)", "", 2.6);
+  push(opt.picked[1], "계산 B · " + comboLabel(opt.picked[1]), "var(--accent)", "5 3", 2);
+  if (subCombo) push(subCombo, "구독 · " + comboLabel(subCombo), "var(--warn)", "", 2.1);
+  const noneNetArr = opt.none.tl.points.map(p => p.net);
   const curveSeries = scen.map(s => ({
     color: s.color, dash: s.dash, width: s.width,
     points: s.c.tl.points.map(p => ({ x: p.m, y: p.spend })),
     stepTo: s.c.tl.points[s.c.tl.points.length - 1].net
   }));
+  curveSeries.push({
+    color: "var(--none)", width: 3.2, dash: "7 4",
+    points: opt.none.tl.points.map(p => ({ x: p.m, y: p.spend })),
+    stepTo: noneNetArr[noneNetArr.length - 1],
+    tag: { text: "보험 없음", side: "below", color: "var(--none)" }
+  });
+  const curMarks = [], curChips = [];
+  scen.forEach(s => {
+    const nets = s.c.tl.points.map(p => ({ x: p.m, y: p.net }));
+    const cp = crossPoint(nets, opt.none.tl.points.map(p => ({ x: p.m, y: p.net })), 0.0001);
+    const diff = s.c.net - opt.none.net;
+    const diffTxt = diff === 0 ? "차이 없음" : (diff < 0 ? "−" + manUnit(-diff) + " 절감" : "+" + manUnit(diff) + " 추가");
+    if (cp) {
+      const nearEnd = !cp.atStart && cp.x >= months - 0.01;
+      const when = cp.atStart ? "처음부터" : (nearEnd ? months + "개월(처분)" : Math.ceil(cp.x) + "개월");
+      curMarks.push({ x: cp.x, y: cp.y, color: s.color, label: when, side: "below" });
+      curChips.push(`<span class="be-chip"><i class="dot" style="background:${s.color}"></i><b>${escapeHtml(s.label)}</b> ${cp.atStart ? "처음부터 유리" : (nearEnd ? months + "개월 처분 시 유리" : Math.ceil(cp.x) + "개월차부터 유리")} <em>${diffTxt}</em></span>`);
+    } else {
+      curChips.push(`<span class="be-chip"><i class="dot" style="background:${s.color}"></i><b>${escapeHtml(s.label)}</b> 기간 내 역전 없음 <em class="${diff > 0 ? "add" : ""}">${diffTxt}</em></span>`);
+    }
+  });
   const curve = `<div class="chart-card">
-    <div class="chart-title">누적 지출 곡선</div>
-    <div class="chart-sub">x축 0~36개월 · 출고가 + 보험·구독료 + 예상 수리 자기부담. 오른쪽 수직 낙하는 처분(반납·판매) 시점에 회수하는 잔존가입니다.</div>
-    ${lineChart({ series: curveSeries, xMax: 36, h: 196, aria: "누적 지출 곡선" })}
-    <div class="legend">${scen.map(s => `<span><i class="sw" style="background:${s.color}"></i>${escapeHtml(s.label)}</span>`).join("")}</div>
+    <div class="chart-title">월별 누적 지출 — 보험 없음과 비교</div>
+    <div class="chart-sub">x축 0~${months}개월 · 출고가 + 보험·구독료 + 예상 수리 자기부담(누적). 굵은 슬레이트 점선이 '보험 없음'이고, 오른쪽 수직 낙하는 처분(반납·판매) 때 회수하는 잔존가입니다.</div>
+    <div class="be-chips">${curChips.join("")}</div>
+    ${curMarks.length ? "" : `<div class="be-banner nowin">${months}개월 기간 안에서는 '보험 없음'이 항상 더 낮습니다 — 기간 내 역전 없음 (평균 기대값 기준)</div>`}
+    ${lineChart({ series: curveSeries, xMax: months, h: 210, padR: 10, marks: curMarks, aria: "월별 누적 지출 — 보험 없음 비교" })}
+    <div class="legend">${scen.map(s => `<span><i class="sw ${s.dash ? "dash" : ""}" style="--c:${s.color};background:${s.color}"></i>${escapeHtml(s.label)}</span>`).join("")}<span><i class="sw dash" style="--c:var(--none)"></i><b>보험 없음</b></span></div>
   </div>`;
 
-  /* --- 손익분기: 구독 vs 구독 없는 보험 --- */
+  /* --- 보조 비교: 구독 vs 구독 없는 보험 --- */
   let breakEven = "";
   let compareCard = "";
-  // 구독이 없는 기종은 '보험 vs 보험 없음'으로 같은 손익분기 그래프를 그립니다.
-  const beA = subCombo || insCombo;
-  const beB = subCombo ? insCombo : opt.none;
-  if (beA && beB) {
-    const netsA = beA.tl.points.map(p => p.net);
-    const netsB = beB.tl.points.map(p => p.net);
-    const cross = findCross(netsA, netsB);
+  if (subCombo && insCombo) {
+    const netsA = subCombo.tl.points.map(p => p.net);
+    const netsB = insCombo.tl.points.map(p => p.net);
+    const crossX = crossMonth(netsA, netsB);
+    const crossM = crossX != null ? Math.round(crossX) : null;
     const marks = [];
-    if (cross != null) marks.push({ x: cross, y: netsA[cross], color: "var(--bad)", label: cross + "개월차에 역전" });
+    if (crossX != null) marks.push({ x: crossX, y: yAtX(subCombo.tl.points.map(p => ({ x: p.m, y: p.net })), crossX), color: "var(--bad)", label: crossM + "개월차", side: "above" });
     const beSeries = [
-      { color: subCombo ? "var(--warn)" : "var(--accent-ink)", width: 2.2, points: beA.tl.points.map(p => ({ x: p.m, y: p.spend })), stepTo: netsA[netsA.length - 1] },
-      { color: subCombo ? "var(--accent-ink)" : "var(--muted)", width: 2.2, points: beB.tl.points.map(p => ({ x: p.m, y: p.spend })), stepTo: netsB[netsB.length - 1] }
+      { color: "var(--warn)", width: 2.2, points: subCombo.tl.points.map(p => ({ x: p.m, y: p.spend })), stepTo: netsA[netsA.length - 1] },
+      { color: "var(--accent-ink)", width: 2.2, points: insCombo.tl.points.map(p => ({ x: p.m, y: p.spend })), stepTo: netsB[netsB.length - 1] }
     ];
     breakEven = `<div class="chart-card">
-      <div class="chart-title">손익분기 — ${subCombo ? "구독 vs 구독 없는 보험" : "보험 vs 보험 없음"}</div>
-      <div class="chart-sub">두 안의 누적 비용이 교차하는 개월을 표시합니다. 교차가 없으면 기간 내 역전이 없다는 뜻입니다.</div>
-      ${lineChart({ series: beSeries, xMax: 36, h: 186, marks: marks, aria: "손익분기 그래프" })}
+      <div class="chart-title">보조 비교 — 구독 vs 구독 없는 보험</div>
+      <div class="chart-sub">두 안의 실질 비용(잔존가 반영)이 교차하는 개월입니다. '보험 없음'과의 비교는 위의 월별 누적 지출 그래프에 있습니다.</div>
+      ${lineChart({ series: beSeries, xMax: months, h: 186, padR: 10, marks: marks, aria: "구독 vs 구독 없는 보험 손익분기" })}
       <div class="legend">
-        <span><i class="sw" style="background:${subCombo ? "var(--warn)" : "var(--accent-ink)"}"></i>${escapeHtml(comboLabel(beA))}</span>
-        <span><i class="sw" style="background:${subCombo ? "var(--accent-ink)" : "var(--muted)"}"></i>${escapeHtml(comboLabel(beB))}</span>
+        <span><i class="sw" style="background:var(--warn)"></i>${escapeHtml(comboLabel(subCombo))}</span>
+        <span><i class="sw" style="background:var(--accent-ink)"></i>${escapeHtml(comboLabel(insCombo))}</span>
       </div>
-      <div class="tiny" style="margin-top:6px;font-weight:700;color:var(--ink);">${cross != null ? cross + "개월차에 역전 — 그 전에는 " + escapeHtml(comboLabel(beB)) + " 쪽이, 이후에는 " + escapeHtml(comboLabel(beA)) + " 쪽이 낮게 계산됩니다." : "기간 내 역전 없음 — 한쪽이 계속 낮게 계산됩니다."}</div>
+      <div class="tiny" style="margin-top:6px;font-weight:700;color:var(--ink);">${crossM != null ? crossM + "개월차에 역전 — 그 전에는 " + escapeHtml(comboLabel(insCombo)) + " 쪽이, 이후에는 " + escapeHtml(comboLabel(subCombo)) + " 쪽이 낮게 계산됩니다." : "기간 내 역전 없음 — 한쪽이 계속 낮게 계산됩니다."}</div>
     </div>`;
   }
   if (subCombo && insCombo) {
-    const cross = findCross(subCombo.tl.points.map(p => p.net), insCombo.tl.points.map(p => p.net));
+    const cross = crossMonth(subCombo.tl.points.map(p => p.net), insCombo.tl.points.map(p => p.net));
 
     const diff = subCombo.net - insCombo.net;
     compareCard = `<article class="res-card">
@@ -3799,7 +3993,7 @@ function renderStep4() {
         <div><div class="kv-k">구독 포함 (${escapeHtml(comboLabel(subCombo))})</div><div class="kv-v">${won(subCombo.net)}</div></div>
         <div><div class="kv-k">구독 없이 (${escapeHtml(comboLabel(insCombo))})</div><div class="kv-v">${won(insCombo.net)}</div></div>
         <div><div class="kv-k">차액</div><div class="kv-v">${diff === 0 ? "같음" : (diff < 0 ? "구독 " + won(-diff) + " 낮음" : "구독 " + won(diff) + " 높음")}</div></div>
-        <div><div class="kv-k">교차</div><div class="kv-v">${cross != null ? cross + "개월차" : "기간 내 없음"}</div></div>
+        <div><div class="kv-k">교차</div><div class="kv-v">${cross != null ? Math.round(cross) + "개월차" : "기간 내 없음"}</div></div>
       </div>
       <p class="res-note">${(() => {
         const be = breakEvenEvents(subCombo, insCombo, state);
@@ -3818,24 +4012,27 @@ function renderStep4() {
     </article>`;
   }
 
-  /* --- 총액 스택 바 --- */
+  /* --- 기간 말 총액 막대 (무보험 막대 = 기준선) --- */
   const barItems = [];
-  const pushBar = (c, short) => {
+  const pushBar = (c, short, isNone) => {
     if (!c || !c.tl || barItems.some(b => b.c === c)) return;
-    barItems.push({ c: c, short: short, premium: c.tl.total.premium, repair: c.tl.total.repair, residual: c.tl.total.residual, net: c.tl.total.net });
+    barItems.push({ c: c, short: short, isNone: !!isNone, premium: c.tl.total.premium, repair: c.tl.total.repair, residual: c.tl.total.residual, net: c.tl.total.net });
   };
-  pushBar(subCombo, "구독");
-  pushBar(insCombo, "보험만");
-  pushBar(opt.none, "보험없음");
+  pushBar(subCombo, "구독", false);
+  pushBar(insCombo, "보험만", false);
+  pushBar(opt.none, "보험없음", true);
+  const noneBarIdx = barItems.findIndex(b => b.isNone);
   const bars = barItems.length ? `<div class="chart-card">
     <div class="chart-title">기간 말 총액 구성 (${months}개월)</div>
-    <div class="chart-sub">기기값(${won(m.msrp)})은 모든 안에 공통이라 뺐습니다. 위로 쌓인 것이 보험·구독료와 예상 수리 자기부담, 아래로 내려간 것이 잔존가 회수입니다.</div>
-    ${barChart(barItems)}
+    <div class="chart-sub">기기값(${won(m.msrp)})은 모든 안에 공통이라 뺐습니다. 위로 쌓인 것이 보험·구독료와 예상 수리 자기부담, 아래로 내려간 것이 잔존가 회수입니다. 슬레이트 점선이 '보험 없음'의 지출 높이입니다.</div>
+    ${barChart(barItems, { baseIndex: noneBarIdx })}
     <div class="legend">
       <span><i class="sw" style="background:var(--accent-ink)"></i>보험·구독료</span>
       <span><i class="sw" style="background:var(--muted)"></i>수리 자기부담</span>
       <span><i class="sw" style="background:var(--warn)"></i>잔존가 회수</span>
+      <span><i class="sw dash" style="--c:var(--none)"></i><b>보험 없음 지출</b></span>
     </div>
+    <div class="tiny">막대 위 숫자는 잔존가까지 반영한 실질 비용입니다. 점선보다 높게 쌓였더라도 잔존가 회수가 많으면 실질 비용은 낮을 수 있습니다.</div>
   </div>` : "";
 
   /* --- 실질 보유 비용 표 --- */
