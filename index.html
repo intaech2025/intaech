@@ -3489,51 +3489,66 @@ function lineChart(cfg) {
   }).join("");
   /* 선 위 라벨(주로 '보험 없음' 기준선). 교차 마커·다른 선과 가장 덜 부딪히는 자리를 골라 붙입니다. */
   const markXs = (cfg.marks || []).map(mk => X(mk.x));
+  const tagBox = (text, px, ly, color) => {
+    const tw = text.length * 9 + 2;
+    const x0 = Math.min(W - padR - 1, Math.max(padL + 1, px));
+    return `<rect x="${(x0 - tw / 2 - 3).toFixed(1)}" y="${(ly - 7.6).toFixed(1)}" width="${(tw + 6).toFixed(1)}" height="11.6" rx="3.2" style="fill:var(--surface);opacity:.92;stroke:var(--line);stroke-width:.6"/>`
+      + `<text x="${x0.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" style="fill:${color};font-size:9px;font-weight:800">${escapeHtml(text)}</text>`;
+  };
   const tags = cfg.series.filter(s => s.tag && s.tag.text).map(s => {
-    const fr = s.tag.at != null ? [s.tag.at] : [0.5, 0.66, 0.82, 0.34, 0.92];
+    const base = s.tag.at;
+    const fr = base != null ? [base, base + 0.16, base - 0.16, base + 0.32] : [0.5, 0.66, 0.82, 0.34, 0.92];
     const sides = s.tag.side ? [s.tag.side === "above"] : [true, false];
     const tw = s.tag.text.length * 9 + 2;
     const cands = [];
-    fr.forEach(f => sides.forEach(above => {
+    fr.forEach((f, fi) => sides.forEach(above => {
+      if (f < 0.04 || f > 0.96) return;
       const tx = f * xMax;
       const px = X(tx), py = Y(yAtX(s.points, tx));
-      let ly = py + (above ? -8 : 13);
-      if (ly < padT + 7 || ly > padT + plotH - 2) return;
-      if (px - tw / 2 < padL - 2 || px + tw / 2 > W - padR + 2) return;
+      const ly = py + (above ? -8 : 13);
+      if (ly < padT + 9 || ly > padT + plotH - 4) return;
+      if (px - tw / 2 < padL + 1 || px + tw / 2 > W - padR - 1) return;
       let gapLine = 1e9;
       cfg.series.forEach(o => { if (o === s) return; gapLine = Math.min(gapLine, Math.abs(Y(yAtX(o.points, tx)) - ly)); });
       let gapMark = 1e9;
       markXs.forEach(mx => { gapMark = Math.min(gapMark, Math.abs(mx - px)); });
-      cands.push({ px: px, ly: ly, score: Math.min(gapLine, 30) * 0.7 + Math.min(gapMark, 46) });
+      cands.push({ px: px, ly: ly, fi: fi, gapMark: gapMark, gapLine: gapLine });
     }));
-    if (!cands.length) {
-      const tx = 0.5 * xMax, px = Math.min(W - padR - tw / 2, Math.max(padL + tw / 2, X(tx)));
-      return `<text x="${px.toFixed(1)}" y="${(padT + 9).toFixed(1)}" text-anchor="middle" style="fill:${s.tag.color || s.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(s.tag.text)}</text>`;
-    }
-    cands.sort((a, b) => b.score - a.score);
-    const best = cands[0];
-    const anchor = "middle";
-    return `<text x="${best.px.toFixed(1)}" y="${best.ly.toFixed(1)}" text-anchor="${anchor}" style="fill:${s.tag.color || s.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(s.tag.text)}</text>`;
+    if (!cands.length) return "";
+    // 마커와 48px 이상 떨어진 후보 중 선호 순서가 빠른 것 → 없으면 가장 먼 후보
+    const clear = cands.filter(c => c.gapMark >= 48).sort((a, b) => a.fi - b.fi || b.gapLine - a.gapLine);
+    const pick = clear[0] || cands.slice().sort((a, b) => b.gapMark - a.gapMark || b.gapLine - a.gapLine)[0];
+    return tagBox(s.tag.text, pick.px, pick.ly, s.tag.color || s.color);
   }).join("");
-  /* 교차 마커: 원형 포인트 + 짧은 콜아웃(가까운 마커끼리는 위아래로 쌓아 겹침 방지). */
+  /* 교차 마커: 원형 포인트 + 짧은 콜아웃. 같은 라벨의 마커가 붙어 있으면 콜아웃 하나로 묶습니다. */
   const markList = (cfg.marks || []).slice().sort((a, b) => a.x - b.x);
-  let lastCx = -1e9, stack = 0;
-  const marks = markList.map(mk => {
+  const dots = markList.map(mk =>
+    `<circle cx="${X(mk.x).toFixed(1)}" cy="${Y(mk.y).toFixed(1)}" r="4.2" style="fill:var(--surface);stroke:${mk.color};stroke-width:2.2"/>`).join("");
+  const groups = [];
+  markList.forEach(mk => {
+    if (!mk.label) return;
     const cx = X(mk.x), cy = Y(mk.y);
-    stack = Math.abs(cx - lastCx) < 30 ? stack + 1 : 0;
-    lastCx = cx;
-    const below = mk.side === "below";
-    let ly = cy + (below ? 13 + stack * 11 : -10 - stack * 11);
-    ly = Math.min(padT + plotH - 2, Math.max(padT + 8, ly));
-    const lx = Math.min(W - padR - 20, Math.max(padL + 20, cx));
-    const leader = Math.abs(ly - (cy + (below ? 6 : -6))) > 3
-      ? `<line x1="${cx.toFixed(1)}" y1="${(cy + (below ? 4 : -4)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + (below ? -2 : 2)).toFixed(1)}" style="stroke:${mk.color};stroke-width:0.8;stroke-dasharray:2 2"/>`
-      : "";
-    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" style="fill:var(--surface);stroke:${mk.color};stroke-width:2.2"/>`
-      + leader
-      + (mk.label ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" style="fill:${mk.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(mk.label)}</text>` : "");
+    const last = groups[groups.length - 1];
+    if (last && last.label === mk.label && Math.abs(cx - last.cx) < 48) {
+      last.cx = (last.cx * last.n + cx) / (last.n + 1);
+      last.n += 1;
+      last.cy = Math.min(last.cy, cy);
+    } else {
+      groups.push({ label: mk.label, cx: cx, cy: cy, color: mk.color, side: mk.side === "below", n: 1 });
+    }
+  });
+  let lastCx = -1e9, stack = 0;
+  const marks = groups.map(g => {
+    stack = Math.abs(g.cx - lastCx) < 30 ? stack + 1 : 0;
+    lastCx = g.cx;
+    const below = g.side;
+    let ly = g.cy + (below ? 14 + stack * 11 : -11 - stack * 11);
+    ly = Math.min(padT + plotH - 3, Math.max(padT + 9, ly));
+    const lx = Math.min(W - padR - 22, Math.max(padL + 22, g.cx));
+    const leader = `<line x1="${g.cx.toFixed(1)}" y1="${(g.cy + (below ? 4 : -4)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + (below ? -4 : 4)).toFixed(1)}" style="stroke:${g.color};stroke-width:0.9;stroke-dasharray:2 2"/>`;
+    return leader + `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" style="fill:${g.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(g.label)}</text>`;
   }).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${escapeHtml(cfg.aria || "비용 그래프")}">${shade}${grid}${xTicks}${lines}${tags}${marks}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${escapeHtml(cfg.aria || "비용 그래프")}">${shade}${grid}${xTicks}${lines}${tags}${dots}${marks}</svg>`;
 }
 function barChart(items, opts) {
   const W = 360, H = 190;
