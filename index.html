@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>IT 기기 보험 조건 대조 | 구독·단말보험 예상 비용 비교 (공식 자료 기준)</title>
-<meta name="description" content="기기 보험·구독 조건을 같은 기준으로 대조합니다. 새로 가입할 때도, 이미 가입한 상품이 있어도 자기 조건을 넣어 대안과 나란히 비교할 수 있습니다. 국내 정식 발매 기종만 표시하며 보험 모집·중개가 아닙니다.">
+<meta name="description" content="기기 보험·구독 조건을 같은 기준으로 대조합니다. 새로 가입할 때도, 이미 가입한 상품이 있어도 자기 조건을 넣어 대안과 나란히 비교할 수 있습니다. 마지막에는 지금 중고 시세로 반납·매각·수리 후 매각까지 비교합니다. 국내 정식 발매 기종만 표시하며 보험 모집·중개가 아닙니다.">
 <meta property="og:title" content="IT 기기 보험 조건 대조 · 구독과 단말보험 비교">
-<meta property="og:description" content="기종별 보험료·자기부담·잔존가를 같은 기준으로 계산해 대조합니다. 이미 가입한 상품도 현재 조건으로 넣어 비교할 수 있습니다. 공식 자료 기준·참고용.">
+<meta property="og:description" content="기종별 보험료·자기부담·잔존가를 같은 기준으로 계산해 대조하고, 마지막에 반납·중고 매각·수리 후 매각까지 비교합니다. 이미 가입한 상품도 현재 조건으로 넣어 비교할 수 있습니다. 공식 자료 기준·참고용.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
@@ -435,6 +435,58 @@
   .cost-table td, .all-table td, .mini-table td { word-break: keep-all; overflow-wrap: anywhere; }
   .cost-table td.num { font-variant-numeric: tabular-nums; }
 
+  /* ── STEP 5: 처분·실시간 시세 ── */
+  .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 4px 0 6px; }
+  @media (min-width: 520px) { .case-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .case-cell { background: var(--accent-tint); border-radius: 12px; padding: 8px 9px; }
+  .case-cell b { display: block; font-family: var(--mono); font-size: 15px; letter-spacing: -0.02em; }
+  .case-cell span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .why { background: var(--accent-tint); border: 1px solid var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+  .why-h { font-size: 11.5px; font-weight: 800; color: var(--accent-ink); margin-bottom: 5px; }
+  .why ul { margin: 0; padding-left: 15px; }
+  .why li { font-size: 11.5px; line-height: 1.55; margin-bottom: 4px; color: var(--ink); }
+  .why li:last-child { margin-bottom: 0; }
+  .why b { font-weight: 800; }
+  .plink-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0 4px; }
+  .plink { display: block; border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 9px 10px; text-decoration: none; color: var(--ink); }
+  .plink:active { opacity: 0.75; }
+  .plink b { display: block; font-size: 12px; font-weight: 800; }
+  .plink span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .plink em { font-style: normal; color: var(--accent-ink); font-weight: 800; font-size: 10.5px; }
+  .price-box { border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; margin-top: 8px; background: var(--surface); }
+  .price-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .price-name { font-size: 12px; font-weight: 800; }
+  .price-name small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+  .price-out { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+  input[type="range"].price-range { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; margin: 2px 0 0; accent-color: var(--accent); }
+  input[type="range"].price-range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--accent-soft); }
+  input[type="range"].price-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
+  input[type="range"].price-range::-moz-range-track { height: 6px; border-radius: 3px; background: var(--accent-soft); }
+  input[type="range"].price-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+  .price-edit { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .price-num { flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; }
+  .price-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .price-ref { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .hbar { display: grid; gap: 8px; margin: 10px 0 4px; }
+  .hbar-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 80px; align-items: center; gap: 6px; }
+  .hbar-lab { font-size: 10.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .hbar-lab small { display: block; font-size: 9px; color: var(--muted); font-weight: 500; }
+  .hbar-track { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+  .hbar-fill { height: 100%; background: var(--accent); border-radius: 7px; opacity: 0.35; }
+  .hbar-row.best .hbar-fill { opacity: 1; }
+  .hbar-val { font-family: var(--mono); font-size: 11px; font-weight: 800; text-align: right; color: var(--ink); white-space: nowrap; }
+  .hbar-row.best .hbar-val { color: var(--accent-ink); }
+  .hbar-row.invalid .hbar-fill { opacity: 0.12; }
+  .hbar-row.invalid .hbar-val { color: var(--muted); font-weight: 600; }
+  .badge.best { background: var(--accent); color: var(--on-accent); }
+  .win-line { background: var(--accent-tint); border: 1px solid var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 800; color: var(--accent-ink); line-height: 1.5; margin: 10px 0 0; }
+  .win-line span { display: block; font-weight: 500; color: var(--ink); font-size: 11px; margin-top: 4px; }
+  @media (max-width: 430px) {
+    .hbar-row { grid-template-columns: 66px minmax(0, 1fr) 72px; }
+    .hbar-val { font-size: 10.5px; }
+    .plink b { font-size: 11.5px; }
+  }
+
   /* ── 커버(소개) 화면: 첫 방문자가 이 페이지가 무엇인지 한 화면에서 파악 ── */
   [hidden] { display: none !important; }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
@@ -478,13 +530,13 @@
 
   .cover-block { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 13px; }
   .cover-h2 { margin: 0 0 9px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.01em; }
-  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
   .flow li { background: var(--accent-tint); border-radius: 12px; padding: 8px 4px; text-align: center; }
   .flow-n {
     display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
     background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: 10px; font-weight: 800;
   }
-  .flow-t { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; }
+  .flow-t { display: block; margin-top: 4px; font-size: 9.8px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.3; word-break: keep-all; }
   .flow em { display: none; }
   .cover-tip { margin: 9px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
 
@@ -551,7 +603,7 @@
   <header id="pageHead">
     <div class="kicker">DEVICE INSURANCE COMPARE · 2026.12</div>
     <h1>IT 기기 보험 조건 대조 · 구독과 단말보험 비교</h1>
-    <p class="sub">보험·구독을 새로 알아보는 경우와 이미 가입한 경우 모두, 조건을 넣으면 같은 표로 나란히 대조합니다. 특정 상품을 권하지 않고 계산값과 조건 부합 여부만 보여 줍니다.</p>
+    <p class="sub">보험·구독을 새로 알아보는 경우와 이미 가입한 경우 모두, 조건을 넣으면 같은 표로 나란히 대조합니다. 마지막 단계에서는 지금 중고 시세를 넣어 반납·매각·수리 후 매각까지 비교합니다. 특정 상품을 권하지 않고 계산값과 조건 부합 여부만 보여 줍니다.</p>
   </header>
 
 
@@ -577,6 +629,7 @@
     <strong>면책 및 이용 고지</strong><br>
     • 표시된 보험료·보장·수리비·출고가·잔존가는 공개 자료 기준 참고값이며, 실제 조건은 각 사 약관과 가입 시점 심사에 따릅니다. 최종 판단과 가입은 이용자 본인의 선택입니다.<br>
     • 자료 기준일 2026-12-14 · 각 상품 카드에 출처와 확인일을 함께 표시합니다. 자료가 바뀌면 갱신합니다.<br>
+    • 중고 시세는 민팃·세티즌·번개장터·당근·중고나라의 공개 페이지로 연결만 하며, 자동으로 수집하지 않습니다. 입력한 시세는 이 브라우저에만 저장됩니다.<br>
     • 개인정보: 조회 기록(기종·구매경로·회선·경과일·구매방식)은 이 브라우저의 localStorage에만 저장되고 서버로 전송되지 않습니다. 전화번호·IMEI·주민등록번호 등 개인을 식별하는 정보는 수집하지 않습니다.<br>
     • <a href="#" onclick="return false;">개인정보 처리방침</a> (준비 중) · <a href="#" onclick="return false;">이용약관</a> (준비 중)<br>
     • 사업자 정보: 상호 인태크 주식회사 · 대표 (채울 자리) · 사업자등록번호 (채울 자리) · 주소 (채울 자리) · 문의 (채울 자리)
@@ -2016,7 +2069,12 @@ let state = {
   myPlans: {},
   myPlanKey: "",
   myPlanTerm: "",
-  query: ""
+  query: "",
+  // STEP 5(처분·시세): 현재 기기 상태, 수리비 부담 기준, 직접 입력한 중고 시세
+  devState: "normal",
+  repairVia: "best",
+  mkt: {},
+  mktFor: ""
 }
 
 const RISK_LABEL = { damage: "파손·액정", loss: "분실·도난", both: "파손 + 분실 둘 다" };
@@ -2219,6 +2277,8 @@ function goStep(n) {
   const before = state.step;
   if (n === 3 && state.step !== 3) { runLookup(); focusStep(3); return; }
   if (n === 4 && state.step < 3) { runLookup(); state.step = 4; render(); focusStep(4); return; }
+  // 5번(처분)은 4번 대조 결과를 전제로 합니다. 4번을 거치지 않고 오면 4번으로 보냅니다.
+  if (n === 5 && state.step < 4) { state.step = 4; render(); focusStep(4); return; }
   state.step = n;
   render();
   if (before !== n) focusStep(n);
@@ -2236,7 +2296,7 @@ function runLookup() {
 }
 
 /* ---------------- 스텝 위저드: 진행 바 · 접히는 요약 ---------------- */
-const STEP_LABEL = ["", "기기", "조건", "상품", "대조"];
+const STEP_LABEL = ["", "기기", "조건", "상품", "대조", "처분"];
 
 // 각 단계에서 사용자가 실제로 고민하는 질문. 비셀룰러 기기는 2번 질문이 짧아집니다.
 function stepQuestion(n, m) {
@@ -2248,6 +2308,7 @@ function stepQuestion(n, m) {
     return "어디서 구매하셨나요?";
   }
   if (n === 3) return "지금 조건에서 가입할 수 있는 상품이에요";
+  if (n === 5) return "지금 팔까, 고쳐서 팔까, 반납할까?";
   return "내 사용 패턴 기준으로 대조해 볼까요?";
 }
 
@@ -2266,6 +2327,11 @@ function stepSummary(n) {
     const mine = myPlanOf(m, state);
     return ok + "건 부합 / 전체 " + all + "건" + (mine ? " · 내 현재 조건: " + mine.name : "");
   }
+  if (n === 5) {
+    const p = step5Paths(m, state);
+    const best = p.paths.filter(x => x.valid).sort((a, b) => b.net - a.net)[0];
+    return best ? "최선: " + best.label + " · " + won(best.net) : "처분 경로 계산 불가";
+  }
   return "";
 }
 
@@ -2280,14 +2346,14 @@ function stepHeadInner(n) {
 
 function progHTML() {
   let h = `<nav class="prog" aria-label="진행 단계">`;
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 5; i++) {
     const done = state.step > i;
     const cls = state.step === i ? "cur" : (done ? "done" : "next");
     const label = `<span class="prog-dot" aria-hidden="true">${done ? "✓" : i}</span><span class="prog-nm">${STEP_LABEL[i]}</span>`;
     h += done
       ? `<button class="prog-node ${cls}" onclick="goStep(${i})" aria-label="${i}번 ${STEP_LABEL[i]} 단계로 돌아가기">${label}</button>`
       : `<span class="prog-node ${cls}"${state.step === i ? ' aria-current="step"' : ""}>${label}</span>`;
-    if (i < 4) h += `<span class="prog-bar ${done ? "done" : ""}" aria-hidden="true"></span>`;
+    if (i < 5) h += `<span class="prog-bar ${done ? "done" : ""}" aria-hidden="true"></span>`;
   }
   return h + `</nav>`;
 }
@@ -2296,12 +2362,13 @@ function stepBody(n) {
   if (n === 1) return renderStep1();
   if (n === 2) return renderStep2();
   if (n === 3) return renderStep3();
-  return renderStep4();
+  if (n === 4) return renderStep4();
+  return renderStep5();
 }
 
 function renderWizard() {
   let h = progHTML() + `<div class="step-stack">`;
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 5; i++) {
     if (i === state.step) {
       h += `<section class="step-card active" id="stepCard${i}" aria-label="${i}번 ${STEP_LABEL[i]} 단계">
         <div class="step-head">${stepHeadInner(i)}</div>
@@ -2339,6 +2406,7 @@ let lastStepRendered = 0;
 
 function render() {
   syncMyPlan();
+  syncMarket();
   const coverEl = document.getElementById("coverView");
   const view = document.getElementById("stepView");
   if (state.cover) {
@@ -2377,7 +2445,7 @@ function renderCover() {
     <section class="cover-hero">
       <span class="kicker rv" style="--d:0ms">DEVICE INSURANCE COMPARE · 2026.12</span>
       <h1 class="cover-title rv" style="--d:0ms">내 기기 보험,<br><span class="hl">같은 기준으로</span> 한 표에</h1>
-      <p class="cover-sub rv" style="--d:110ms">스마트폰·태블릿·노트북·워치·카메라 등 제조사 케어·통신사 보험·서드파티 파손보험·구독클럽을, <b>내 구매·회선·보유 기간 조건</b>에 맞춰 총비용으로 무료 대조합니다. 특정 상품을 권하지 않습니다.</p>
+      <p class="cover-sub rv" style="--d:110ms">스마트폰·태블릿·노트북·워치·카메라 등 제조사 케어·통신사 보험·서드파티 파손보험·구독클럽을, <b>내 구매·회선·보유 기간 조건</b>에 맞춰 총비용으로 무료 대조합니다. 마지막에는 <b>반납·중고 매각·수리 후 매각</b>까지 같은 기준으로 비교합니다. 특정 상품을 권하지 않습니다.</p>
       <div class="cover-stats rv" style="--d:110ms">
         <div class="cover-stat"><b>${nModels}종</b><span>국내 정발 기종</span></div>
         <div class="cover-stat"><b>${nPlans}개</b><span>비교 상품</span></div>
@@ -2388,17 +2456,18 @@ function renderCover() {
     </section>
 
     <section class="cover-block">
-      <h2 class="cover-h2 rv" style="--d:190ms">4단계면 끝납니다</h2>
+      <h2 class="cover-h2 rv" style="--d:190ms">5단계면 끝납니다</h2>
       <ol class="flow">
         <li class="rv" style="--d:200ms"><span class="flow-n">1</span><span class="flow-t">기기 선택</span><em>스마트폰부터 드론까지</em></li>
         <li class="rv" style="--d:270ms"><span class="flow-n">2</span><span class="flow-t">구매·회선 조건</span><em>자급제·통신사·해외직구, 보유 기간</em></li>
         <li class="rv" style="--d:340ms"><span class="flow-n">3</span><span class="flow-t">가입 가능 상품</span><em>내 조건에서 가입되는 상품만</em></li>
         <li class="rv" style="--d:410ms"><span class="flow-n">4</span><span class="flow-t">총비용 대조</span><em>보험료+자기부담, 손익분기</em></li>
+        <li class="rv" style="--d:460ms"><span class="flow-n">5</span><span class="flow-t">처분·시세</span><em>반납·매각·수리 후 매각</em></li>
       </ol>
-      <p class="cover-tip rv" style="--d:470ms">이미 가입한 상품이 있어도 현재 조건을 넣어 대안과 나란히 볼 수 있습니다.</p>
+      <p class="cover-tip rv" style="--d:510ms">이미 가입한 상품이 있어도 현재 조건을 넣어 대안과 나란히 볼 수 있습니다.</p>
     </section>
 
-    <section class="cover-block rv" style="--d:500ms">
+    <section class="cover-block rv" style="--d:530ms">
       <h2 class="cover-h2">이렇게 만들었습니다</h2>
       <ul class="trust">
         <li><span class="ck" aria-hidden="true">✓</span><span><b>광고·제휴 수수료 없음</b> — 특정 상품을 위로 올리지 않습니다.</span></li>
@@ -2407,7 +2476,7 @@ function renderCover() {
       </ul>
     </section>
   </div>
-  <p class="cover-legal rv" style="--d:560ms">보험 모집·중개·청약 대리가 아니며 제휴 수수료를 받지 않습니다 · 최종 업데이트 <span style="white-space:nowrap">2026-12-14</span></p>`;
+  <p class="cover-legal rv" style="--d:600ms">보험 모집·중개·청약 대리가 아니며 제휴 수수료를 받지 않습니다 · 최종 업데이트 <span style="white-space:nowrap">2026-12-14</span></p>`;
 }
 
 // 커버 화면과 위저드 화면의 표시를 전환합니다.
@@ -3230,7 +3299,10 @@ function optimize(m, st) {
   picked.sort((a, b) => a.net - b.net);           // 실질 보유 비용 낮은 순
   const withSub = combos.filter(c => c.list.some(p => p.isSubs)).sort((a, b) => a.net - b.net);
   const noSub = combos.filter(c => !c.list.some(p => p.isSubs)).sort((a, b) => a.net - b.net);
-  return { picked, none, plans, combos, bestSub: withSub[0] || null, bestNoSub: noSub[0] || null };
+  // 조합 크기별 경우의 수(1개 단독 N건 · 2개 조합 N(N−1)/2건 …)를 화면에 그대로 보여 줍니다.
+  const sizeCount = {};
+  combos.forEach(c => { const k = c.list.length; sizeCount[k] = (sizeCount[k] || 0) + 1; });
+  return { picked, none, plans, combos, bySize, sizeCount, bestSub: withSub[0] || null, bestNoSub: noSub[0] || null };
 }
 
 // 구독을 고르지 않은 상태에서도 '구독을 골랐다면'을 같은 기준으로 계산해 비교합니다.
@@ -3722,8 +3794,131 @@ function myCompareCard(m, st) {
   </div>`;
 }
 
+/* ---------------- STEP 4: 1개 단독 vs 2개(·3개) 조합 설명 ----------------
+   상품 N개로 만들 수 있는 조합은 2^N − 1가지입니다. 그중 조합 크기별로
+   실질 보유 비용이 가장 낮은 안을 나란히 놓고, 왜 그런 차이가 나는지를
+   '역할 분담 → 릴레이 → 보험료 대 자기부담' 순서로 풀어 설명합니다. */
+function comboPickSize(opt, k) {
+  const pool = (opt.combos || []).filter(c => c.list.length === k);
+  pool.sort((a, b) => (a.net - b.net) || (a.expected - b.expected));
+  return pool[0] || null;
+}
+function coverLabels(c) {
+  return PERILS.filter(per => (c.list || []).some(p => covers(p, per.key))).map(per => per.label);
+}
+function caseCardHTML(opt) {
+  const n = opt.plans.length;
+  const total = opt.combos.length;
+  const c1 = opt.sizeCount[1] || 0, c2 = opt.sizeCount[2] || 0, c3 = opt.sizeCount[3] || 0;
+  const rest = total - c1 - c2 - c3;
+  return `<div class="chart-card">
+    <div class="chart-title">가능한 조합 경우의 수 — 상품 ${n}개</div>
+    <div class="chart-sub">입력하신 조건에 부합하는 상품 <b>${n}개</b>로 만들 수 있는 조합 <b>${total}가지</b>를 전부 계산했습니다. 같은 사고로 보험금을 두 번 받을 수는 없어, 사고마다 <b>가장 많이 물어 주는 상품 한 개</b>만 계산에 넣습니다.</div>
+    <div class="case-grid">
+      <div class="case-cell"><b>${c1}건</b><span>1개 단독</span></div>
+      <div class="case-cell"><b>${c2}건</b><span>2개 조합</span></div>
+      <div class="case-cell"><b>${c3 ? c3 + "건" : "—"}</b><span>3개 조합</span></div>
+      <div class="case-cell"><b>${total}건</b><span>전체 조합</span></div>
+    </div>
+    <div class="tiny">${n >= 2 ? "2개 조합은 " + n + "×" + (n - 1) + "÷2 = " + c2 + "건" + (rest > 0 ? ", 4개 이상 조합은 " + rest + "건" : "") + "입니다. " : "상품이 1개뿐이라 조합은 1가지입니다. "}전체는 2<sup>${n}</sup>−1 = ${total}가지이고, 그중 조합 크기별로 실질 보유 비용이 가장 낮은 안 하나씩을 골라 아래에서 나란히 비교합니다.</div>
+  </div>`;
+}
+function duoCardHTML(m, st, opt) {
+  const one = comboPickSize(opt, 1);
+  if (!one) return "";
+  const cols = [one, comboPickSize(opt, 2), comboPickSize(opt, 3)].filter(Boolean);
+  const names = ["1개 단독", "2개 조합", "3개 조합"];
+  const label = c => c.list.map(p => shortName(p)).join(" + ");
+  const row = (title, vals) => `<tr><td>${title}</td>${vals.map(v => `<td class="num">${v}</td>`).join("")}</tr>`;
+  const cellOr = (c, fn) => c ? fn(c) : "—";
+  const coverLen = c => coverLabels(c).length;
+  return `<div class="chart-card">
+    <div class="chart-title">${cols.length > 1 ? "1개 단독 vs 2개 조합 — 나란히 비교" : "1개 단독 — 비교할 조합이 없습니다"}</div>
+    <div class="chart-sub">같은 기간(${monthsOf(st)}개월)·같은 사고 가정으로 계산한 결과입니다. 표의 숫자는 조합 크기별로 실질 보유 비용이 가장 낮았던 안입니다.</div>
+    <div class="tbl-scroll">
+      <table class="cost-table occ-table" style="min-width:0;">
+        <thead><tr><th>항목</th>${cols.map((c, i) => `<th>${names[i]}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${row("구성", cols.map(c => escapeHtml(label(c))))}
+          ${row("보험료 합계", cols.map(c => won(c.premium)))}
+          ${row("기대 총비용", cols.map(c => won(c.expected)))}
+          ${row("최악 1회 부담", cols.map(c => won(c.worst)))}
+          ${row("실질 보유 비용", cols.map(c => `<b>${won(c.net)}</b>`))}
+          ${row("받아 주는 사고", cols.map(c => coverLen(c) + "종"))}
+        </tbody>
+      </table>
+    </div>
+    <div class="tiny">보험료·기대 총비용·실질 보유 비용은 모두 ${monthsOf(st)}개월 기준입니다. 실질 보유 비용 = 출고가 + 보험료 − 잔존가 + 예상 수리 자기부담.</div>
+    ${comboWhyHTML(one, cols[1] || null, cols[2] || null, m, st)}
+  </div>`;
+}
+function comboWhyHTML(one, two, three, m, st) {
+  if (!two) return `<div class="why"><div class="why-h">왜 1개 단독만 계산됐나</div><ul><li>입력하신 조건에 부합하는 상품이 1개뿐이라 조합을 만들 수 없습니다. 조건을 바꾸면 2개 조합도 비교할 수 있습니다.</li></ul></div>`;
+  const months = monthsOf(st);
+  const extra = coverLabels(two).filter(x => coverLabels(one).indexOf(x) < 0);
+  const a5 = occTotalOf(one.list, m, st, 5);
+  const b5 = occTotalOf(two.list, m, st, 5);
+  const dPrem = two.premium - one.premium;
+  const dExp = one.expected - two.expected;      // +면 2개 조합이 기대비용이 낮음
+  const dNet = one.net - two.net;                // +면 2개 조합이 실질비용이 낮음
+  const dOop5 = a5.oop - b5.oop;                 // +면 사고 5회에서 2개 조합이 덜 냄
+  const bullets = [];
+  // 1) 역할 분담
+  if (extra.length) {
+    bullets.push(`<b>역할 분담</b> — 1개 단독(${escapeHtml(shortName(one.list[0]))})이(가) 받지 못하는 <b>${escapeHtml(extra.join("·"))}</b> 항목을 두 번째 상품이 채우는 구조입니다. 사고 종류별로 담당이 나뉘어, 그 종류의 자기부담이 수리비 전액에서 보험 자기부담금만큼으로 줄어듭니다.`);
+  } else {
+    bullets.push(`<b>보장이 겹칩니다</b> — 두 상품의 보장 범위가 같아서, 두 번째 상품이 새로 받아 주는 사고 종류가 없습니다. 그래서 보험료만 늘고 같은 사고에서 두 번 받을 수는 없습니다.`);
+  }
+  // 2) 릴레이
+  const relay = [];
+  if (a5.beyond > 0) {
+    const first = a5.beyondFirst || 1;
+    relay.push(`1개 단독은 사고가 잦아지면 파손 ${first}회째부터 보상 횟수·금액 한도가 소진되어 5회 중 ${a5.beyond}회를 전액 본인 부담합니다`);
+  } else {
+    relay.push(`1개 단독은 파손 5회까지 한도 안에서 처리됩니다`);
+  }
+  if (b5.beyond > 0) {
+    relay.push(`2개 조합도 5회 중 ${b5.beyond}회는 한도 밖이라 전액 부담합니다`);
+  } else if (a5.beyond > 0) {
+    relay.push(`2개 조합은 한 상품의 한도가 소진된 뒤 남은 사고를 다른 상품이 이어받아 5회 모두 한도 안에서 처리됩니다(릴레이 효과)`);
+  } else {
+    relay.push(`2개 조합도 5회 모두 한도 안입니다`);
+  }
+  let crossN = null;
+  for (let n = 1; n <= 10; n++) {
+    if (occTotalOf(two.list, m, st, n).total < occTotalOf(one.list, m, st, n).total) { crossN = n; break; }
+  }
+  const crossTxt = crossN ? ` 파손 사고가 <b>${crossN}회</b> 이상으로 잦아지면 2개 조합의 총비용이 1개 단독보다 낮아집니다 — 한도가 소진된 사고를 다른 상품이 이어받는 구간입니다.` : " 파손 사고가 10회까지 늘어도 2개 조합이 1개 단독보다 낮아지는 구간은 없습니다.";
+  bullets.push(`<b>릴레이</b> — ${relay.join(". ")}. 파손 5회 기준 본인 부담 차이는 <b>${won(Math.abs(dOop5))}</b>입니다.${crossTxt}`);
+  // 3) 보험료 vs 자기부담
+  bullets.push(`<b>보험료 vs 자기부담</b> — 보험료는 ${won(one.premium)} → ${won(two.premium)}으로 <b>${won(Math.abs(dPrem))}</b> ${dPrem >= 0 ? "늘고" : "줄고"}, 기대 총비용은 ${won(one.expected)} → ${won(two.expected)}으로 <b>${won(Math.abs(dExp))}</b> ${dExp >= 0 ? "낮아집니다" : "높아집니다"}. ${dExp >= 0 ? "늘어난 보험료보다 줄어든 자기부담이 큽니다." : "줄어든 자기부담보다 늘어난 보험료가 큽니다."}`);
+  // 4) 결론
+  const winner = dNet >= 0 ? "2개 조합" : "1개 단독";
+  const loser = dNet >= 0 ? "1개 단독" : "2개 조합";
+  let tail;
+  if (dOop5 > 0 && dNet < 0) tail = `사고가 드물게 나면 1개 단독 쪽이, 잦아져 파손 5회처럼 되면 2개 조합 쪽이 유리해지는 구조입니다.`;
+  else if (dOop5 > 0) tail = `사고가 잦아질수록 2개 조합 쪽 차이가 더 벌어집니다.`;
+  else tail = `2개 조합은 사고가 잦아져도 본인 부담이 더 줄지 않아(보장이 겹침), 지금 조건에서는 ${winner} 쪽이 계속 낮습니다.`;
+  bullets.push(`<b>그래서</b> — 실질 보유 비용은 ${winner} 쪽이 <b>${won(Math.abs(dNet))}</b> 낮습니다(${months}개월 기준). ${tail}`);
+  let threeLine = "";
+  if (three) {
+    const d3 = one.net - three.net;
+    threeLine = `<li><b>3개 조합은</b> 실질 보유 비용 ${won(three.net)}으로 1개 단독보다 <b>${won(Math.abs(d3))}</b> ${d3 >= 0 ? "낮" : "높"}고, 2개 조합보다는 <b>${won(Math.abs(two.net - three.net))}</b> ${two.net <= three.net ? "높습니다" : "낮습니다"}. 조합을 늘릴수록 보험료가 쌓여, 보장이 겹치는 상품을 더 넣는 것은 손해가 되는 경우가 많습니다.</li>`;
+  }
+  return `<div class="why">
+    <div class="why-h">왜 이런 결과인가 — 쉬운 말로</div>
+    <ul>${bullets.map(b => `<li>${b}</li>`).join("")}${threeLine}</ul>
+  </div>`;
+}
+function step5CTA() {
+  return `<div class="step-foot" style="border-top:0;padding-top:4px;">
+      <button class="btn primary step-next" onclick="goStep(5)">반납·중고 매각까지 비교하기 →</button>
+      <div class="step-links"><span class="tiny" style="margin:0;">5번에서 지금 시세를 넣으면 반납·매각·수리 후 매각을 같은 기준으로 비교합니다.</span></div>
+    </div>`;
+}
+
 function renderStep4() {
-  const m = currentModel();
+  var m = currentModel();
   const months = monthsOf(state);
   const probs = riskProbs(state);
   const subOn = subsInCalc(m, state);
@@ -4101,6 +4296,8 @@ function renderStep4() {
       가입 조건 부합 ${matched.length}건 → 조합 ${(1 << matched.length) - 1}가지 전수 계산 · ${CARE_LABEL[state.care]}<br>
       <span style="color:var(--muted);">아래는 입력하신 조건과 선택하신 비중으로 계산한 조합을 실질 보유 비용이 낮은 순으로 보여 줍니다. 보장 범위는 상품별로 다릅니다.</span>
     </div>
+    ${caseCardHTML(opt)}
+    ${duoCardHTML(m, state, opt)}
     ${costTable}
     ${rankTable}
     ${occTable}
@@ -4130,8 +4327,363 @@ function renderStep4() {
     <div class="assume" style="margin-top:10px;">
       ${/확인 필요/.test(m.repair || "") ? "이 기종은 공식 수리비가 공개되지 않아 사고 1회 수리비를 40만원으로 가정해 계산했습니다. " : ""}가정: 출고가·잔존가는 참고값이며 삼성닷컴 시세·통신사 공시에 따라 달라집니다. 구독 미선택 시 중고 잔존율은 구독 보장률과 같은 궤적으로 가정했고, 실제 중고 시세가 더 낮으면 구독 반납 보장이 그만큼 유리해집니다. 자료가 바뀌면 갱신합니다.
     </div>
+    ${step5CTA()}
     ${footLinks(3, "3번 상품 결과")}
   `;
+}
+
+/* =========================================================
+   STEP 5: 처분·실시간 중고 시세
+   - 정적 페이지(GitHub Pages)라 시세를 자동으로 불러오지 않습니다.
+     (번개장터·당근은 약관상 자동 수집이 금지되어 있습니다 — data/used-market-research.md)
+   - 대신 기종명이 반영된 공개 시세 페이지로 바로 보내고, 사용자가 확인한 값을
+     넣으면 그 자리에서 다시 계산합니다. 거짓 '실시간 API'는 쓰지 않습니다.
+   ========================================================= */
+const DEV_STATES = [
+  { key: "normal", label: "정상 작동", sub: "생활 기스만 있음" },
+  { key: "screen", label: "액정·외관 파손", sub: "화면 깨짐·찍힘·휨" },
+  { key: "battery", label: "배터리 성능 저하", sub: "충전·발열 불량" }
+];
+const MKT_STORE = "di_market";
+const MKT_INSTANT_FACTOR = 0.79;   // 민팃 즉시매입 ≈ 시장 실거래 × 0.79 (2026-12-14 실측: 915,000 / 1,165,000)
+const MKT_DAMAGED_RATIO = 0.55;    // 파손·수리필요 시작값 = 정상 시세 × 0.55 (가정값)
+
+function loadMarketMap() {
+  try {
+    const raw = localStorage.getItem(MKT_STORE);
+    const j = raw ? JSON.parse(raw) : {};
+    return (j && typeof j === "object" && !Array.isArray(j)) ? j : {};
+  } catch (e) { return {}; }
+}
+function saveMarketValue() {
+  try {
+    const map = loadMarketMap();
+    const e = state.mkt || {};
+    if (e.normal == null && e.damaged == null) delete map[state.modelId];
+    else map[state.modelId] = { normal: e.normal, damaged: e.damaged, at: new Date().toISOString() };
+    const keys = Object.keys(map);
+    while (keys.length > 40) { delete map[keys.shift()]; }
+    localStorage.setItem(MKT_STORE, JSON.stringify(map));
+  } catch (e) { /* 저장 실패는 무시 */ }
+}
+// 기종이 바뀌면 그 기종에 저장해 둔 시세 입력값만 불러옵니다.
+function syncMarket() {
+  if (state.mktFor === state.modelId) return;
+  const e = loadMarketMap()[state.modelId] || {};
+  state.mkt = {
+    normal: e.normal != null ? Number(e.normal) : null,
+    damaged: e.damaged != null ? Number(e.damaged) : null,
+    at: e.at ? String(e.at) : ""
+  };
+  state.mktFor = state.modelId;
+}
+function roundMan(v) { return Math.round(Math.max(0, v) / 10000) * 10000; }
+/* 참고 감가 곡선 — 2026-12-14 실측 잔존율(세티즌·민팃)을 잇는 추정값입니다.
+   폴더블: 폴드8 4개월 67.4% / 폴드7 17개월 35.2%
+   삼성 바형: S26U 9개월 64.8% / S25U 22개월 49.4%
+   아이폰: 아이폰17 프로 15개월 74.3%
+   노트북·태블릿·카메라 등은 공개 시세 표본이 적어 보수적인 일반 곡선을 씁니다. */
+const MKT_CURVES = {
+  foldable: { label: "폴더블", pts: [[0, 1], [4, 0.67], [12, 0.45], [24, 0.30], [36, 0.22]] },
+  apple: { label: "아이폰", pts: [[0, 1], [6, 0.85], [12, 0.78], [18, 0.70], [24, 0.62], [36, 0.50]] },
+  samsung: { label: "삼성 바형", pts: [[0, 1], [6, 0.72], [12, 0.60], [24, 0.47], [36, 0.35]] },
+  other: { label: "노트북·태블릿·기타", pts: [[0, 1], [12, 0.55], [24, 0.42], [36, 0.30]] }
+};
+function marketClass(m) {
+  const name = String((m && m.name) || "");
+  if (/폴드|플립|Fold|Flip/.test(name)) return "foldable";
+  if (m && m.brand === "애플" && m.cat === "스마트폰") return "apple";
+  if (m && m.brand === "삼성" && m.cat === "스마트폰") return "samsung";
+  return "other";
+}
+function marketRateAt(m, months) {
+  const c = MKT_CURVES[marketClass(m)] || MKT_CURVES.other;
+  const pts = c.pts;
+  if (months <= 0) return 1;
+  for (let i = 1; i < pts.length; i++) {
+    if (months <= pts[i][0]) {
+      const a = pts[i - 1], b = pts[i];
+      return a[1] + (b[1] - a[1]) * (months - a[0]) / (b[0] - a[0]);
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+// 참고 기준가: 출고가 × 실측 잔존율 추정 곡선.
+function marketRef(m, st) {
+  const msrp = m.msrp || 0;
+  const rate = marketRateAt(m, monthsOf(st));
+  const normal = roundMan(msrp * rate);
+  return { normal: normal, damaged: roundMan(normal * MKT_DAMAGED_RATIO), rate: rate, msrp: msrp, cls: (MKT_CURVES[marketClass(m)] || MKT_CURVES.other).label };
+}
+function marketOf(m, st) {
+  const ref = marketRef(m, st);
+  return {
+    normal: state.mkt.normal != null ? state.mkt.normal : ref.normal,
+    damaged: state.mkt.damaged != null ? state.mkt.damaged : ref.damaged,
+    ref: ref,
+    custom: state.mkt.normal != null || state.mkt.damaged != null,
+    at: state.mkt.at || ""
+  };
+}
+function priceLinksHTML(m) {
+  const name = ((state.customModel || m.name || "").split(" (")[0]).replace(/\s+/g, " ").trim();
+  const q = encodeURIComponent(name);
+  const L = [
+    { n: "민팃 시세조회", s: "A~D 예상가 · 주 1회 갱신", u: "https://www.mintit.co.kr/price-check" },
+    { n: "세티즌 시세", s: "미사용·상급 실거래 평균 · 매일", u: "https://price.cetizen.com/price.php" },
+    { n: "번개장터 검색", s: "판매 호가 · " + name, u: "https://m.bunjang.co.kr/keywords/" + q },
+    { n: "당근 검색", s: "동네 매물 호가 · " + name, u: "https://www.daangn.com/kr/search/buy-sell/?q=" + q },
+    { n: "중고나라 시세", s: "등록가·판매가 요약", u: "https://web.joongna.com/search-price" }
+  ];
+  return `<div class="plink-grid">${L.map(x => `<a class="plink" href="${x.u}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${x.u}')"><b>${escapeHtml(x.n)} ↗</b><span>${escapeHtml(x.s)}</span></a>`).join("")}</div>
+    <div class="tiny">버튼이 새 탭에서 열리면 기종·용량을 골라 지금 값을 확인하세요. 이 페이지는 시세를 자동으로 긁어오지 않습니다(번개장터·당근 약관상 자동 수집 금지). 확인한 숫자를 아래에 넣으면 바로 다시 계산합니다.</div>`;
+}
+// 수리비를 누가 내는가: 4번 추천 조합 / 내 현재 조건 / 자비
+function repairBasis(m, st) {
+  const self = { list: [], label: "보험 없이 자비" };
+  if (st.repairVia === "self") return self;
+  let opt = null;
+  try { opt = optimize(m, st); } catch (e) { opt = null; }
+  if (st.repairVia === "mine") {
+    const mine = myPlanOf(m, st);
+    if (mine) return { list: [mine], label: "내 현재 조건 · " + mine.name };
+  }
+  const best = opt && opt.picked[0];
+  if (best && best.list.length) return { list: best.list, label: "4번 계산 결과 A · " + comboLabel(best) };
+  return self;
+}
+function repairQuote(m, st, kind) {
+  const peril = kind === "battery" ? "battery" : "screen";
+  const repair = repairPeril(m, peril);
+  const basis = repairBasis(m, st);
+  const months = monthsOf(st);
+  const cov = (basis.list || []).filter(p => covers(p, peril));
+  if (!cov.length) {
+    return { peril: peril, repair: repair, pay: repair, insured: 0, label: basis.label, why: basis.list.length ? "이 조합에는 이 사고를 보장하는 상품이 없습니다" : "보험 없이 자비" };
+  }
+  const run = claimRun(cov, peril, repair, 1, months, st);
+  return { peril: peril, repair: repair, pay: run.oop, insured: run.pay, label: basis.label, why: (run.details[0] && run.details[0].why) || "" };
+}
+/* 처분 경로 3~4가지: 그대로 매각 · 수리 후 매각 · 즉시 매입 · 구독클럽 반납 */
+function step5Paths(m, st) {
+  const months = monthsOf(st);
+  const ds = st.devState || "normal";
+  const mk = marketOf(m, st);
+  const asIs = ds === "normal" ? mk.normal : mk.damaged;
+  const list = [];
+  list.push({
+    key: "asIs", label: "그대로 중고 매각", sub: ds === "normal" ? "정상 시세" : "파손·수리필요 시세",
+    gross: asIs, cost: 0, net: asIs, valid: asIs > 0,
+    note: "개인 간 거래 기대액. 호가와 실거래 차이(0~10%)·택배·시간이 들고, 번장 수수료는 판매자 부담입니다."
+  });
+  if (ds !== "normal" && (m.msrp || m.repair)) {
+    const rq = repairQuote(m, st, ds);
+    const net = Math.max(0, mk.normal - rq.pay);
+    list.push({
+      key: "repair", label: "수리 후 매각", sub: rq.label,
+      gross: mk.normal, cost: rq.pay, net: net, valid: true,
+      note: "수리비 " + won(rq.repair) + " 중 본인부담 " + won(rq.pay) + (rq.why ? " (" + rq.why + ")" : "") + ". 보험료는 4번에서 이미 비교한 비용이라 여기서는 수리 때 내는 돈만 뺐습니다. 수리 기간에는 기기를 못 씁니다."
+    });
+  }
+  const inst = roundMan(asIs * MKT_INSTANT_FACTOR);
+  list.push({
+    key: "instant", label: "민팃 등 즉시 매입", sub: "검수 후 바로 입금",
+    gross: inst, cost: 0, net: inst, valid: inst > 0,
+    note: "시세 × " + MKT_INSTANT_FACTOR + " 가정. 2026-12-14 실측에서 민팃 A급이 세티즌 실거래보다 약 21% 낮았습니다 — 대신 네고·사기 위험·시간이 없고 즉시 입금됩니다."
+  });
+  if (m.subsEligible && m.msrp > 0) {
+    const term = Number(st.subsTerm) || 24;
+    const rate = aiClubRate(m, term);
+    const gross = roundMan(m.msrp * rate);
+    const rq = ds === "screen" ? repairQuote(m, st, ds) : null;
+    const net = rq ? Math.max(0, gross - rq.pay) : gross;
+    list.push({
+      key: "return", label: "구독클럽 반납" + (rq ? " (수리 후)" : ""), sub: term + "개월형 · 기준가의 " + Math.round(rate * 100) + "%",
+      gross: gross, cost: rq ? rq.pay : 0, net: net, valid: !rq || gross > rq.pay,
+      note: "반납액은 시세가 아니라 삼성닷컴 기준가(출고가) × 고정 비율입니다. 외관·전원·계정 3조건을 통과해야 하고 약정 종료월 포함 2개월 안에 민팃 ATM에서 반납해야 합니다. 강화유리·프레임 파손은 거절되어 수리 자기부담을 뺐습니다. 남은 이용료가 있으면 정산됩니다."
+    });
+  }
+  const best = list.filter(p => p.valid && p.net > 0).sort((a, b) => b.net - a.net)[0] || null;
+  return { paths: list, best: best, months: months, market: mk, deviceState: ds };
+}
+function disposeWhy(m, st, out) {
+  const best = out.best;
+  if (!best) return "";
+  const others = out.paths.filter(p => p !== best && p.valid && p.net > 0).sort((a, b) => b.net - a.net);
+  const second = others[0] || null;
+  const diff = second ? best.net - second.net : 0;
+  if (second && diff < 10000) {
+    return "<b>" + best.label + "</b>과(와) <b>" + second.label + "</b>이(가) <b>" + won(best.net) + "</b>으로 사실상 같습니다. 반납은 시세가 더 떨어져도 금액이 고정되고, 직접 매각은 시세가 오르면 더 받을 수 있습니다. 시간을 들일 수 있으면 매각, 확정된 금액이 필요하면 반납을 고르는 차이입니다.";
+  }
+  const mk = out.market;
+  let reason = "";
+  if (best.key === "return") {
+    const term = Number(st.subsTerm) || 24;
+    reason = "반납액은 중고 시세가 아니라 출고가 × 고정 비율(기준가의 " + Math.round(aiClubRate(m, term) * 100) + "%)로 정해집니다. 지금 참고 시세 " + won(mk.normal) + "보다 " + won(Math.abs(best.gross - mk.normal)) + (best.gross >= mk.normal ? " 높습니다" : " 낮습니다") + ". 폴더블처럼 시간이 지나면 가격이 빠른 기기는 반납 보장이 유리한 경우가 많습니다.";
+  } else if (best.key === "repair") {
+    const rq = repairQuote(m, st, out.deviceState);
+    reason = "파손 시세 " + won(mk.damaged) + "와 정상 시세 " + won(mk.normal) + "의 차이 " + won(mk.normal - mk.damaged) + "가 수리 자기부담 " + won(rq.pay) + "보다 커서, 고쳐서 파는 편이 " + won(best.net - (mk.damaged)) + " 더 남습니다.";
+  } else if (best.key === "asIs") {
+    if (out.deviceState === "normal") {
+      reason = "기기가 정상이라 수리 없이 그대로 파는 것이 가장 많이 남습니다. 즉시 매입은 편하지만 시장 시세보다 약 21% 낮게 잡힙니다.";
+    } else {
+      const rq = repairQuote(m, st, out.deviceState);
+      reason = "수리해도 시세가 " + won(mk.normal - mk.damaged) + " 오르는 데 그쳐 수리 자기부담 " + won(rq.pay) + "를 건지지 못합니다. 그래서 있는 그대로 파는 편이 낫습니다.";
+    }
+  } else {
+    reason = "바로 입금되는 것이 장점이지만, 시장 시세보다 낮게 잡히는 값입니다.";
+  }
+  return (second
+    ? "<b>" + best.label + "</b>이(가) <b>" + won(best.net) + "</b>으로 가장 유리합니다 — 다음 안(" + second.label + ")보다 <b>" + won(diff) + "</b> 많습니다. "
+    : "<b>" + best.label + "</b>이(가) <b>" + won(best.net) + "</b>으로 계산됩니다. ") + reason;
+}
+function s5TableHTML(out) {
+  const top = out.best ? out.best.net : 0;
+  const rows = out.paths.slice().sort((a, b) => (b.valid ? b.net : -1) - (a.valid ? a.net : -1)).map(p => {
+    const isBest = !!out.best && p.valid && Math.abs(p.net - top) < 10000;
+    return `<tr>
+      <td>${escapeHtml(p.label)}<div class="src">${escapeHtml(p.sub)}</div></td>
+      <td class="num">${won(p.gross)}</td>
+      <td class="num">${p.cost ? "−" + won(p.cost) : "0원"}</td>
+      <td class="num"><b>${p.valid ? won(p.net) : "불가"}</b></td>
+      <td>${isBest ? '<span class="badge best">가장 유리</span>' : (p.valid ? "" : '<span class="badge no">불가</span>')}</td>
+    </tr>`;
+  }).join("");
+  const notes = out.paths.filter(p => p.note).map(p => `<li><b>${escapeHtml(p.label)}</b> — ${escapeHtml(p.note)}</li>`).join("");
+  return `<div class="chart-card">
+    <div class="chart-title">처분 경로별 손익</div>
+    <div class="chart-sub">지금 기기 상태(${escapeHtml((DEV_STATES.find(d => d.key === out.deviceState) || DEV_STATES[0]).label)})에서 실제로 손에 남는 돈입니다. 받는 돈에서 수리 자기부담·수수료를 뺐습니다.</div>
+    <div class="tbl-scroll">
+      <table class="cost-table" style="min-width:0;">
+        <thead><tr><th>경로</th><th>받는 돈</th><th>드는 돈</th><th>순수익</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="tiny"><ul style="margin:4px 0 0;padding-left:14px;">${notes}</ul></div>
+  </div>`;
+}
+function s5BarHTML(out) {
+  const max = Math.max(1, ...out.paths.map(p => Math.max(0, p.valid ? p.net : 0)));
+  const top = out.best ? out.best.net : 0;
+  const rows = out.paths.slice().sort((a, b) => (b.valid ? b.net : -1) - (a.valid ? a.net : -1)).map(p => {
+    const w = Math.max(2, Math.round((Math.max(0, p.valid ? p.net : 0) / max) * 100));
+    return `<div class="hbar-row ${(!!out.best && p.valid && Math.abs(p.net - top) < 10000) ? "best" : ""} ${p.valid ? "" : "invalid"}">
+      <div class="hbar-lab">${escapeHtml(p.label)}<small>${escapeHtml(p.sub)}</small></div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${p.valid ? w : 3}%"></div></div>
+      <div class="hbar-val">${p.valid ? won(p.net) : "불가"}</div>
+    </div>`;
+  }).join("");
+  return `<div class="chart-card">
+    <div class="chart-title">순수익 비교 (막대 길이 = 손에 남는 돈)</div>
+    <div class="chart-sub">길수록 많이 남습니다. 파란 막대가 가장 유리한 경로입니다.</div>
+    <div class="hbar">${rows}</div>
+  </div>`;
+}
+function s5ResultsHTML(m, st) {
+  const out = step5Paths(m, st);
+  const why = out.best ? disposeWhy(m, st, out) : "";
+  return s5TableHTML(out) + s5BarHTML(out) + (why ? `<div class="win-line">가장 유리한 선택: ${escapeHtml(out.best.label)}<span>${why}</span></div>` : "") +
+    `<div class="tiny" style="margin-top:8px;">시세는 상태·구성품·지역에 따라 달라집니다. 여기 값은 참고용 계산이며 거래를 중개·보장하지 않습니다. 반납 자격·잔존가율·남은 이용료는 삼성닷컴·민팃 안내가 우선합니다.</div>`;
+}
+function renderS5Out() {
+  const el = document.getElementById("s5Out");
+  if (el) el.innerHTML = s5ResultsHTML(currentModel(), state);
+  const m = currentModel();
+  const mk = marketOf(m, state);
+  ["normal", "damaged"].forEach(k => {
+    const o = document.getElementById("s5Out" + k);
+    if (o) o.textContent = won(mk[k]);
+  });
+}
+function s5Slide(kind, v) {
+  state.mkt[kind] = Math.max(0, Number(v) || 0);
+  state.mkt.at = new Date().toISOString();
+  const num = document.getElementById("s5Num" + kind);
+  if (num && String(num.value) !== String(state.mkt[kind])) num.value = state.mkt[kind];
+  saveMarketValue();
+  renderS5Out();
+}
+function s5Type(kind, v) {
+  const n = Math.max(0, Number(String(v).replace(/[^0-9]/g, "")) || 0);
+  state.mkt[kind] = n;
+  state.mkt.at = new Date().toISOString();
+  const rng = document.getElementById("s5Range" + kind);
+  if (rng) rng.value = n;
+  saveMarketValue();
+  renderS5Out();
+}
+function s5Reset() {
+  state.mkt = { normal: null, damaged: null, at: "" };
+  saveMarketValue();
+  render();
+}
+function renderStep5() {
+  const m = currentModel();
+  const months = monthsOf(state);
+  const mk = marketOf(m, state);
+  const out = step5Paths(m, state);
+  const maxV = Math.max(1000000, roundMan((m.msrp || mk.normal || 1000000) * 1.2));
+  const refTxt = mk.ref.msrp ? "참고 기준가: 출고가 " + won(mk.ref.msrp) + " × " + Math.round(mk.ref.rate * 100) + "%(" + months + "개월 · " + escapeHtml(mk.ref.cls) + " 실측 추정) = " + won(mk.ref.normal) + ". 4번은 보수적으로 구독 보장률과 같은 곡선을 썼고, 여기서는 실측 잔존율을 잇는 추정 곡선을 씁니다." : "출고가가 공개되지 않은 기종입니다. 실시간 조회값을 직접 넣어 주세요.";
+  const head = `
+    <div class="summary-strip">
+      <strong>${escapeHtml(state.customModel || m.name)}</strong> · 출고가 ${m.msrp ? won(m.msrp) : "미확인"}<br>
+      <span style="color:var(--muted);">${escapeHtml(condText(m, state))} · ${months}개월 기준${m.subsEligible ? " · 구독클럽 대상 기종" : ""}</span>
+    </div>`;
+  const priceBox = (kind, name, sub) => `
+    <div class="price-box">
+      <div class="price-top"><div class="price-name">${name}<small>${sub}</small></div><div class="price-out" id="s5Out${kind}">${won(mk[kind])}</div></div>
+      <input type="range" class="price-range" id="s5Range${kind}" min="0" max="${maxV}" step="10000" value="${Math.min(mk[kind], maxV)}" aria-label="${name} 시세" oninput="s5Slide('${kind}', this.value)">
+      <div class="price-edit">
+        <input type="number" class="price-num" id="s5Num${kind}" min="0" step="10000" value="${mk[kind]}" inputmode="numeric" aria-label="${name} 시세 직접 입력" oninput="s5Type('${kind}', this.value)">
+        <span class="price-unit">원</span>
+      </div>
+      <div class="price-ref">${kind === "normal" ? refTxt : "파손·수리필요 시작값 = 정상 시세 × " + Math.round(MKT_DAMAGED_RATIO * 100) + "% (가정). 민팃·세티즌에서 실제 값을 확인해 넣으세요."}</div>
+    </div>`;
+  const via = [
+    { key: "best", label: "4번 계산 A" },
+    { key: "mine", label: "내 현재 조건" },
+    { key: "self", label: "보험 없이 자비" }
+  ];
+  const hasMine = !!myPlanOf(m, state);
+  const rq = state.devState === "normal" ? null : repairQuote(m, state, state.devState);
+  return `${head}
+    ${(!m.msrp || state.customModel) ? `<div class="legal" style="margin-bottom:10px;"><strong>출고가·공식 수리비가 없는 기종입니다.</strong> 매각·즉시 매입만 계산되며, 수리 후 매각·구독클럽 반납은 공식 값이 있어야 계산할 수 있습니다. 아래 링크에서 확인한 시세를 넣어 주세요.</div>` : ""}
+    <div class="chart-card">
+      <div class="chart-title">① 실시간 중고 시세 확인</div>
+      <div class="chart-sub">정적 웹 페이지라 시세를 자동으로 가져올 수 없습니다. 아래 버튼으로 <b>지금 시세를 직접 확인</b>하고, 아래 칸에 넣으면 <b>즉시 다시 계산</b>합니다. 입력값은 이 브라우저에만 저장됩니다.</div>
+      ${priceLinksHTML(m)}
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">② 예상 중고 시세 넣기</div>
+      <div class="chart-sub">슬라이더를 움직이거나 숫자를 직접 고르세요. 오른쪽 위 숫자가 계산에 쓰이는 값입니다.</div>
+      ${priceBox("normal", "정상 (S/A급)", "생활 기스·배터리 정상")}
+      ${priceBox("damaged", "파손·수리 필요", "액정 깨짐·배터리 노화 등")}
+      <div class="tiny" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
+        <span>${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(mk.at.slice(0, 16).replace("T", " ")) + " 저장" : "") : "참고 기준값 (직접 입력 전)"}</span>
+        <button class="mini-btn" onclick="s5Reset()">기준값으로 되돌리기</button>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">③ 지금 기기 상태</div>
+      <div class="pill-row">${DEV_STATES.map(d => `<button class="pill ${state.devState === d.key ? "active" : ""}" onclick="setCond('devState','${d.key}')">${d.label}</button>`).join("")}</div>
+      <div class="tiny">${escapeHtml((DEV_STATES.find(d => d.key === state.devState) || DEV_STATES[0]).sub)} — 파손·배터리 상태에는 '수리 후 매각' 경로가 추가됩니다.</div>
+      ${state.devState !== "normal" ? `<div class="q-block" style="margin-top:10px;">
+        <div class="q-label">수리비는 누가 내나요</div>
+        <div class="pill-row">${via.filter(v => v.key !== "mine" || hasMine).map(v => `<button class="pill ${state.repairVia === v.key ? "active" : ""}" onclick="setCond('repairVia','${v.key}')">${escapeHtml(v.label)}</button>`).join("")}</div>
+        <div class="tiny">${rq ? "수리비 " + won(rq.repair) + " 중 본인 부담 <b>" + won(rq.pay) + "</b> (" + escapeHtml(rq.label) + (rq.why ? " · " + escapeHtml(rq.why) : "") + ")" : ""}</div>
+      </div>` : ""}
+    </div>
+    <div id="s5Out">${s5ResultsHTML(m, state)}</div>
+    <div class="legal" style="margin-top:10px;">
+      <strong>처분 판단 전에 확인하세요</strong> — 구독클럽 반납액은 중고 시세를 따라가지 않고 <strong>출고가 × 고정 비율(50%/40%/25%)</strong>입니다. 반납은 민팃 ATM에서만, 약정 종료월 포함 2개월 이내, 외관·전원·계정 3조건을 통과해야 하며 강화유리·프레임 파손은 거절됩니다. 중고 시세는 상태·구성품·지역에 따라 달라지고, 표시된 값은 참고용입니다. 이 페이지는 거래를 중개·알선하지 않습니다.
+    </div>
+    <div class="step-foot">
+      <div class="step-links">
+        <button class="link-btn" onclick="goStep(4)">← 4번 비용 대조</button>
+        <button class="link-btn" onclick="goStep(2)">조건 수정</button>
+        <button class="link-btn" onclick="goStep(1)">처음부터</button>
+      </div>
+    </div>`;
 }
 
 function openExternal(ev, url) {
