@@ -641,6 +641,60 @@
     .trust li { font-size: 12px; }
   }
 
+  /* ── 다음 단계 CTA: 큰 버튼 + 토스 블루 색 흐름(Color Flow · Shimmer) ──
+     .cover-cta 는 .rv(순차 등장) 애니메이션을 함께 쓰므로, 흐르는 배경은 ::before 로 깔아
+     두 애니메이션이 같은 animation 속성을 두고 다투지 않게 했습니다. */
+  @keyframes ctaFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+  @keyframes ctaSheen { 0% { transform: translateX(-160%) skewX(-18deg); } 60%, 100% { transform: translateX(360%) skewX(-18deg); } }
+  @keyframes arrowNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+  .cover-cta, .btn.primary.step-next {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 56px; padding: 0 18px;
+    border: 0; border-radius: 16px; color: #fff;
+    font-family: inherit; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3;
+    background-color: #3182f6; background-image: none;
+    box-shadow: 0 10px 24px rgba(27, 100, 218, 0.34), 0 2px 6px rgba(27, 100, 218, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    text-shadow: 0 1px 2px rgba(9, 32, 74, 0.28);
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+  }
+  .cover-cta::before, .btn.primary.step-next::before {
+    content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit;
+    background-image: linear-gradient(100deg, #1B64DA 0%, #3182F6 26%, #5BA2FF 46%, #3182F6 68%, #1B64DA 100%);
+    background-size: 220% 100%;
+    animation: ctaFlow 6.4s linear infinite;
+  }
+  .cover-cta::after, .btn.primary.step-next::after {
+    content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 38%; z-index: -1;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 255, 255, 0) 100%);
+    animation: ctaSheen 4.6s ease-in-out infinite; pointer-events: none;
+  }
+  .cover-cta .cta-arrow, .btn.primary.step-next .cta-arrow {
+    display: inline-block; font-weight: 900; animation: arrowNudge 1.9s ease-in-out infinite;
+  }
+  .cover-cta:hover, .btn.primary.step-next:hover {
+    background-color: #1b64da; background-image: none; filter: brightness(1.05);
+    box-shadow: 0 14px 30px rgba(27, 100, 218, 0.42), 0 3px 8px rgba(27, 100, 218, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+  .cover-cta:active, .btn.primary.step-next:active { transform: scale(0.985); }
+  /* 선택이 끝나 다음으로 갈 준비가 되면 더 선명하게, 아니면 차분하게 */
+  .btn.primary.step-next.ready { filter: saturate(1.08) brightness(1.02); }
+  .btn.primary.step-next.idle { filter: saturate(0.5) brightness(0.94); opacity: 0.86; }
+  @media (max-width: 520px) {
+    .cover-cta, .btn.primary.step-next { min-height: 58px; font-size: 17px; padding: 0 14px; border-radius: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover-cta::before, .btn.primary.step-next::before {
+      animation: none !important;
+      background-image: linear-gradient(100deg, #1B64DA, #3182F6 60%, #5BA2FF);
+      background-size: 100% 100%;
+    }
+    .cover-cta::after, .btn.primary.step-next::after { animation: none !important; opacity: 0; }
+    .cover-cta .cta-arrow, .btn.primary.step-next .cta-arrow { animation: none !important; }
+  }
+  /* 저장 용량 칩 한 줄 */
+  .cap-row .pill { font-family: var(--mono); font-size: 12.5px; letter-spacing: -0.01em; }
+
   /* ── 결론 먼저: 큰 숫자 · 큰 카드 · 접기 (Toss-like) ── */
   .sumline { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
   .sumline b { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; }
@@ -2068,7 +2122,7 @@ const META = {
   galaxy_s26fe:    { brand: "삼성", series: "갤럭시 S", msrp: 1045000, subs: true },
   galaxy_s26:      { brand: "삼성", series: "갤럭시 S", msrp: 1254000 },
   galaxy_s25:      { brand: "삼성", series: "갤럭시 S", msrp: 1155000 },
-  galaxy_a:        { brand: "삼성", series: "갤럭시 A", msrp: 499400 },
+  galaxy_a:        { brand: "삼성", series: "갤럭시 A", msrp: 598400 },
   // 스마트폰 · 그 외 제조사
   pixel_11:        { brand: "구글", series: "픽셀", msrp: 0, est: true, domestic: false, hasInsurance: false },
   xiaomi_17_ultra: { brand: "샤오미", series: "샤오미 17", msrp: 0, est: true },
@@ -2143,6 +2197,49 @@ const META = {
   rayneo:          { brand: "RayNeo", series: "스마트글래스", msrp: 590000, est: true }
 };
 
+/* =========================================================
+   저장 용량별 출고가(MSRP) 표 — 2026-12-15 확인
+   - basis "공식"     : 제조사·통신사 공식 가격표에서 용량별 가격을 확인한 기종
+   - basis "일부추정" : 기본 용량 가격은 공식가, 상위 용량은 같은 계열의 공식 단차를 적용
+   - basis "표준"     : 용량별 가격표가 공개되지 않아 같은 계열 표준 단차(+15만~30만)를 적용
+   opts[0] 이 그 기종의 대표(기본) 용량이고, data/used-prices.json 의 기준 용량과 맞춰 두었습니다.
+   ========================================================= */
+const CAPS = {
+  // 스마트폰 · 애플 (Apple 코리아 공식가)
+  iphone_duo:  { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 3290000], ["512GB", 3590000], ["1TB", 4190000], ["2TB", 5090000]] },
+  iphone_18pm: { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 2190000], ["512GB", 2490000], ["1TB", 3090000], ["2TB", 3990000]] },
+  iphone_18p:  { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 1990000], ["512GB", 2290000], ["1TB", 2890000], ["2TB", 3790000]] },
+  iphone_17:   { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 1450000], ["512GB", 1750000]] },
+  iphone_17e:  { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 1150000], ["512GB", 1450000]] },
+  iphone_air:  { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 1790000], ["512GB", 2090000], ["1TB", 2690000]] },
+  // 스마트폰 · 삼성 (삼성닷컴·통신사 공시)
+  galaxy_fold8: { base: "256GB", basis: "공식", src: "삼성닷컴 공식가", opts: [["256GB", 2278100], ["512GB", 2531100], ["1TB", 3152600]] },
+  galaxy_flip8: { base: "256GB", basis: "공식", src: "삼성닷컴 공식가", opts: [["256GB", 1683000], ["512GB", 1936000]] },
+  galaxy_s26:   { base: "256GB", basis: "공식", src: "삼성닷컴 공식가", opts: [["256GB", 1254000], ["512GB", 1507000]] },
+  galaxy_s25:   { base: "256GB", basis: "공식", src: "삼성 공식가", opts: [["256GB", 1155000], ["512GB", 1298000]] },
+  // 태블릿
+  ipad_pro13: { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 2499000], ["512GB", 2849000], ["1TB", 3549000], ["2TB", 4399000]] },
+  ipad_pro11: { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 1999000], ["512GB", 2349000], ["1TB", 3049000], ["2TB", 3899000]] },
+  ipad_air13: { base: "128GB", basis: "공식", src: "Apple 공식가", opts: [["128GB", 1549000], ["256GB", 1719000], ["512GB", 2069000], ["1TB", 2569000]] },
+  ipad_air11: { base: "128GB", basis: "공식", src: "Apple 공식가", opts: [["128GB", 1249000], ["256GB", 1419000], ["512GB", 1769000], ["1TB", 2269000]] },
+  ipad_mini:  { base: "128GB", basis: "공식", src: "Apple 공식가", opts: [["128GB", 1149000], ["256GB", 1319000], ["512GB", 1669000]] },
+  ipad_base:  { base: "128GB", basis: "공식", src: "Apple 공식가", opts: [["128GB", 749000], ["256GB", 919000], ["512GB", 1269000]] },
+  galaxy_tab_s: { base: "128GB", basis: "공식", src: "삼성닷컴 표시가", opts: [["128GB", 1300200], ["256GB", 1449800], ["512GB", 1749000]] },
+  // 노트북
+  macbook_air13: { base: "512GB", basis: "공식", src: "Apple 공식가", opts: [["512GB", 2190000], ["1TB", 2700000], ["2TB", 3550000], ["4TB", 5250000]] },
+  macbook_air15: { base: "512GB", basis: "공식", src: "Apple 공식가", opts: [["512GB", 2490000], ["1TB", 3000000], ["2TB", 3850000], ["4TB", 5550000]] },
+  macbook_pro14: { base: "1TB", basis: "일부추정", src: "Apple 공식가(1TB)", opts: [["1TB", 3290000], ["2TB", 3890000], ["4TB", 4790000]] },
+  macbook_pro16: { base: "1TB", basis: "일부추정", src: "Apple 공식가(1TB)", opts: [["1TB", 4990000], ["2TB", 5590000], ["4TB", 6490000]] },
+  macbook_neo:   { base: "256GB", basis: "공식", src: "Apple 공식가", opts: [["256GB", 1190000], ["512GB", 1390000]] },
+  galaxy_book_pro: { base: "512GB", basis: "표준", src: "", opts: [["512GB", 2960000], ["1TB", 3160000]] },
+  galaxy_book:     { base: "512GB", basis: "표준", src: "", opts: [["512GB", 2035000], ["1TB", 2235000]] },
+  lg_gram:         { base: "512GB", basis: "표준", src: "", opts: [["512GB", 1690000], ["1TB", 1890000]] },
+  laptop_other:    { base: "256GB", basis: "표준", src: "", opts: [["256GB", 1300000], ["512GB", 1500000], ["1TB", 1800000]] },
+  // 휴대용 게임기
+  steamdeck_oled: { base: "512GB", basis: "공식", src: "코모도 공식가", opts: [["512GB", 1298000], ["1TB", 1578000]] },
+  rog_ally:       { base: "512GB", basis: "표준", src: "", opts: [["512GB", 899000], ["1TB", 1199000]] }
+};
+
 // 보험·케어 상품이 실제로 있는지(카드 구매보호·제조사 무상보증만 있는 경우는 false)
 function planIsInsurance(p) {
   const t = (p.name || "") + " " + (p.cta || "");
@@ -2156,6 +2253,16 @@ MODELS.forEach(m => {
   m.msrp = e.msrp || m.msrp || 0;
   m.msrpEst = !!e.est || !e.msrp;
   m.subsEligible = !!e.subs || (SUB_CLUB.targets || []).some(t => t.model === m.id);
+  // 저장 용량 옵션(출고가 표). 있으면 기본 용량 가격을 m.msrp 로 두고, 선택한 용량의 출고가로 계산합니다.
+  const capDef = CAPS[m.id];
+  m.caps = capDef ? capDef.opts.map(o => ({ c: o[0], msrp: o[1] })) : null;
+  m.capBase = capDef ? capDef.base : null;
+  m.capSrc = capDef ? capDef.src : "";
+  m.capBasis = capDef ? capDef.basis : "";
+  if (capDef && capDef.opts.length) {
+    const baseOpt = capDef.opts.find(o => o[0] === capDef.base) || capDef.opts[0];
+    m.msrp = baseOpt[1];
+  }
   // domestic: 국내 정식 발매 여부 / hasInsurance: 가입 가능한 보험·케어가 확인됐는지
   m.domestic = e.domestic !== false;
   m.hasInsurance = e.hasInsurance != null ? !!e.hasInsurance : m.plans.some(planIsInsurance);
@@ -2208,7 +2315,9 @@ let state = {
   devState: "normal",
   repairVia: "best",
   mkt: {},
-  mktFor: ""
+  mktFor: "",
+  // 저장 용량 선택값(기종 id → 용량). 비어 있으면 그 기종의 기본(대표) 용량을 씁니다.
+  caps: {}
 }
 
 const RISK_LABEL = { damage: "파손·액정", loss: "분실·도난", both: "파손 + 분실 둘 다" };
@@ -2249,7 +2358,8 @@ function carrierShown(m, st) {
 }
 // 조건 한 줄: 회선이 의미 없는 범주에서는 회선 표기를 아예 뺍니다.
 function condText(m, st) {
-  const parts = [buyLabel(st.buy, m)];
+  const cap = capOf(m);
+  const parts = cap ? [cap, buyLabel(st.buy, m)] : [buyLabel(st.buy, m)];
   if (carrierShown(m, st)) parts.push(CARRIER_LABEL[st.carrier]);
   parts.push(AGE_LABEL[st.age]);
   return parts.join(" · ");
@@ -2329,6 +2439,36 @@ function monthsOf(st) {
 
 function currentModel() { return MODELS.find(m => m.id === state.modelId) || MODELS[0]; }
 
+/* ---------------- 저장 용량(출고가·중고가 연동) ----------------
+   기종마다 실제 출시된 용량 구성만 칩으로 보여 주고, 고른 용량의 출고가로
+   구독클럽 반납 보장액·보험 가입금액·총부담·STEP 5 시세를 다시 계산합니다. */
+function capSet(m) { return (m && m.caps && m.caps.length > 1) ? m.caps : null; }   // 1개뿐이면 칩을 숨깁니다
+function capOf(m) {
+  if (!m || !m.caps || !m.caps.length) return null;
+  const picked = state.caps[m.id];
+  if (picked && m.caps.some(x => x.c === picked)) return picked;
+  return m.capBase || m.caps[0].c;
+}
+function capEntry(m, cap) {
+  if (!m || !m.caps || !m.caps.length) return null;
+  const c = cap || capOf(m);
+  return m.caps.find(x => x.c === c) || m.caps[0];
+}
+// 계산에 쓰는 출고가 = 선택한 용량의 출고가
+function msrpOf(m) { const e = capEntry(m); return e ? e.msrp : ((m && m.msrp) || 0); }
+function capBasisText(m) {
+  if (!m || !m.caps) return "";
+  if (m.capBasis === "공식") return (m.capSrc || "제조사 공식가") + " 기준 용량별 가격이에요.";
+  if (m.capBasis === "일부추정") return "기본 용량은 " + (m.capSrc || "공식가") + ", 상위 용량은 같은 계열의 공식 단차로 계산했어요.";
+  return "용량별 공식가가 공개되지 않아 같은 계열 표준 단차(회당 +15만~30만 원)로 계산했어요.";
+}
+function setCap(c) {
+  const m = currentModel();
+  if (!m) return;
+  state.caps[m.id] = c;
+  render();
+}
+
 /* ---------------- 내 현재 조건(이미 가입한 상품) ----------------
    한 기기에 하나만 지정합니다. 상태는 이 브라우저 localStorage 에만 두고
    서버로 보내지 않습니다(조회 기록과 같은 원칙). */
@@ -2396,7 +2536,7 @@ function planList(m, st) {
 function plansFor(m, st) { return planList(m, st).filter(p => planOk(p, st)); }
 // 비용 계산에 쓸 수 있는 상품(요금 미공개·출고가 미확인 기기는 제외)
 function optPlans(m, st) {
-  if (!m.msrp) return [];
+  if (!msrpOf(m)) return [];
   return plansFor(m, st).filter(p => !p.unknown);
 }
 function matchedPlans() { const m = currentModel(); return plansFor(m, state); }
@@ -2405,6 +2545,19 @@ function planOk(p, c) { if (c.buy === "overseas" && !p.apple) return false; retu
 function planWhy(p, c) {
   if (c.buy === "overseas" && !p.apple) return OVERSEAS_WHY;
   return p.why;
+}
+
+// 다음 단계 CTA: 지금 단계의 선택이 끝나 다음으로 갈 준비가 됐는지
+function stepReady(n) {
+  const m = currentModel();
+  if (!m) return false;
+  if (n === 4) { try { return optimize(m, state).picked.length > 0; } catch (e) { return true; } }
+  if (n === 3) return matchedPlans().length > 0 || !!myPlanOf(m, state);
+  return true;
+}
+// 큰 색 흐름 CTA 버튼 (준비되면 .ready 로 더 선명하게)
+function nextBtnHTML(step, label) {
+  return `<button class="btn primary step-next ${stepReady(step) ? "ready" : "idle"}" onclick="goStep(${step})">${label} <span class="cta-arrow" aria-hidden="true">→</span></button>`;
 }
 
 function goStep(n) {
@@ -2451,7 +2604,8 @@ function stepSummary(n) {
   const m = currentModel();
   if (n === 1) {
     const nm = (state.customModel || m.name).split(" (")[0];
-    return state.customModel ? nm + " · 직접 입력" : nm + " · " + m.cat;
+    const capTag = capOf(m) ? " · " + capOf(m) : "";
+    return state.customModel ? nm + " · 직접 입력" + capTag : nm + " · " + m.cat + capTag;
   }
   if (n === 2) return condText(m, state);
   if (n === 3) {
@@ -2592,7 +2746,7 @@ function renderCover() {
         <div class="cover-stat"><b>${nPlans}개</b><span>비교 상품</span></div>
         <div class="cover-stat"><b>0원</b><span>이용료</span></div>
       </div>
-      <button class="cover-cta rv" style="--d:150ms" onclick="startWizard()">내 기기 보험 비교 시작하기 <span aria-hidden="true">→</span></button>
+      <button class="cover-cta rv" style="--d:150ms" onclick="startWizard()">내 기기 보험 비교 시작하기 <span class="cta-arrow" aria-hidden="true">→</span></button>
       <p class="cover-fine rv" style="--d:170ms">로그인 없이 바로 · 입력한 조건은 이 브라우저에만 저장됩니다</p>
     </section>
 
@@ -2687,8 +2841,11 @@ function referenceModels() {
 function brandsInCat() { return uniq2(modelsOfCat().map(m => m.brand)); }
 function seriesInBrand() { return uniq2(modelsOfCat().filter(m => m.brand === state.brand).map(m => m.series)); }
 function priceLabel(m) {
-  if (!m.msrp) return "출고가 미확인";
-  return "출고가 약 " + Math.round(m.msrp / 10000).toLocaleString("ko-KR") + "만원" + (m.msrpEst ? " (참고)" : "");
+  const e = capEntry(m, m.capBase);
+  const base = e ? e.msrp : (m.msrp || 0);
+  if (!base) return "출고가 미확인";
+  const multi = !!(m.caps && m.caps.length > 1);
+  return (multi ? "출고가 " : "출고가 약 ") + Math.round(base / 10000).toLocaleString("ko-KR") + "만원" + (multi ? "부터" : "") + (m.msrpEst ? " (참고)" : "");
 }
 // 시리즈가 많으면 상위 2개만 펼친 상태로 시작합니다.
 function syncSeriesOpen() {
@@ -2880,7 +3037,7 @@ function renderStep1() {
       </div>
     </div>
     <div class="step-foot">
-      <button class="btn primary step-next" onclick="goStep(2)">다음 · ${escapeHtml(stepQuestion(2, currentModel()))} →</button>
+      ${nextBtnHTML(2, "다음 · " + escapeHtml(stepQuestion(2, currentModel())))}
     </div>
   `;
 }
@@ -2905,6 +3062,13 @@ function renderStep2() {
       : "해외직구는 AppleCare+만 돼요(60일 이내).";
   return `
     <p class="step-lead">${lead}</p>
+    ${capSet(m) ? `<div class="q-block">
+      <div class="q-label">저장 용량</div>
+      <div class="pill-row cap-row">
+        ${m.caps.map(x => `<button class="pill ${capOf(m) === x.c ? "active" : ""}" onclick="setCap('${escapeHtml(x.c)}')">${escapeHtml(x.c)}</button>`).join("")}
+      </div>
+      <div class="tiny">출고가 <b>${won(msrpOf(m))}</b> 기준으로 계산해요. ${escapeHtml(capBasisText(m))}</div>
+    </div>` : ""}
     ${su === "hidden" ? "" : `<div class="q-block">
       <div class="q-label">구매·가입 방식</div>
       <div class="pill-row">
@@ -2979,7 +3143,7 @@ function renderStep2() {
       <div class="tiny">많이 겪었을수록 다음 사고 확률을 높게 잡아요.</div>
     </div>
     <div class="step-foot">
-      <button class="btn primary step-next" onclick="goStep(3)">다음 · 지금 가입할 수 있는 상품 보기 →</button>
+      ${nextBtnHTML(3, "다음 · 지금 가입할 수 있는 상품 보기")}
       <div class="step-links"><button class="link-btn" onclick="goStep(1)">← 기기 다시 고르기</button></div>
     </div>
   `;
@@ -3074,7 +3238,7 @@ function renderStep3() {
     </div>
     <div class="step-foot">
       ${(matched.length >= 1 || state.myPlanKey)
-        ? `<button class="btn primary step-next" onclick="goStep(4)">다음 · 내 사용 패턴 기준으로 대조하기 →</button>`
+        ? nextBtnHTML(4, "다음 · 내 사용 패턴 기준으로 대조하기")
         : `<div class="tiny" style="margin:0;">이 조건에 부합하는 상품이 없어 비용 대조로 넘어가지 않습니다. 조건을 바꾸거나 다른 기종을 골라 보세요.</div>`}
       <div class="step-links">
         <button class="link-btn" onclick="goStep(2)">← 조건 수정</button>
@@ -3264,6 +3428,11 @@ function planLimit(p, st) {
   if (L.capByRisk) {
     const lossy = !!(st && (st.risk === "loss" || st.risk === "both"));
     out.cap = L.capByRisk[lossy ? "loss" : "damage"];
+    // 분실·도난 한도는 '출고가와 3백만 원 중 낮은 금액'입니다 — 선택한 저장 용량의 출고가를 반영합니다.
+    if (lossy) {
+      const msrp = msrpOf(currentModel());
+      if (msrp > 0) out.cap = Math.min(out.cap, msrp);
+    }
   }
   return out;
 }
@@ -3530,7 +3699,7 @@ function planCashflow(p, months, st) {
 }
 function buildTimeline(combo, m, st) {
   const months = monthsOf(st);
-  const msrp = m.msrp || 0;
+  const msrp = msrpOf(m);
   const list = (combo && combo.list) || [];
   const subPlan = list.find(p => p.isSubs) || null;
   const flow = new Array(months + 1).fill(0);
@@ -4286,7 +4455,7 @@ function comboWhyHTML(one, two, three, m, st) {
 }
 function step5CTA() {
   return `<div class="step-foot" style="border-top:0;padding-top:4px;">
-      <button class="btn primary step-next" onclick="goStep(5)">지금 팔면 얼마인지 보기 →</button>
+      ${nextBtnHTML(5, "지금 팔면 얼마인지 보기")}
       <div class="step-links"><span class="tiny" style="margin:0;">5번에서 지금 시세로 반납·매각을 비교해요.</span></div>
     </div>`;
 }
@@ -4332,7 +4501,7 @@ function renderStep4() {
 
   const head = `<div class="sumline">
       <b>${escapeHtml(m.name)}</b>
-      <span>출고가 ${m.msrp ? won(m.msrp) + (m.msrpEst ? " (참고값)" : "") : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${subOn ? " · AI 구독클럽 " + ({ 12: "1년형", 24: "2년형", 36: "3년형" }[Number(state.subsTerm)] || "") : ""}</span>
+      <span>출고가 ${msrpOf(m) ? won(msrpOf(m)) + (m.msrpEst ? " (참고값)" : "") : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${subOn ? " · AI 구독클럽 " + ({ 12: "1년형", 24: "2년형", 36: "3년형" }[Number(state.subsTerm)] || "") : ""}</span>
     </div>`;
 
   const footLinks = (back, backLabel) => `<div class="step-foot">
@@ -4351,7 +4520,7 @@ function renderStep4() {
       ${footLinks(3, "3번 상품 결과")}
     </div>`;
 
-  if (!m.msrp) return noCalc("출고가·보험료가 공개되지 않은 기종이라 예상 비용 계산에서 제외했습니다. 아래 전 상품 목록에서 조건과 사유를 확인하세요.");
+  if (!msrpOf(m)) return noCalc("출고가·보험료가 공개되지 않은 기종이라 예상 비용 계산에서 제외했습니다. 아래 전 상품 목록에서 조건과 사유를 확인하세요.");
   if (!matched.length) return noCalc("입력하신 조건에 부합하는 상품이 없어 비교할 대상이 없습니다. 아래 전 상품 목록에서 사유를 확인하세요.", myCompareCard(m, state));
 
   if (!m.hasInsurance) {
@@ -4953,20 +5122,49 @@ function marketRateAt(m, months) {
 }
 // 실측 시세표에서 이 기종의 값을 찾습니다(없으면 null).
 function usedMarket(m) { return (m && m.id && USED_MARKET.items[m.id]) || null; }
-// 기준 중고가: 2026-12-15 실측 중간값 → 없으면 출고가 × 잔존율 곡선(추정)
+/* 저장 용량에 따른 중고가 단차 — 2026-12-15 세티즌 용량별 시세에서 확인한 배수입니다.
+   (예: 아이폰 17 256GB 897,000 → 512GB 997,000 = +11%, 갤럭시 S26 256→512 +5%,
+    플립8 256→512 +15%, 태블릿·노트북은 표본이 적어 보수적으로 9%를 씁니다.) */
+const CAP_USED_STEP = { apple: 0.11, samsung: 0.05, foldable: 0.15, tablet: 0.09, laptop: 0.09, handheld: 0.08, other: 0.06 };
+function capUsedRate(m) {
+  if (!m) return CAP_USED_STEP.other;
+  if (m.cat === "태블릿") return CAP_USED_STEP.tablet;
+  if (m.cat === "노트북") return CAP_USED_STEP.laptop;
+  if (m.cat === "게임기·핸드헬드") return CAP_USED_STEP.handheld;
+  const cls = marketClass(m);
+  return CAP_USED_STEP[cls] != null ? CAP_USED_STEP[cls] : CAP_USED_STEP.other;
+}
+/* 실측 시세의 기준 용량과 선택 용량의 차이를 배수로 돌려줍니다.
+   실측 기준 용량(ucap → 용량 표기 → 기본 용량)보다 위 용량이면 (1+r)^n, 아래면 그 역수. */
+function capInfo(m, u) {
+  const set = (m && m.caps) || null;
+  const sel = capOf(m);
+  const mCap = String((u && (u.ucap || u.cap)) || "").match(/(\d+(?:GB|TB))/i);
+  const base = (mCap ? mCap[1] : null) || (m && m.capBase) || (set ? set[0].c : null);
+  if (!set || !sel || !base || sel === base) return { sel: sel || base || "", base: base || "", mul: 1 };
+  const order = set.map(x => x.c);
+  const i0 = order.indexOf(base), i1 = order.indexOf(sel);
+  if (i0 < 0 || i1 < 0) return { sel: sel, base: base, mul: 1 };
+  const r = capUsedRate(m), n = i1 - i0;
+  const mul = n > 0 ? Math.pow(1 + r, n) : 1 / Math.pow(1 + r, -n);
+  return { sel: sel, base: base, mul: Math.round(mul * 1000) / 1000 };
+}
+// 기준 중고가: 2026-12-15 실측 중간값(선택 용량으로 비례 조정) → 없으면 출고가 × 잔존율 곡선(추정)
 function marketRef(m, st) {
-  const msrp = m.msrp || 0;
+  const msrp = msrpOf(m);
   const u = usedMarket(m);
+  const cap = capInfo(m, u);
   if (u && u.m) {
+    const val = roundMan(u.m * (cap.mul || 1));
     return {
-      normal: u.m, damaged: roundMan(u.m * MKT_DAMAGED_RATIO),
-      rate: msrp ? u.m / msrp : 0, msrp: msrp, used: u,
+      normal: val, damaged: roundMan(val * MKT_DAMAGED_RATIO),
+      rate: msrp ? val / msrp : 0, msrp: msrp, used: u, cap: cap,
       cls: u.basis === "실측" ? "실측 중간값" : "직전 세대·동급 실측 기반 추정"
     };
   }
   const rate = marketRateAt(m, monthsOf(st));
   const normal = roundMan(msrp * rate);
-  return { normal: normal, damaged: roundMan(normal * MKT_DAMAGED_RATIO), rate: rate, msrp: msrp, used: null, cls: (MKT_CURVES[marketClass(m)] || MKT_CURVES.other).label };
+  return { normal: normal, damaged: roundMan(normal * MKT_DAMAGED_RATIO), rate: rate, msrp: msrp, used: null, cap: cap, cls: (MKT_CURVES[marketClass(m)] || MKT_CURVES.other).label };
 }
 // 짧은 금액 표기: 185만 원 / 8,000원
 function manWon(v) {
@@ -4976,19 +5174,26 @@ function manWon(v) {
   return won(v);
 }
 // 시세 한 줄: 값 + 거래 구간 + 출처·표본·기준일. 추정은 문장에서 바로 구분합니다.
-function usedMarketHTML(u, custom) {
+function usedMarketHTML(u, custom, cap) {
   if (!u || !u.m) return "";
   const pre = custom ? "기준 " : "";
+  const mul = (cap && cap.mul) || 1;
+  const val = roundMan(u.m * mul);
+  const capTxt = cap && cap.sel
+    ? cap.sel + " 기준" + (mul !== 1 && cap.base ? ` (실측 ${cap.base} ${manWon(u.m)} × ${Math.round(mul * 100)}%)` : "")
+    : (u.cap || "");
   if (u.basis !== "실측") {
-    return `<b>${pre}추정 ${manWon(u.m)}</b> · 근거 ${escapeHtml(u.note || "동급 실측값")}<br><span class="src-line">실측 시세가 확인되지 않아 추정값으로 시작합니다 · ${USED_MARKET.checked}</span>`;
+    return `<b>${pre}추정 ${manWon(val)}</b> · 근거 ${escapeHtml(u.note || "동급 실측값")}<br><span class="src-line">${escapeHtml(capTxt ? capTxt + " · " : "")}실측 시세가 확인되지 않아 추정값으로 시작합니다 · ${USED_MARKET.checked}</span>`;
   }
-  const range = (u.lo && u.hi) ? ` · 거래 <b>${manWon(u.lo).replace(/ 원$/, "")}~${manWon(u.hi)}</b>` : "";
+  const lo = (u.lo && mul !== 1) ? roundMan(u.lo * mul) : u.lo;
+  const hi = (u.hi && mul !== 1) ? roundMan(u.hi * mul) : u.hi;
+  const range = (lo && hi) ? ` · 거래 <b>${manWon(lo).replace(/ 원$/, "")}~${manWon(hi)}</b>` : "";
   const srcTxt = u.src + (u.n ? " " + u.n + "건" : "");
   const srcHtml = u.url
     ? `<a href="${u.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${u.url}')">${escapeHtml(srcTxt)}</a>`
     : escapeHtml(srcTxt);
-  const meta = [u.cap, srcHtml, USED_MARKET.checked + " 기준"].filter(Boolean).join(" · ");
-  return `<b>${pre}실측 중간값 ${manWon(u.m)}</b>${range}<br><span class="src-line">${meta}</span>`;
+  const meta = [escapeHtml(capTxt), srcHtml, USED_MARKET.checked + " 기준"].filter(Boolean).join(" · ");
+  return `<b>${pre}실측 중간값 ${manWon(val)}</b>${range}<br><span class="src-line">${meta}</span>`;
 }
 function marketOf(m, st) {
   const ref = marketRef(m, st);
@@ -5053,7 +5258,7 @@ function step5Paths(m, st) {
     gross: asIs, cost: 0, net: asIs, valid: asIs > 0,
     note: "개인 간 거래 기대액. 호가와 실거래 차이(0~10%)·택배·시간이 들고, 번장 수수료는 판매자 부담입니다."
   });
-  if (ds !== "normal" && (m.msrp || m.repair)) {
+  if (ds !== "normal" && (msrpOf(m) || m.repair)) {
     const rq = repairQuote(m, st, ds);
     const net = Math.max(0, mk.normal - rq.pay);
     list.push({
@@ -5068,10 +5273,10 @@ function step5Paths(m, st) {
     gross: inst, cost: 0, net: inst, valid: inst > 0,
     note: "시세 × " + MKT_INSTANT_FACTOR + " 가정. 2026-12-14 실측에서 민팃 A급이 세티즌 실거래보다 약 21% 낮았습니다 — 대신 네고·사기 위험·시간이 없고 즉시 입금됩니다."
   });
-  if (m.subsEligible && m.msrp > 0) {
+  if (m.subsEligible && msrpOf(m) > 0) {
     const term = Number(st.subsTerm) || 24;
     const rate = aiClubRate(m, term);
-    const gross = roundMan(m.msrp * rate);
+    const gross = roundMan(msrpOf(m) * rate);
     const rq = ds === "screen" ? repairQuote(m, st, ds) : null;
     const net = rq ? Math.max(0, gross - rq.pay) : gross;
     list.push({
@@ -5225,17 +5430,23 @@ function renderStep5() {
   const m = currentModel();
   const months = monthsOf(state);
   const mk = marketOf(m, state);
-  const maxV = Math.max(1000000, roundMan((m.msrp || mk.normal || 1000000) * 1.2));
+  const maxV = Math.max(1000000, roundMan((msrpOf(m) || mk.normal || 1000000) * 1.2));
+  const capNow = capOf(m) || "";
+  const capMul = (mk.ref.cap && mk.ref.cap.mul) || 1;
+  const capTag = capNow ? " · " + capNow : "";
+  const capNote = (capMul !== 1 && mk.ref.cap && mk.ref.cap.base)
+    ? ` 선택한 ${capNow} 기준으로 기준 용량(${mk.ref.cap.base}) 시세에 용량 단차 ${Math.round((capMul - 1) * 100)}%를 반영했습니다.`
+    : (capNow ? ` ${capNow} 기준입니다.` : "");
   const refTxt = mk.ref.used && mk.ref.used.m
     ? (mk.ref.used.basis === "실측"
-      ? `기본 시세는 2026-12-15 공개 시세의 실측 중간값 ${won(mk.ref.normal)}입니다(${escapeHtml(mk.ref.used.cap || "")} ${escapeHtml(mk.ref.used.src)}${mk.ref.used.n ? " " + mk.ref.used.n + "건" : ""}). 출고가 대비 잔존율 ${Math.round(mk.ref.rate * 100)}%.`
-      : `기본 시세는 실측값이 없어 추정값 ${won(mk.ref.normal)}으로 시작합니다(근거: ${escapeHtml(mk.ref.used.note || "동급 실측값")}).`)
+      ? `기본 시세는 2026-12-15 공개 시세의 실측 중간값 ${won(mk.ref.normal)}입니다(${escapeHtml(capNow || mk.ref.cap.base || "")} · ${escapeHtml(mk.ref.used.src)}${mk.ref.used.n ? " " + mk.ref.used.n + "건" : ""}). 출고가 대비 잔존율 ${Math.round(mk.ref.rate * 100)}%.${capNote}`
+      : `기본 시세는 실측값이 없어 추정값 ${won(mk.ref.normal)}으로 시작합니다(근거: ${escapeHtml(mk.ref.used.note || "동급 실측값")}).${capNote}`)
     : (mk.ref.msrp
-      ? `실측 시세가 확인되지 않아 출고가 ${won(mk.ref.msrp)} × ${Math.round(mk.ref.rate * 100)}%(${months}개월 · ${escapeHtml(mk.ref.cls)} 추정 곡선) = ${won(mk.ref.normal)}로 계산했습니다.`
+      ? `실측 시세가 확인되지 않아 출고가 ${won(mk.ref.msrp)} × ${Math.round(mk.ref.rate * 100)}%(${months}개월 · ${escapeHtml(mk.ref.cls)} 추정 곡선) = ${won(mk.ref.normal)}로 계산했습니다.${capNote}`
       : "출고가·공개 시세가 모두 확인되지 않은 기종이에요. 조회한 시세를 직접 넣어 주세요.");
   const head = `<div class="sumline">
       <b>${escapeHtml(state.customModel || m.name)}</b>
-      <span>출고가 ${m.msrp ? won(m.msrp) : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${m.subsEligible ? " · 구독클럽 대상" : ""} · 시세 ${USED_MARKET.checked}</span>
+      <span>출고가 ${msrpOf(m) ? won(msrpOf(m)) : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${m.subsEligible ? " · 구독클럽 대상" : ""} · 시세 ${USED_MARKET.checked}</span>
     </div>`;
   const priceBox = (kind, name, sub) => `
     <div class="price-box">
@@ -5245,7 +5456,7 @@ function renderStep5() {
         <input type="number" class="price-num" id="s5Num${kind}" min="0" step="10000" value="${mk[kind]}" inputmode="numeric" aria-label="${name} 시세 직접 입력" oninput="s5Type('${kind}', this.value)">
         <span class="price-unit">원</span>
       </div>
-      <div class="price-ref">${kind === "normal" ? (usedMarketHTML(mk.ref.used, mk.custom) || "실측 시세가 없어 출고가 × 잔존율로 추정했습니다.") : `정상 시세 × ${Math.round(MKT_DAMAGED_RATIO * 100)}%로 시작합니다. 민팃 D급(파손)이 A급의 34%, 파손 매물 호가가 정상의 38~40%(2026-12-15 실측)라 수리 가능한 경증 파손 기준으로 잡았습니다.`}</div>
+      <div class="price-ref">${kind === "normal" ? (usedMarketHTML(mk.ref.used, mk.custom, mk.ref.cap) || ("실측 시세가 없어 " + (capNow ? capNow + " " : "") + "출고가 × 잔존율로 추정했습니다.")) : `정상 시세 × ${Math.round(MKT_DAMAGED_RATIO * 100)}%로 시작합니다. 민팃 D급(파손)이 A급의 34%, 파손 매물 호가가 정상의 38~40%(2026-12-15 실측)라 수리 가능한 경증 파손 기준으로 잡았습니다.`}</div>
     </div>`;
   const via = [
     { key: "best", label: "4번 계산 A" },
@@ -5258,7 +5469,7 @@ function renderStep5() {
     <div id="s5Out">${s5ResultsHTML(m, state)}</div>
     <section class="sec">
       <h2 class="sec-h">지금 시세 확인</h2>
-      <p class="sec-sub">기본값은 2026-12-15 공개 시세 실측 중간값이에요. 한 번 눌러 오늘 값을 확인하고, 숫자를 넣으면 바로 다시 계산해요.</p>
+      <p class="sec-sub">기본값은 2026-12-15 공개 시세 실측 중간값이에요${capNow ? " (" + escapeHtml(capNow) + " 기준)" : ""}. 한 번 눌러 오늘 값을 확인하고, 숫자를 넣으면 바로 다시 계산해요.</p>
       ${priceLinksHTML(m)}
     </section>
     <div class="chart-card">
@@ -5275,7 +5486,7 @@ function renderStep5() {
       ${priceBox("normal", "정상", "생활 기스 정도")}
       ${priceBox("damaged", "파손", "수리 필요")}
       <div class="tiny" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
-        <span id="s5Saved">${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(fmtSavedAt(mk.at)) + " 저장" : "") : (mk.ref.used && mk.ref.used.m ? (mk.ref.used.basis === "실측" ? "2026-12-15 실측 중간값" : "출고가 비율 추정값") : "추정 곡선값")}</span>
+        <span id="s5Saved">${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(fmtSavedAt(mk.at)) + " 저장" : "") : (mk.ref.used && mk.ref.used.m ? (mk.ref.used.basis === "실측" ? "2026-12-15 실측 중간값" : "출고가 비율 추정값") : "추정 곡선값") + escapeHtml(capTag)}</span>
         <button class="mini-btn" onclick="s5Reset()">기준값으로</button>
       </div>
     </div>
