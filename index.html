@@ -396,6 +396,7 @@ const SRC = {
   kakao: "출처: 카카오페이손해보험 휴대폰보험 상품요약서·공시 (2026-10)",
   dji: "출처: DJI 스토어 코리아 Care Refresh 서비스·교체비용표 (2026-12)",
   sony: "출처: 소니코리아 정품 안내 (sony.co.kr/scs)",
+  sonyCare: "출처: 소니코리아 My Sony Care 주문확인·보증연장 요금표 (sony.co.kr/scs, 2026-12 확인)",
   canon: "출처: 캐논코리아 정품등록 혜택·제품별 보증기간 안내",
   ss: "출처: 삼성카드 쇼핑케어 구매물품 손실보상 안내",
   fss: "출처: 금융감독원 여행자보험 분쟁조정 사례 (2026-07-13)",
@@ -424,6 +425,7 @@ const URLS = {
   kakao: "https://kakaopayinscorp.co.kr",
   dji: "https://store.dji.com/kr/list/service",
   sony: "https://www.sony.co.kr/scs/handler/SCSWarranty-Start",
+  sonyCare: "https://www.sony.co.kr/scs/handler/SCSWarranty-MySonyCareOrderConfirm",
   canon: "https://svc.kr.canon/support/regist/registBenefitInfo",
   ss: "https://my.vpay.co.kr/shopcare/sscard/plus/jsp/insGoods.html",
   nintendo: "https://support.nintendo.com/kr/",
@@ -647,6 +649,53 @@ function cardProtect(name) {
     url: URLS.ss,
     cta: "카드 보상 안내"
   });
+}
+
+// 천 단위 쉼표 — 실행 환경(ICU)과 상관없이 같은 문자열이 나오도록 직접 찍습니다.
+function commaNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+// 소니코리아 정품등록 (기본 무상 1년) — 카메라 바디·이어폰 공통
+function sonyReg(note) {
+  return P({
+    name: "소니코리아 정품등록", ok: () => true, why: "", price: "무료 (1년 보증 + 10% 쿠폰)",
+    ded: "없음 (결함 수리)", hit: "파손은 유상", loss: "없음",
+    note: note || "정품등록 시 1년 무상수리·무상점검·픽업 서비스. 병행수입품은 정품등록 불가.",
+    src: SRC.sony, url: URLS.sony, cta: "소니 정품 안내"
+  });
+}
+
+// My Sony Care (소니코리아 공식 유상 보증연장) — 제조상 결함만 연장, 파손·분실 제외
+// p1·p2는 기종별 공식 요금(1년/2년). 보유 기간(hold)에 맞는 요금을 계산에 씁니다.
+function sonyCare(p1, p2, noteExtra) {
+  return P({
+    name: "My Sony Care (보증연장 1년/2년)",
+    ok: () => true,
+    why: "",
+    price: "1년 " + commaNum(p1) + "원 / 2년 " + commaNum(p2) + "원",
+    priceByMonths: { 12: p1, 24: p2 },
+    ded: "없음 (횟수·금액 무제한, 과실·천재지변 제외)",
+    hit: "파손·분실은 보장 제외 (유상 수리)",
+    loss: "없음 (제조상 결함만)",
+    note: "제품 구매일로부터 1년 이내에 정품 등록 후 구매하는 유상 보증연장입니다. 제조상 결함 무상수리가 1년형은 총 2년·2년형은 총 3년으로 늘어나고, 낙하·침수 같은 고객 과실과 천재지변은 제외됩니다." + (noteExtra || ""),
+    src: SRC.sonyCare,
+    url: URLS.sonyCare,
+    cta: "My Sony Care 요금표 확인"
+  });
+}
+// My Sony Care 확인 기종의 카드 구성 — 기본 무상보증 + 보증연장 + 기존 대안(여행자보험·카드 구매보호)
+function sonyCameraPlans(p1, p2) {
+  return [
+    sonyReg(),
+    sonyCare(p1, p2, " 카메라는 본체(BODY)만 적용되고 렌즈·액세서리는 대상이 아닙니다."),
+    travelGadget("여행자보험 휴대품손해 특약", "바디·렌즈가 함께 파손되면 물건 단위로 20만원 한도가 각각 적용. 파손은 '우연한 사고'만, 분실은 면책."),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ];
+}
+function sonyAudioPlans(p1, p2) {
+  return [
+    makerWarranty("소니"),
+    sonyCare(p1, p2),
+    cardProtect("결제 카드 구매보호 (구매일 180일 이내)")
+  ];
 }
 
 const MODELS = [];
@@ -1160,6 +1209,10 @@ M("galaxy_ring", "워치·오디오", "갤럭시 링", "스마트링 · 24개월
   "파손 자기부담 25% (최소 3만)",
   [samsungGear("삼성 케어플러스 링 파손", "월 2,300원", "24개월", { note: "사이즈 교체는 별도 유상." })]);
 
+M("sony_wf1000xm6", "워치·오디오", "소니 WF-1000XM6", "무선 이어폰 · My Sony Care",
+  "소니코리아 정품 1년 무상수리 (보증연장 시 총 2년/3년)",
+  sonyAudioPlans(30000, 40000));
+
 /* ---------------- 카메라·촬영·드론 ---------------- */
 M("sony_mirrorless", "카메라·촬영·드론", "소니 미러리스 (A7M5·A7R5·A1M2 등)", "카메라 바디 · 정품 1년",
   "소니코리아 정품 1년 무상수리 (영리·차량 탑재는 6개월로 단축)",
@@ -1183,6 +1236,23 @@ M("sony_lens", "카메라·촬영·드론", "소니 FE 렌즈", "교환식 렌�
     }),
     travelGadget("여행자보험 휴대품손해 특약", "고가 렌즈는 1개당 20만원 한도 때문에 실손 보상이 크게 제한됨.")
   ]);
+
+/* My Sony Care(보증연장) 공식 요금 확인 5종 — 소니코리아 요금표 2026-12-14 */
+M("sony_a7v", "카메라·촬영·드론", "소니 알파 A7 V", "풀프레임 미러리스 · My Sony Care",
+  "소니코리아 정품 1년 무상수리 (보증연장 시 총 2년/3년)",
+  sonyCameraPlans(180000, 250000));
+
+M("sony_a1ii", "카메라·촬영·드론", "소니 알파 A1 II", "플래그십 미러리스 · My Sony Care",
+  "소니코리아 정품 1년 무상수리 (보증연장 시 총 2년/3년)",
+  sonyCameraPlans(300000, 400000));
+
+M("sony_zve10m2", "카메라·촬영·드론", "소니 ZV-E10 II", "APS-C 브이로그 미러리스 · My Sony Care",
+  "소니코리아 정품 1년 무상수리 (보증연장 시 총 2년/3년)",
+  sonyCameraPlans(50000, 80000));
+
+M("sony_a7cm2", "카메라·촬영·드론", "소니 알파 A7C II", "컴팩트 풀프레임 미러리스 · My Sony Care",
+  "소니코리아 정품 1년 무상수리 (보증연장 시 총 2년/3년)",
+  sonyCameraPlans(100000, 150000));
 
 M("canon_body", "카메라·촬영·드론", "캐논 미러리스 (EOS R5 II·R6 III 등)", "카메라 바디 · 1+1년",
   "기본 보증 1년 + 정품등록 시 1년 추가 = 최대 2년",
@@ -1368,8 +1438,6 @@ function genericPlans(cat, brand) {
 // [id, cat, brand, series, name, sub]
 const EXTRA_MODELS = [
   // 카메라·촬영·드론
-  ["sony_a7v", "카메라·촬영·드론", "소니", "알파", "소니 알파 A7 V", "풀프레임 미러리스"],
-  ["sony_a1ii", "카메라·촬영·드론", "소니", "알파", "소니 알파 A1 II", "플래그십 미러리스"],
   ["sony_zve1", "카메라·촬영·드론", "소니", "ZV", "소니 ZV-E1", "브이로그 미러리스"],
   ["sony_fx3", "카메라·촬영·드론", "소니", "시네마", "소니 FX3", "시네마 라인"],
   ["canon_r6m3", "카메라·촬영·드론", "캐논", "EOS R", "캐논 EOS R6 Mark III", "풀프레임 미러리스"],
@@ -1404,7 +1472,6 @@ const EXTRA_MODELS = [
   ["ayaneo_pocket_s", "게임기·핸드헬드", "아야네오", "아야네오", "아야네오 포켓 S", "휴대 PC"],
   // 워치·오디오
   ["sony_wh1000xm6", "워치·오디오", "소니", "노이즈캔슬링 헤드폰", "소니 WH-1000XM6", "무선 헤드폰"],
-  ["sony_wf1000xm6", "워치·오디오", "소니", "노이즈캔슬링 이어폰", "소니 WF-1000XM6", "무선 이어폰"],
   ["bose_qcultra", "워치·오디오", "보스", "QuietComfort", "보스 QuietComfort Ultra", "무선 헤드폰"],
   ["senn_mtws4", "워치·오디오", "젠하이저", "MOMENTUM", "젠하이저 모멘텀 True Wireless 4", "무선 이어폰"],
   ["garmin_forerunner", "워치·오디오", "가민", "포러너", "가민 포러너 275", "러닝 워치"],
@@ -1603,8 +1670,13 @@ const META = {
   galaxy_watch_ultra:  { brand: "삼성", series: "갤럭시 워치", msrp: 969100 },
   galaxy_buds:         { brand: "삼성", series: "갤럭시 버즈", msrp: 359000 },
   galaxy_ring:         { brand: "삼성", series: "갤럭시 링", msrp: 499400, est: true },
+  sony_wf1000xm6:      { brand: "소니", series: "노이즈캔슬링 이어폰", msrp: 0, est: true },
   // 카메라 · 드론
   sony_mirrorless: { brand: "소니", series: "미러리스", msrp: 2690000, est: true },
+  sony_a7v:        { brand: "소니", series: "알파", msrp: 3130000 },
+  sony_a1ii:       { brand: "소니", series: "알파", msrp: 0, est: true },
+  sony_zve10m2:    { brand: "소니", series: "ZV", msrp: 0, est: true },
+  sony_a7cm2:      { brand: "소니", series: "알파", msrp: 0, est: true },
   sony_lens:       { brand: "소니", series: "E마운트 렌즈", msrp: 1290000, est: true },
   canon_body:      { brand: "캐논", series: "미러리스", msrp: 4290000, est: true },
   canon_lens:      { brand: "캐논", series: "RF 렌즈", msrp: 1190000, est: true },
@@ -1631,7 +1703,7 @@ const META = {
 function planIsInsurance(p) {
   const t = (p.name || "") + " " + (p.cta || "");
   if (/구매보호|카드 보호/.test(t)) return false;
-  return /AppleCare|케어플러스|카카오|KT|SKT|LG U\+|올케어|폰케어|폰안심|Xiaomi Care|EHS|ADP|Premium Care|여행자보험|Care Refresh|그램케어/.test(t);
+  return /AppleCare|케어플러스|카카오|KT|SKT|LG U\+|올케어|폰케어|폰안심|Xiaomi Care|EHS|ADP|Premium Care|여행자보험|Care Refresh|My Sony Care|그램케어/.test(t);
 }
 MODELS.forEach(m => {
   const e = META[m.id] || {};
@@ -2381,6 +2453,13 @@ function pickPriceSegment(segs, st) {
   return d || segs[0];
 }
 function costWon(p, months, st) {
+  // 기간별 공식 요금이 따로 있는 상품(My Sony Care 등)은 보유 기간에 맞는 요금을 그대로 씁니다.
+  if (p && p.priceByMonths) {
+    const keys = Object.keys(p.priceByMonths).map(Number).sort((a, b) => a - b);
+    let pick = keys[0];
+    keys.forEach(k => { if (months >= k) pick = k; });
+    return p.priceByMonths[pick];
+  }
   const s = String((p && p.price) || "");
   if (/(^|[^개])월/.test(s)) {
     const seg = pickPriceSegment(priceSegments(s), st || state);
