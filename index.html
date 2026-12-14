@@ -483,6 +483,47 @@
   .duo-table td:first-child, .duo-table th:first-child { white-space: nowrap; color: var(--muted); font-size: 10.5px; }
   .duo-table td.num { white-space: nowrap; }
   .duo-table td.txt { text-align: left; }
+  /* ── STEP 4: 1개 단독 3축 비교 (제조사 · 통신사 · 카카오) ── */
+  .axis-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; }
+  .axis-card { border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; background: var(--surface-2); min-width: 0; }
+  .axis-card.off { background: var(--surface); border-style: dashed; }
+  .axis-card.pick { background: var(--accent-tint); border-color: var(--accent-soft); }
+  .axis-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; margin-bottom: 6px; }
+  .axis-name { font-size: 12px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .axis-name small { display: block; font-size: 9.5px; font-weight: 500; color: var(--muted); letter-spacing: 0; line-height: 1.3; margin-top: 1px; word-break: keep-all; }
+  .axis-head .badge { font-size: 9.5px; padding: 2px 6px; }
+  .axis-plan { font-size: 11.5px; font-weight: 800; line-height: 1.35; margin-bottom: 5px; word-break: keep-all; overflow-wrap: anywhere; }
+  .axis-plan span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+  .axis-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 3px 0; border-top: 1px dashed var(--line); }
+  .axis-row:first-child { border-top: 0; }
+  .axis-k { font-size: 9.5px; color: var(--muted); flex: 0 0 auto; }
+  .axis-v { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .axis-v.hi { color: var(--accent-ink); font-size: 11.5px; font-weight: 800; }
+  .axis-row.stack { display: block; }
+  .axis-row.stack .axis-k { display: block; margin-bottom: 1px; }
+  .axis-row.stack .axis-v { display: block; text-align: left; font-family: var(--sans); font-size: 10px; font-weight: 600; line-height: 1.4; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .axis-src { display: block; font-style: normal; font-size: 9px; font-weight: 500; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+  .axis-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+  .axis-tag { font-size: 9.5px; font-weight: 700; border-radius: 5px; padding: 1px 5px; background: var(--accent-soft); color: var(--accent-ink); line-height: 1.5; }
+  .axis-tag.off { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+  .axis-tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .axis-when { margin-top: 7px; border-top: 1px solid var(--line); padding-top: 6px; }
+  .axis-when b { display: block; font-size: 9.5px; font-weight: 800; color: var(--accent-ink); margin-bottom: 2px; }
+  .axis-when span { display: block; font-size: 10px; line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .axis-off-txt { font-size: 10.5px; line-height: 1.5; color: var(--muted); margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .axis-off-txt b { color: var(--ink); display: block; margin-bottom: 2px; }
+  @media (max-width: 600px) {
+    .axis-grid { grid-template-columns: 1fr; gap: 7px; }
+    .axis-card { padding: 10px 11px; }
+    .axis-plan { font-size: 12px; }
+    .axis-row { align-items: flex-start; }
+    .axis-k { font-size: 10px; padding-top: 1px; }
+    .axis-v { font-size: 11px; }
+    .axis-v.hi { font-size: 12.5px; }
+    .axis-row.stack .axis-v { font-size: 10.5px; }
+    .axis-when span { font-size: 10.5px; }
+    .axis-off-txt { font-size: 11px; }
+  }
   .win-line { background: var(--accent-tint); border: 1px solid var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 800; color: var(--accent-ink); line-height: 1.5; margin: 10px 0 0; }
   .win-line span { display: block; font-weight: 500; color: var(--ink); font-size: 11px; margin-top: 4px; }
   .disp-table th:first-child, .disp-table td:first-child { width: auto; }
@@ -3829,6 +3870,192 @@ function comboPickSize(opt, k) {
 function coverLabels(c) {
   return PERILS.filter(per => (c.list || []).some(p => covers(p, per.key))).map(per => per.label);
 }
+/* ---------------- STEP 4: 1개 단독 3축 비교 — 제조사 · 통신사 · 카카오 ----------------
+   조합을 만들기 전에, '하나만 든다면' 각 축에서 무엇을 고를 수 있고 어떤 경우에
+   그 축이 유리한지를 같은 기간·같은 사고 가정으로 나란히 놓습니다.
+   축 판정과 대표 상품 선택은 아래 조합 계산(optimize)과 같은 규칙을 씁니다. */
+const AXIS_DEFS = [
+  { key: "maker", label: "제조사", sub: "AppleCare+ · 케어플러스 · ADP · EHS" },
+  { key: "carrier", label: "통신사", sub: "KT · SKT · LG U+ 단말보험" },
+  { key: "kakao", label: "카카오", sub: "카카오페이손해보험 휴대폰보험" }
+];
+// 카드 구매보호·여행자보험은 보험이지만 세 축(제조사·통신사·카카오)이 아닙니다.
+const AXIS_OTHER = /구매보호|카드 보호|여행자보험/;
+function axisOf(p) {
+  if (!p || p.isSubs) return "";              // 삼성 AI 구독클럽은 반납 보장이 붙는 '구독' 상품
+  const s = (p.name || "") + " " + (p.cta || "");
+  if (AXIS_OTHER.test(s)) return "";
+  if (/카카오/.test(s)) return "kakao";
+  if (/KT|SKT|LG U\+|올케어|폰케어|폰안심|알뜰폰 자체|통신사 단말보험/.test(s)) return "carrier";
+  if (/AppleCare|케어플러스|ADP|Premium Care|EHS|Care Refresh|My Sony Care|그램케어|Xiaomi Care|정품등록|무상보증|KOMODO|보증연장/.test(s)) return "maker";
+  return "";
+}
+// 카드 제목에 쓸 짧은 이름 — shortName이 7자에서 잘라 'Microso'처럼 보이던 것을 축별로 정리합니다.
+function axisShort(p) {
+  const n = String((p && p.name) || "");
+  if (!n) return "-";
+  if (p.isSubs) return "구독클럽";
+  if (/AppleCare/.test(n)) return "AppleCare+";
+  if (/카카오/.test(n)) return "카카오손보";
+  if (/케어플러스/.test(n)) return /After 60/.test(n) ? "케어플러스 After 60" : "삼성 케어플러스";
+  if (/KT/.test(n)) return "KT 폰케어";
+  if (/SKT/.test(n)) return "SKT 올케어";
+  if (/LG U\+/.test(n)) return "LG U+ 폰안심패스";
+  if (/EHS/.test(n)) return "Microsoft EHS";
+  if (/ADP/.test(n)) return /One/.test(n) ? "Lenovo ADP One" : "Lenovo ADP";
+  if (/Premium Care/.test(n)) return "Lenovo Premium Care";
+  if (/그램케어/.test(n)) return "LG 그램케어";
+  if (/Care Refresh/.test(n)) return "DJI Care Refresh";
+  if (/My Sony Care/.test(n)) return "My Sony Care";
+  if (/Xiaomi Care/.test(n)) return "Xiaomi Care";
+  if (/정품등록/.test(n)) return "제조사 정품등록";
+  if (/무상보증/.test(n)) return "제조사 무상보증";
+  return n.replace(/\s*\(.*\)\s*$/, "").slice(0, 20);
+}
+// 축 안에서 '하나만 든다면' 고를 상품 하나 — 조합 계산과 같은 점수(실질비용 + 보장 비중)로 고릅니다.
+function axisPick(list, m, st) {
+  const months = monthsOf(st);
+  let best = null;
+  (list || []).forEach(p => {
+    if (!p || p.unknown) return;
+    if (costWon(p, months, st) == null) return;
+    const e = evaluateCombo([p], m, st);
+    e.tl = buildTimeline(e, m, st);
+    e.net = e.tl.total.net;
+    e.score = e.net + (st.care === "cover" ? (e.worst - e.premium) * 0.35 : 0);
+    if (!best || e.score < best.score) best = e;
+  });
+  return best;
+}
+// 그 축에 쓸 수 있는 상품이 없을 때, 왜 없는지를 한 줄로. (조건 미충족 → 요금 미공개 순)
+function axisBlockReason(m, st, key, plans) {
+  const cat = catKind(m.cat);
+  const months = monthsOf(st);
+  const priced = p => !p.unknown && costWon(p, months, st) != null;
+  if (key === "carrier") {
+    if (cat === "none") return "이 기종은 통신사 단말보험 대상이 아닙니다 — 휴대폰·셀룰러 개통 태블릿에서만 가입할 수 있습니다.";
+    if (!carrierShown(m, st)) return "셀룰러 개통을 골라야 통신사 단말보험을 계산할 수 있습니다.";
+    if (st.buy === "overseas") return "해외직구 단말은 통신사 단말보험 가입 대상이 아닙니다.";
+    if (st.carrier === "none") return "통신사 회선이 필요합니다 — 지금은 '회선 없음(Wi-Fi 전용)'으로 골라져 있습니다.";
+    if (st.carrier === "mvno" && plans.length && !plans.some(priced)) return "알뜰폰 자체 파손보험은 요금·보상이 공개되지 않아 계산에서 뺐습니다(3번 상품 단계에서 조건 확인).";
+  }
+  if (key === "kakao") {
+    const mark = plans.filter(p => /카카오/.test(p.name || "") && !planOk(p, st))[0];
+    if (mark && mark.why) return mark.why + ".";
+    if (!plans.length) return "카카오페이손보는 iPhone·Galaxy 스마트폰만 가입 대상입니다 — 이 기종은 해당하지 않습니다.";
+  }
+  if (key === "maker" && !plans.length) return "이 기종은 제조사 보증·케어 상품이 확인되지 않았습니다.";
+  // 남은 경우: 조건(가입 기한·회선)이나 요금 공개 여부 때문에 빠진 상품의 이유를 그대로 씁니다.
+  const blocked = plans.filter(p => !planOk(p, st))[0];
+  if (blocked) return planWhy(blocked, st) || blocked.why || "현재 조건에서 가입 조건이 맞지 않습니다.";
+  if (plans.length && !plans.some(priced)) return "요금이 공개되지 않은 상품이라 계산에서 뺐습니다(3번 상품 단계에서 조건 확인).";
+  return "현재 조건에서 계산할 수 있는 상품이 없습니다.";
+}
+// 축별 '이럴 때 유리' — 축의 성격(고정 문장) + 이 조건에서 계산된 사실 한 가지.
+function axisWhenText(key, best, ctx) {
+  const p = best.list[0];
+  const st = ctx.st, months = ctx.months;
+  const a = claimAllowance(p, months, st);
+  const dmg = covers(p, "screen");
+  const loss = lossCovered(p);
+  if (!dmg) {
+    if (/무상보증|정품등록/.test(String(p.name || ""))) {
+      return "제조사 무상 보증·정품등록만 있어 파손 보상은 없습니다. 결함 수리와 정품 혜택이 목적일 때만 의미가 있습니다.";
+    }
+    return "이 상품의 보장 범위에는 파손이 잡혀 있지 않습니다(보증·교체 서비스형). 실제 보장 범위는 3번 상품 단계에서 확인하세요.";
+  }
+  let base, fact;
+  if (key === "maker") {
+    base = "파손 횟수 제한 없이 오래 쓰거나, 공식 리퍼·배터리 교체까지 챙길 때 유리합니다.";
+    fact = a.count === Infinity ? "이 상품은 파손 보상 횟수 제한이 없습니다" : "이 상품은 파손 " + a.count + "회까지입니다";
+  } else if (key === "carrier") {
+    base = loss
+      ? "분실·도난까지 함께 대비하거나 요금제 할인·결합이 붙는 회선을 쓴다면 유리합니다(회선 유지·연간 한도 확인 필요)."
+      : "요금제 할인·결합이 붙는 회선에서 파손 위주로 대비할 때 유리합니다 — 이 상품은 분실·도난이 빠져 있습니다.";
+    fact = loss ? "이 상품은 분실·도난이 포함됩니다"
+      : (a.count === Infinity ? "파손은 보상 횟수 제한이 없습니다" : "파손은 " + a.count + "회까지입니다");
+  } else {
+    base = "자급제·알뜰폰에서도 보험료 부담을 낮춰 1~3회 파손만 실속 있게 막고 싶을 때 유리합니다.";
+    fact = a.count === Infinity ? "이 상품은 파손 횟수 제한이 없습니다" : "고른 보상 " + a.count + "회를 넘으면 수리비 전액을 본인이 부담합니다";
+  }
+  return base + " " + fact + ".";
+}
+function axisRowHTML(k, v, cls) {
+  const stack = cls === "stack";
+  return `<div class="axis-row${stack ? " stack" : ""}"><span class="axis-k">${k}</span><span class="axis-v${stack ? "" : (cls ? " " + cls : "")}">${v}</span></div>`;
+}
+// 보상 한도 문장에 금액이 빠진 상품(가입금액 기준·한도 미확인)은 그 사실을 한 줄 덧붙입니다.
+function axisLimitNote(p) {
+  if (!covers(p, "screen")) return "";
+  const L = planLimit(p, null);
+  if (L.cap === Infinity && L.capPer === Infinity) {
+    if (/가입\s*금액|보험가액/.test(String(L.basis || ""))) return "금액 한도는 가입금액 기준";
+    if (L.unknown) return "금액 한도 미확인";
+  }
+  return "";
+}
+function axisCardHTML(m, st, row, ctx) {
+  const def = row.def, b = row.best;
+  if (!b) {
+    return `<article class="axis-card off">
+      <div class="axis-head"><span class="axis-name">${def.label}<small>${def.sub}</small></span><span class="badge no">해당 없음</span></div>
+      <p class="axis-off-txt"><b>현재 조건 해당 없음</b>${escapeHtml(axisBlockReason(m, st, def.key, row.plans))}</p>
+    </article>`;
+  }
+  const p = b.list[0];
+  const months = ctx.months;
+  const a = claimAllowance(p, months, st);
+  const dmg = covers(p, "screen");
+  const tags = [];
+  if (!dmg) tags.push('<span class="axis-tag off">파손 보상 미적용</span>');
+  else tags.push('<span class="axis-tag">' + (a.count === Infinity ? "파손 무제한" : "파손 " + a.count + "회") + "</span>");
+  if (dmg && lossCovered(p)) tags.push('<span class="axis-tag">분실·도난</span>');
+  if (dmg && covers(p, "battery")) tags.push('<span class="axis-tag">배터리</span>');
+  if (a.capPer !== Infinity) tags.push('<span class="axis-tag">1사고당 ' + fmtMan(a.capPer) + "</span>");
+  else if (a.cap !== Infinity) tags.push('<span class="axis-tag">총 ' + fmtMan(a.cap) + "</span>");
+  if (ctx.liveN > 1 && b.premium === ctx.minPrem) tags.push('<span class="axis-tag warn">보험료 최저</span>');
+  const isPick = ctx.liveN > 1 && b.net === ctx.minNet;
+  return `<article class="axis-card${isPick ? " pick" : ""}">
+      <div class="axis-head"><span class="axis-name">${def.label}<small>${def.sub}</small></span><span class="badge${isPick ? " ok" : ""}">${isPick ? "실질비용 최저" : "계산 가능"}</span></div>
+      <div class="axis-plan">${escapeHtml(axisShort(p))}<span>${escapeHtml(p.name)}</span></div>
+      ${axisRowHTML("월 환산 보험료", won(Math.round(b.premium / months)))}
+      ${axisRowHTML(months + "개월 합계", won(b.premium))}
+      ${axisRowHTML("기대 총비용", won(b.expected))}
+      ${axisRowHTML("실질 보유 비용", "<b>" + won(b.net) + "</b>", "hi")}
+      ${axisRowHTML("보상 한도", escapeHtml(limitText(p, months, st)) + (axisLimitNote(p) ? `<em class="axis-src">${escapeHtml(axisLimitNote(p))}</em>` : ""), "stack")}
+      <div class="axis-tags">${tags.slice(0, 4).join("")}</div>
+      <div class="axis-when"><b>이럴 때 유리</b><span>${escapeHtml(axisWhenText(def.key, b, ctx))}</span></div>
+    </article>`;
+}
+function axisCompareHTML(m, st) {
+  const months = monthsOf(st);
+  const all = planList(m, st);
+  const rows = AXIS_DEFS.map(def => {
+    const plans = all.filter(p => axisOf(p) === def.key);
+    const avail = plans.filter(p => planOk(p, st));
+    return { def: def, plans: plans, best: axisPick(avail, m, st) };
+  });
+  const live = rows.filter(r => r.best);
+  const minPrem = live.length ? Math.min.apply(null, live.map(r => r.best.premium)) : 0;
+  const minNet = live.length ? Math.min.apply(null, live.map(r => r.best.net)) : 0;
+  const ctx = { st: st, months: months, minPrem: minPrem, minNet: minNet, liveN: live.length };
+  let summary = "";
+  if (live.length > 1) {
+    const cheap = live.filter(r => r.best.premium === minPrem).map(r => r.def.label);
+    const low = live.filter(r => r.best.net === minNet).map(r => r.def.label);
+    summary = `<p class="win-line">하나만 든다면 — 보험료는 <b>${escapeHtml(cheap.join("·"))}</b>가 가장 낮고(월 환산 ${won(Math.round(minPrem / months))}), 실질 보유 비용은 <b>${escapeHtml(low.join("·"))}</b>가 가장 낮습니다(${won(minNet)}).<span>보장 범위(파손 횟수·분실·배터리)가 축마다 달라 금액만으로 같지 않습니다. 실제 가입 판단은 아래 1개 vs 2개 조합과 5번 처분까지 함께 보세요.</span></p>`;
+  } else if (live.length === 1) {
+    summary = `<p class="win-line">이 조건에서 계산되는 축은 <b>${live[0].def.label}</b> 하나입니다.<span>나머지 축은 카드에 적은 이유로 해당하지 않습니다. 회선·구매 경로·가입 시점을 바꾸면 다른 축도 비교할 수 있습니다.</span></p>`;
+  }
+  return `<div class="chart-card">
+    <div class="chart-title">1개 단독 비교 — 제조사 vs 통신사 vs 카카오</div>
+    <div class="chart-sub">같은 기간(${months}개월)·같은 사고 가정으로 <b>각 축에서 쓸 수 있는 상품 하나씩</b>만 골라 나란히 놓았습니다. 위의 조합 개수와 상관없이 '하나만 든다면 어느 축이 맞는지' 보는 표입니다.</div>
+    <div class="axis-grid">${rows.map(r => axisCardHTML(m, st, r, ctx)).join("")}</div>
+    ${summary}
+    <div class="tiny">월 환산 보험료 = ${months}개월 합계 ÷ ${months}개월입니다(일시불 상품은 월로 나눈 값). 실질 보유 비용 = 출고가 + 보험료 − 잔존가 + 예상 수리 자기부담으로 세 축 모두 같은 기준입니다.${subsInCalc(m, st) ? " 삼성 AI 구독클럽은 반납 보장이 붙는 구독 상품이라 세 축에서 빼고, 아래 1개 vs 2개 조합에서 다룹니다." : ""} 요금·보장이 공개되지 않은 상품(알뜰폰 자체 보험 등)은 계산에서 뺐습니다.</div>
+  </div>`;
+}
+
 function caseCardHTML(opt) {
   const n = opt.plans.length;
   const total = opt.combos.length;
@@ -4321,6 +4548,7 @@ function renderStep4() {
       <span style="color:var(--muted);">아래는 입력하신 조건과 선택하신 비중으로 계산한 조합을 실질 보유 비용이 낮은 순으로 보여 줍니다. 보장 범위는 상품별로 다릅니다.</span>
     </div>
     ${caseCardHTML(opt)}
+    ${axisCompareHTML(m, state)}
     ${duoCardHTML(m, state, opt)}
     ${costTable}
     ${rankTable}
