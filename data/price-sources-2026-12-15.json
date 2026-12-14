@@ -1,0 +1,7891 @@
+{
+"checked": "2026-12-15",
+"note": "STEP 5 중고가 재조사 원자료. 값마다 조회 시점·표본·기준을 남겼고, 시세 페이지는 인용·링크아웃만 합니다.",
+"sources": {
+"cetizen": {
+"label": "세티즌 중고시세(안전거래=에스크로 체결 평균)",
+"url": "https://price.cetizen.com/price.php",
+"basis": "거래완료",
+"checked": "2026-12-15",
+"items": {
+"8979": {
+"no": 8979,
+"title": "아이폰듀오 256GB 중고 시세 280만원 (2026.12.15) A3720 - 세티즌",
+"avg": [
+"2,800,000"
+],
+"msrp": [
+"3,300,000",
+"85"
+],
+"caps": [],
+"grade_rows": 3
+},
+"8975": {
+"no": 8975,
+"title": "아이폰18프로맥스 256GB 중고 시세 205만원 (2026.12.15) A3717 - 세티즌",
+"avg": [
+"2,049,000"
+],
+"range": [
+"2,019,000",
+"2,108,000"
+],
+"msrp": [
+"2,200,000",
+"93"
+],
+"caps": [],
+"grade_rows": 13
+},
+"8971": {
+"no": 8971,
+"title": "아이폰18프로 256GB 중고 시세 182만원 (2026.12.15) A3714 - 세티즌",
+"avg": [
+"1,818,000"
+],
+"range": [
+"1,728,000",
+"1,854,000"
+],
+"msrp": [
+"1,991,000",
+"91"
+],
+"caps": [],
+"grade_rows": 21
+},
+"8704": {
+"no": 8704,
+"title": "아이폰17 256GB 중고 시세 90만원 (2026.12.15) A3520 - 세티즌",
+"avg": [
+"897,000"
+],
+"range": [
+"843,000",
+"970,000"
+],
+"msrp": [
+"1,452,000",
+"62"
+],
+"caps": [],
+"grade_rows": 8
+},
+"8870": {
+"no": 8870,
+"title": "아이폰17e 256GB 중고 시세 66만원 (2026.12.15) Apple iPhone 17e - 세티즌",
+"avg": [
+"655,000"
+],
+"range": [
+"648,000",
+"661,000"
+],
+"msrp": [
+"1,155,000",
+"57"
+],
+"caps": [],
+"grade_rows": 0
+},
+"8706": {
+"no": 8706,
+"title": "아이폰 에어 256GB 중고 시세 81만원 (2026.12.15) A3517 - 세티즌",
+"avg": [
+"811,000"
+],
+"range": [
+"796,000",
+"874,000"
+],
+"msrp": [
+"1,584,000",
+"51"
+],
+"caps": [],
+"grade_rows": 17
+},
+"8926": {
+"no": 8926,
+"title": "갤럭시Z폴드8 256GB 중고 시세 163만원 (2026.12.15) SM-F971N - 세티즌",
+"avg": [
+"1,625,000"
+],
+"range": [
+"1,593,000",
+"1,624,000"
+],
+"caps": [],
+"grade_rows": 4
+},
+"8938": {
+"no": 8938,
+"title": "갤럭시Z폴드8 울트라 256GB 중고 시세 180만원 (2026.12.15) SM-F976N - 세티즌",
+"avg": [
+"1,803,000"
+],
+"range": [
+"1,780,000",
+"1,850,000"
+],
+"caps": [],
+"grade_rows": 6
+},
+"8918": {
+"no": 8918,
+"title": "갤럭시Z플립8 256GB 중고 시세 107만원 (2026.12.15) SM-F776N - 세티즌",
+"avg": [
+"1,065,000"
+],
+"range": [
+"1,030,000",
+"1,100,000"
+],
+"caps": [],
+"grade_rows": 3
+},
+"8825": {
+"no": 8825,
+"title": "갤럭시S26 256GB 중고 시세 85만원 (2026.12.15) SM-S942N - 세티즌",
+"avg": [
+"848,000"
+],
+"range": [
+"817,000",
+"864,000"
+],
+"caps": [],
+"grade_rows": 70
+},
+"8833": {
+"no": 8833,
+"title": "갤럭시S26플러스 256GB 중고 시세 84만원 (2026.12.15) SM-S947N - 세티즌",
+"avg": [
+"839,000"
+],
+"caps": [],
+"grade_rows": 19
+},
+"8841": {
+"no": 8841,
+"title": "갤럭시S26울트라 256GB 중고 시세 117만원 (2026.12.15) SM-S948N - 세티즌",
+"avg": [
+"1,171,000"
+],
+"range": [
+"1,145,000",
+"1,213,000"
+],
+"caps": [],
+"grade_rows": 48
+},
+"8461": {
+"no": 8461,
+"title": "갤럭시S25 256GB 중고 시세 60만원 (2026.12.15) SM-S931N - 세티즌",
+"avg": [
+"595,000"
+],
+"range": [
+"573,000",
+"653,000"
+],
+"caps": [],
+"grade_rows": 277
+},
+"8477": {
+"no": 8477,
+"title": "갤럭시S25울트라 256GB 중고 시세 81만원 (2026.12.15) SM-S938N - 세티즌",
+"avg": [
+"808,000"
+],
+"range": [
+"750,000",
+"827,000"
+],
+"caps": [],
+"grade_rows": 99
+},
+"8898": {
+"no": 8898,
+"title": "갤럭시A37 128GB 중고 시세 42만원 (2026.12.15) SM-A376N - 세티즌",
+"avg": [
+"420,000"
+],
+"range": [
+"400,000",
+"427,000"
+],
+"caps": [],
+"grade_rows": 6
+},
+"8983": {
+"no": 8983,
+"title": "갤럭시S26 FE 256GB 중고 시세 76만원 (2026.12.15) SM-S741N - 세티즌",
+"avg": [
+"761,000"
+],
+"range": [
+"741,000",
+"780,000"
+],
+"caps": [],
+"grade_rows": 3
+},
+"8248": {
+"no": 8248,
+"title": "홍미노트13프로 512GB 중고 시세 25만원 (2026.12.15) Xiaomi Redmi Note 13 ",
+"avg": [
+"250,000"
+],
+"caps": [],
+"grade_rows": 1
+},
+"8853": {
+"no": 8853,
+"title": "아이패드에어 M4 11 와이파이 128GB 중고 시세 93만원 (2026.12.15) A3459 - 세티즌",
+"avg": [
+"928,000"
+],
+"range": [
+"756,000",
+"1,100,000"
+],
+"caps": [],
+"grade_rows": 0
+},
+"8499": {
+"no": 8499,
+"title": "아이패드 A16 와이파이 128GB 중고 시세 55만원 (2026.12.15) Pad A16 (2025) -",
+"avg": [
+"548,000"
+],
+"range": [
+"500,000",
+"572,000"
+],
+"caps": [],
+"grade_rows": 3
+},
+"8417": {
+"no": 8417,
+"title": "갤럭시탭S10플러스 256GB 중고 시세 71만원 (2026.12.15) SM-X820N - 세티즌",
+"avg": [
+"706,000"
+],
+"caps": [],
+"grade_rows": 0
+},
+"8755": {
+"no": 8755,
+"title": "갤럭시탭A11+ 128GB 중고 시세 34만원 (2026.12.15) SM-X230N - 세티즌",
+"avg": [
+"339,000"
+],
+"range": [
+"320,000",
+"346,000"
+],
+"caps": [],
+"grade_rows": 9
+},
+"8690": {
+"no": 8690,
+"title": "애플워치SE3 40mm 중고 시세 27만원 (2026.12.15) Apple Watch SE 3 40mm ",
+"avg": [
+"266,000"
+],
+"range": [
+"256,000",
+"275,000"
+],
+"caps": [],
+"grade_rows": 5
+},
+"8689": {
+"no": 8689,
+"title": "에어팟프로3 중고 시세 29만원 (2026.12.15) Apple AirPods Pro 3 - 세티즌",
+"avg": [
+"285,000"
+],
+"range": [
+"270,000",
+"300,000"
+],
+"caps": [],
+"grade_rows": 1
+},
+"8914": {
+"no": 8914,
+"title": "갤럭시워치 울트라 2 LTE 중고 시세 59만원 (2026.12.15) SM-L715N - 세티즌",
+"avg": [
+"590,000"
+],
+"caps": [],
+"grade_rows": 18
+},
+"8909": {
+"no": 8909,
+"title": "갤럭시워치9 44mm 중고 시세 38만원 (2026.12.15) SM-L350N - 세티즌",
+"avg": [
+"380,000"
+],
+"range": [
+"370,000",
+"382,000"
+],
+"caps": [],
+"grade_rows": 11
+},
+"8387": {
+"no": 8387,
+"title": "에어팟4 중고 시세 13만원 (2026.12.15) Apple AirPods 4 - 세티즌",
+"avg": [
+"133,000"
+],
+"caps": [],
+"grade_rows": 5
+},
+"8409": {
+"no": 8409,
+"title": "아이폰16 프로맥스 256GB 중고 시세 102만원 (2026.12.15) A3296 - 세티즌",
+"avg": [
+"1,018,000"
+],
+"range": [
+"950,000",
+"1,029,000"
+],
+"msrp": [
+"1,892,000",
+"54"
+],
+"caps": [],
+"grade_rows": 41
+}
+}
+},
+"mintit": {
+"label": "민팃 시세조회(A~D 등급 예상 매입가)",
+"url": "https://www.mintit.co.kr/price-check",
+"basis": "실매입",
+"checked": "2026-12-11",
+"note": "매주 월요일 갱신",
+"items": {
+"AIP17 e-256G": {
+"petname": "AIP17 e-256G",
+"name": "아이폰17e 256G",
+"model": "AIP17 e-256G",
+"generation": "iPhone17",
+"release_price": 1150000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 560000,
+"B": 430000,
+"C": 300000,
+"D": 40000
+}
+},
+"AIP17 e-512G": {
+"petname": "AIP17 e-512G",
+"name": "아이폰17e 512G",
+"model": "AIP17 e-512G",
+"generation": "iPhone17",
+"release_price": 1450000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 700000,
+"B": 550000,
+"C": 400000,
+"D": 140000
+}
+},
+"AIP17 PRO MAX-256G": {
+"petname": "AIP17 PRO MAX-256G",
+"name": "아이폰17 Pro Max 256G",
+"model": "AIP17 PRO MAX-256G",
+"generation": "iPhone17",
+"release_price": 1990000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1220000,
+"B": 1170000,
+"C": 1020000,
+"D": 655000
+}
+},
+"AIP17 PRO MAX-512G": {
+"petname": "AIP17 PRO MAX-512G",
+"name": "아이폰17 Pro Max 512G",
+"model": "AIP17 PRO MAX-512G",
+"generation": "iPhone17",
+"release_price": 2290000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1395000,
+"B": 1270000,
+"C": 1065000,
+"D": 750000
+}
+},
+"AIP17 PRO MAX-1T": {
+"petname": "AIP17 PRO MAX-1T",
+"name": "아이폰17 Pro Max 1T",
+"model": "AIP17 PRO MAX-1T",
+"generation": "iPhone17",
+"release_price": 2590000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1510000,
+"B": 1360000,
+"C": 1130000,
+"D": 800000
+}
+},
+"AIP17 PRO MAX-2T": {
+"petname": "AIP17 PRO MAX-2T",
+"name": "아이폰17 Pro Max 2T",
+"model": "AIP17 PRO MAX-2T",
+"generation": "iPhone17",
+"release_price": 3190000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1520000,
+"B": 1370000,
+"C": 1140000,
+"D": 810000
+}
+},
+"AIP17-256G": {
+"petname": "AIP17-256G",
+"name": "아이폰17 256G",
+"model": "AIP17-256G",
+"generation": "iPhone17",
+"release_price": 1290000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 675000,
+"B": 585000,
+"C": 445000,
+"D": 250000
+}
+},
+"AIP17-512G": {
+"petname": "AIP17-512G",
+"name": "아이폰17 512G",
+"model": "AIP17-512G",
+"generation": "iPhone17",
+"release_price": 1590000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 740000,
+"B": 665000,
+"C": 540000,
+"D": 345000
+}
+},
+"AIP17 Air-256G": {
+"petname": "AIP17 Air-256G",
+"name": "아이폰17 에어 256G",
+"model": "AIP17 Air-256G",
+"generation": "iPhone17",
+"release_price": 1590000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 680000,
+"B": 560000,
+"C": 410000,
+"D": 165000
+}
+},
+"AIP17 Air-512G": {
+"petname": "AIP17 Air-512G",
+"name": "아이폰17 에어 512G",
+"model": "AIP17 Air-512G",
+"generation": "iPhone17",
+"release_price": 1890000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 750000,
+"B": 655000,
+"C": 505000,
+"D": 260000
+}
+},
+"AIP17 Air-1T": {
+"petname": "AIP17 Air-1T",
+"name": "아이폰17 에어 1T",
+"model": "AIP17 Air-1T",
+"generation": "iPhone17",
+"release_price": 2190000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 800000,
+"B": 705000,
+"C": 535000,
+"D": 280000
+}
+},
+"AIP17 PRO-256G": {
+"petname": "AIP17 PRO-256G",
+"name": "아이폰17 Pro 256G",
+"model": "AIP17 PRO-256G",
+"generation": "iPhone17",
+"release_price": 1790000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1070000,
+"B": 925000,
+"C": 715000,
+"D": 420000
+}
+},
+"AIP17 PRO-512G": {
+"petname": "AIP17 PRO-512G",
+"name": "아이폰17 Pro 512G",
+"model": "AIP17 PRO-512G",
+"generation": "iPhone17",
+"release_price": 2090000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1170000,
+"B": 1020000,
+"C": 810000,
+"D": 515000
+}
+},
+"AIP17 PRO-1T": {
+"petname": "AIP17 PRO-1T",
+"name": "아이폰17 Pro 1T",
+"model": "AIP17 PRO-1T",
+"generation": "iPhone17",
+"release_price": 2390000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1275000,
+"B": 1040000,
+"C": 860000,
+"D": 560000
+}
+},
+"AIP16e-128G": {
+"petname": "AIP16e-128G",
+"name": "아이폰16e 128G",
+"model": "AIP16e-128G",
+"generation": "iPhone16",
+"release_price": 990000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 360000,
+"B": 290000,
+"C": 210000,
+"D": 45000
+}
+},
+"AIP16e-256G": {
+"petname": "AIP16e-256G",
+"name": "아이폰16e 256G",
+"model": "AIP16e-256G",
+"generation": "iPhone16",
+"release_price": 1140000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 415000,
+"B": 340000,
+"C": 235000,
+"D": 60000
+}
+},
+"AIP16e-512G": {
+"petname": "AIP16e-512G",
+"name": "아이폰16e 512G",
+"model": "AIP16e-512G",
+"generation": "iPhone16",
+"release_price": 1440000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 470000,
+"B": 380000,
+"C": 250000,
+"D": 85000
+}
+},
+"AIP16 Plus-128G": {
+"petname": "AIP16 Plus-128G",
+"name": "아이폰16 Plus 128G",
+"model": "AIP16 Plus-128G",
+"generation": "iPhone16",
+"release_price": 1350000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 650000,
+"B": 555000,
+"C": 355000,
+"D": 135000
+}
+},
+"AIP16 Plus-256G": {
+"petname": "AIP16 Plus-256G",
+"name": "아이폰16 Plus 256G",
+"model": "AIP16 Plus-256G",
+"generation": "iPhone16",
+"release_price": 1500000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 750000,
+"B": 655000,
+"C": 410000,
+"D": 190000
+}
+},
+"AIP16 Plus-512G": {
+"petname": "AIP16 Plus-512G",
+"name": "아이폰16 Plus 512G",
+"model": "AIP16 Plus-512G",
+"generation": "iPhone16",
+"release_price": 1800000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 805000,
+"B": 715000,
+"C": 430000,
+"D": 215000
+}
+},
+"AIP16 PRO-128G": {
+"petname": "AIP16 PRO-128G",
+"name": "아이폰16 Pro 128G",
+"model": "AIP16 PRO-128G",
+"generation": "iPhone16",
+"release_price": 1550000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 760000,
+"B": 665000,
+"C": 525000,
+"D": 255000
+}
+},
+"AIP16 PRO-256G": {
+"petname": "AIP16 PRO-256G",
+"name": "아이폰16 Pro 256G",
+"model": "AIP16 PRO-256G",
+"generation": "iPhone16",
+"release_price": 1700000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 845000,
+"B": 720000,
+"C": 565000,
+"D": 305000
+}
+},
+"AIP16 PRO-512G": {
+"petname": "AIP16 PRO-512G",
+"name": "아이폰16 Pro 512G",
+"model": "AIP16 PRO-512G",
+"generation": "iPhone16",
+"release_price": 2000000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 905000,
+"B": 770000,
+"C": 580000,
+"D": 320000
+}
+},
+"AIP16 PRO-1T": {
+"petname": "AIP16 PRO-1T",
+"name": "아이폰16 Pro 1T",
+"model": "AIP16 PRO-1T",
+"generation": "iPhone16",
+"release_price": 2300000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 930000,
+"B": 800000,
+"C": 590000,
+"D": 330000
+}
+},
+"AIP16-128G": {
+"petname": "AIP16-128G",
+"name": "아이폰16 128G",
+"model": "AIP16-128G",
+"generation": "iPhone16",
+"release_price": 1250000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 595000,
+"B": 510000,
+"C": 370000,
+"D": 185000
+}
+},
+"AIP16-256G": {
+"petname": "AIP16-256G",
+"name": "아이폰16 256G",
+"model": "AIP16-256G",
+"generation": "iPhone16",
+"release_price": 1400000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 695000,
+"B": 580000,
+"C": 435000,
+"D": 245000
+}
+},
+"AIP16-512G": {
+"petname": "AIP16-512G",
+"name": "아이폰16 512G",
+"model": "AIP16-512G",
+"generation": "iPhone16",
+"release_price": 1700000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 725000,
+"B": 625000,
+"C": 445000,
+"D": 250000
+}
+},
+"AIP16 PRO MAX-256G": {
+"petname": "AIP16 PRO MAX-256G",
+"name": "아이폰16 Pro Max 256G",
+"model": "AIP16 PRO MAX-256G",
+"generation": "iPhone16",
+"release_price": 1900000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 995000,
+"B": 860000,
+"C": 675000,
+"D": 345000
+}
+},
+"AIP16 PRO MAX-512G": {
+"petname": "AIP16 PRO MAX-512G",
+"name": "아이폰16 Pro Max 512G",
+"model": "AIP16 PRO MAX-512G",
+"generation": "iPhone16",
+"release_price": 2200000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1090000,
+"B": 935000,
+"C": 745000,
+"D": 415000
+}
+},
+"AIP16 PRO MAX-1T": {
+"petname": "AIP16 PRO MAX-1T",
+"name": "아이폰16 Pro Max 1T",
+"model": "AIP16 PRO MAX-1T",
+"generation": "iPhone16",
+"release_price": 2500000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1150000,
+"B": 1010000,
+"C": 770000,
+"D": 450000
+}
+},
+"AIP15-128G": {
+"petname": "AIP15-128G",
+"name": "아이폰15 128G",
+"model": "AIP15-128G",
+"generation": "iPhone15",
+"release_price": 1250000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 445000,
+"B": 375000,
+"C": 310000,
+"D": 130000
+}
+},
+"AIP15-256G": {
+"petname": "AIP15-256G",
+"name": "아이폰15 256G",
+"model": "AIP15-256G",
+"generation": "iPhone15",
+"release_price": 1400000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 505000,
+"B": 435000,
+"C": 350000,
+"D": 160000
+}
+},
+"AIP15-512G": {
+"petname": "AIP15-512G",
+"name": "아이폰15 512G",
+"model": "AIP15-512G",
+"generation": "iPhone15",
+"release_price": 1700000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 535000,
+"B": 460000,
+"C": 365000,
+"D": 175000
+}
+},
+"AIP15 Plus-128G": {
+"petname": "AIP15 Plus-128G",
+"name": "아이폰15 Plus 128G",
+"model": "AIP15 Plus-128G",
+"generation": "iPhone15",
+"release_price": 1350000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 500000,
+"B": 420000,
+"C": 345000,
+"D": 180000
+}
+},
+"AIP15 Plus-256G": {
+"petname": "AIP15 Plus-256G",
+"name": "아이폰15 Plus 256G",
+"model": "AIP15 Plus-256G",
+"generation": "iPhone15",
+"release_price": 1500000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 560000,
+"B": 465000,
+"C": 395000,
+"D": 220000
+}
+},
+"AIP15 Plus-512G": {
+"petname": "AIP15 Plus-512G",
+"name": "아이폰15 Plus 512G",
+"model": "AIP15 Plus-512G",
+"generation": "iPhone15",
+"release_price": 1800000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 640000,
+"B": 500000,
+"C": 405000,
+"D": 225000
+}
+},
+"AIP15 PRO-128G": {
+"petname": "AIP15 PRO-128G",
+"name": "아이폰15 Pro 128G",
+"model": "AIP15 PRO-128G",
+"generation": "iPhone15",
+"release_price": 1550000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 670000,
+"B": 560000,
+"C": 485000,
+"D": 250000
+}
+},
+"AIP15 PRO-256G": {
+"petname": "AIP15 PRO-256G",
+"name": "아이폰15 Pro 256G",
+"model": "AIP15 PRO-256G",
+"generation": "iPhone15",
+"release_price": 1700000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 700000,
+"B": 580000,
+"C": 525000,
+"D": 285000
+}
+},
+"AIP15 PRO-512G": {
+"petname": "AIP15 PRO-512G",
+"name": "아이폰15 Pro 512G",
+"model": "AIP15 PRO-512G",
+"generation": "iPhone15",
+"release_price": 2000000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 725000,
+"B": 610000,
+"C": 530000,
+"D": 295000
+}
+},
+"AIP15 PRO-1T": {
+"petname": "AIP15 PRO-1T",
+"name": "아이폰15 Pro 1T",
+"model": "AIP15 PRO-1T",
+"generation": "iPhone15",
+"release_price": 2300000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 745000,
+"B": 625000,
+"C": 550000,
+"D": 300000
+}
+},
+"AIP15 PRO MAX-256G": {
+"petname": "AIP15 PRO MAX-256G",
+"name": "아이폰15 Pro Max 256G",
+"model": "AIP15 PRO MAX-256G",
+"generation": "iPhone15",
+"release_price": 1900000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 810000,
+"B": 725000,
+"C": 635000,
+"D": 310000
+}
+},
+"AIP15 PRO MAX-512G": {
+"petname": "AIP15 PRO MAX-512G",
+"name": "아이폰15 Pro Max 512G",
+"model": "AIP15 PRO MAX-512G",
+"generation": "iPhone15",
+"release_price": 2200000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 855000,
+"B": 775000,
+"C": 725000,
+"D": 355000
+}
+},
+"AIP15 PRO MAX-1T": {
+"petname": "AIP15 PRO MAX-1T",
+"name": "아이폰15 Pro Max 1T",
+"model": "AIP15 PRO MAX-1T",
+"generation": "iPhone15",
+"release_price": 2500000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 875000,
+"B": 795000,
+"C": 730000,
+"D": 360000
+}
+},
+"AIP14-128G": {
+"petname": "AIP14-128G",
+"name": "아이폰14 128GB",
+"model": "AIP14-128G",
+"generation": "iPhone14",
+"release_price": 1243000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 290000,
+"B": 260000,
+"C": 215000,
+"D": 100000
+}
+},
+"AIP14-256G": {
+"petname": "AIP14-256G",
+"name": "아이폰14 256GB",
+"model": "AIP14-256G",
+"generation": "iPhone14",
+"release_price": 1397000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 330000,
+"B": 290000,
+"C": 230000,
+"D": 120000
+}
+},
+"AIP14-512G": {
+"petname": "AIP14-512G",
+"name": "아이폰14 512GB",
+"model": "AIP14-512G",
+"generation": "iPhone14",
+"release_price": 1694000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 330000,
+"B": 295000,
+"C": 240000,
+"D": 130000
+}
+},
+"AIP14 PRO MAX-128G": {
+"petname": "AIP14 PRO MAX-128G",
+"name": "아이폰14 Pro Max 128GB",
+"model": "AIP14 PRO MAX-128G",
+"generation": "iPhone14",
+"release_price": 1749000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 615000,
+"B": 560000,
+"C": 420000,
+"D": 205000
+}
+},
+"AIP14 PRO MAX-256G": {
+"petname": "AIP14 PRO MAX-256G",
+"name": "아이폰14 Pro Max 256GB",
+"model": "AIP14 PRO MAX-256G",
+"generation": "iPhone14",
+"release_price": 1892000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 665000,
+"B": 620000,
+"C": 470000,
+"D": 240000
+}
+},
+"AIP14 PRO MAX-512G": {
+"petname": "AIP14 PRO MAX-512G",
+"name": "아이폰14 Pro Max 512GB",
+"model": "AIP14 PRO MAX-512G",
+"generation": "iPhone14",
+"release_price": 2200000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 675000,
+"B": 630000,
+"C": 485000,
+"D": 250000
+}
+},
+"AIP14 PRO MAX-1T": {
+"petname": "AIP14 PRO MAX-1T",
+"name": "아이폰14 Pro Max 1TB",
+"model": "AIP14 PRO MAX-1T",
+"generation": "iPhone14",
+"release_price": 2497000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 685000,
+"B": 650000,
+"C": 490000,
+"D": 270000
+}
+},
+"AIP14 Plus-128G": {
+"petname": "AIP14 Plus-128G",
+"name": "아이폰14 Plus 128GB",
+"model": "AIP14 Plus-128G",
+"generation": "iPhone14",
+"release_price": 1342000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 325000,
+"B": 305000,
+"C": 200000,
+"D": 125000
+}
+},
+"AIP14 Plus-256G": {
+"petname": "AIP14 Plus-256G",
+"name": "아이폰14 Plus 256GB",
+"model": "AIP14 Plus-256G",
+"generation": "iPhone14",
+"release_price": 1496000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 385000,
+"B": 365000,
+"C": 230000,
+"D": 145000
+}
+},
+"AIP14 Plus-512G": {
+"petname": "AIP14 Plus-512G",
+"name": "아이폰14 Plus 512GB",
+"model": "AIP14 Plus-512G",
+"generation": "iPhone14",
+"release_price": 1793000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 390000,
+"B": 370000,
+"C": 235000,
+"D": 150000
+}
+},
+"AIP14 PRO-128G": {
+"petname": "AIP14 PRO-128G",
+"name": "아이폰14 Pro 128GB",
+"model": "AIP14 PRO-128G",
+"generation": "iPhone14",
+"release_price": 1540000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 480000,
+"B": 450000,
+"C": 345000,
+"D": 170000
+}
+},
+"AIP14 PRO-256G": {
+"petname": "AIP14 PRO-256G",
+"name": "아이폰14 Pro 256GB",
+"model": "AIP14 PRO-256G",
+"generation": "iPhone14",
+"release_price": 1694000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 530000,
+"B": 495000,
+"C": 380000,
+"D": 205000
+}
+},
+"AIP14 PRO-512G": {
+"petname": "AIP14 PRO-512G",
+"name": "아이폰14 Pro 512GB",
+"model": "AIP14 PRO-512G",
+"generation": "iPhone14",
+"release_price": 1991000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 530000,
+"B": 510000,
+"C": 400000,
+"D": 220000
+}
+},
+"AIP14 PRO-1T": {
+"petname": "AIP14 PRO-1T",
+"name": "아이폰14 Pro 1TB",
+"model": "AIP14 PRO-1T",
+"generation": "iPhone14",
+"release_price": 2299000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 565000,
+"B": 545000,
+"C": 485000,
+"D": 280000
+}
+},
+"AIP13-128G": {
+"petname": "AIP13-128G",
+"name": "아이폰13 128G",
+"model": "AIP13-128G",
+"generation": "iPhone13",
+"release_price": 1078000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 225000,
+"B": 215000,
+"C": 180000,
+"D": 75000
+}
+},
+"AIP13-256G": {
+"petname": "AIP13-256G",
+"name": "아이폰13 256G",
+"model": "AIP13-256G",
+"generation": "iPhone13",
+"release_price": 1221000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 265000,
+"B": 230000,
+"C": 205000,
+"D": 85000
+}
+},
+"AIP13-512G": {
+"petname": "AIP13-512G",
+"name": "아이폰13 512G",
+"model": "AIP13-512G",
+"generation": "iPhone13",
+"release_price": 1485000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 265000,
+"B": 230000,
+"C": 205000,
+"D": 85000
+}
+},
+"AIP13 PRO MAX-128G": {
+"petname": "AIP13 PRO MAX-128G",
+"name": "아이폰13 PRO MAX 128G",
+"model": "AIP13 PRO MAX-128G",
+"generation": "iPhone13",
+"release_price": 1474000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 440000,
+"B": 370000,
+"C": 310000,
+"D": 90000
+}
+},
+"AIP13 PRO MAX-256G": {
+"petname": "AIP13 PRO MAX-256G",
+"name": "아이폰13 PRO MAX 256G",
+"model": "AIP13 PRO MAX-256G",
+"generation": "iPhone13",
+"release_price": 1606000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 475000,
+"B": 400000,
+"C": 340000,
+"D": 125000
+}
+},
+"AIP13 PRO MAX-512G": {
+"petname": "AIP13 PRO MAX-512G",
+"name": "아이폰13 PRO MAX 512G",
+"model": "AIP13 PRO MAX-512G",
+"generation": "iPhone13",
+"release_price": 1870000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 480000,
+"B": 405000,
+"C": 350000,
+"D": 130000
+}
+},
+"AIP13 PRO MAX-1T": {
+"petname": "AIP13 PRO MAX-1T",
+"name": "아이폰13 PRO MAX 1T",
+"model": "AIP13 PRO MAX-1T",
+"generation": "iPhone13",
+"release_price": 2145000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 490000,
+"B": 410000,
+"C": 360000,
+"D": 140000
+}
+},
+"AIP13 MINI-128G": {
+"petname": "AIP13 MINI-128G",
+"name": "아이폰13 MINI 128G",
+"model": "AIP13 MINI-128G",
+"generation": "iPhone13",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 170000,
+"B": 150000,
+"C": 130000,
+"D": 60000
+}
+},
+"AIP13 MINI-256G": {
+"petname": "AIP13 MINI-256G",
+"name": "아이폰13 MINI 256G",
+"model": "AIP13 MINI-256G",
+"generation": "iPhone13",
+"release_price": 1078000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 215000,
+"B": 180000,
+"C": 140000,
+"D": 60000
+}
+},
+"AIP13 MINI-512G": {
+"petname": "AIP13 MINI-512G",
+"name": "아이폰13 MINI 512G",
+"model": "AIP13 MINI-512G",
+"generation": "iPhone13",
+"release_price": 1355000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 215000,
+"B": 180000,
+"C": 140000,
+"D": 65000
+}
+},
+"AIP13 PRO-128G": {
+"petname": "AIP13 PRO-128G",
+"name": "아이폰13 PRO 128G",
+"model": "AIP13 PRO-128G",
+"generation": "iPhone13",
+"release_price": 1342000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 310000,
+"B": 300000,
+"C": 255000,
+"D": 130000
+}
+},
+"AIP13 PRO-256G": {
+"petname": "AIP13 PRO-256G",
+"name": "아이폰13 PRO 256G",
+"model": "AIP13 PRO-256G",
+"generation": "iPhone13",
+"release_price": 1474000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 365000,
+"B": 350000,
+"C": 280000,
+"D": 160000
+}
+},
+"AIP13 PRO-512G": {
+"petname": "AIP13 PRO-512G",
+"name": "아이폰13 PRO 512G",
+"model": "AIP13 PRO-512G",
+"generation": "iPhone13",
+"release_price": 1738000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 365000,
+"B": 360000,
+"C": 285000,
+"D": 155000
+}
+},
+"AIP13 PRO-1T": {
+"petname": "AIP13 PRO-1T",
+"name": "아이폰13 PRO 1T",
+"model": "AIP13 PRO-1T",
+"generation": "iPhone13",
+"release_price": 1991000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 375000,
+"B": 365000,
+"C": 280000,
+"D": 160000
+}
+},
+"AIP12-64G": {
+"petname": "AIP12-64G",
+"name": "아이폰12 64G",
+"model": "AIP12-64G",
+"generation": "iPhone12",
+"release_price": 1078000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 110000,
+"B": 95000,
+"C": 85000,
+"D": 40000
+}
+},
+"AIP12-128G": {
+"petname": "AIP12-128G",
+"name": "아이폰12 128G",
+"model": "AIP12-128G",
+"generation": "iPhone12",
+"release_price": 1155000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 125000,
+"B": 120000,
+"C": 95000,
+"D": 55000
+}
+},
+"AIP12-256G": {
+"petname": "AIP12-256G",
+"name": "아이폰12 256G",
+"model": "AIP12-256G",
+"generation": "iPhone12",
+"release_price": 1287000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 125000,
+"B": 120000,
+"C": 95000,
+"D": 55000
+}
+},
+"AIP12 MINI-64G": {
+"petname": "AIP12 MINI-64G",
+"name": "아이폰12 MINI 64G",
+"model": "AIP12 MINI-64G",
+"generation": "iPhone12",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 80000,
+"B": 75000,
+"C": 55000,
+"D": 30000
+}
+},
+"AIP12 MINI-128G": {
+"petname": "AIP12 MINI-128G",
+"name": "아이폰12 MINI 128G",
+"model": "AIP12 MINI-128G",
+"generation": "iPhone12",
+"release_price": 1012000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 100000,
+"B": 95000,
+"C": 60000,
+"D": 25000
+}
+},
+"AIP12 MINI-256G": {
+"petname": "AIP12 MINI-256G",
+"name": "아이폰12 MINI 256G",
+"model": "AIP12 MINI-256G",
+"generation": "iPhone12",
+"release_price": 1155000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 105000,
+"B": 95000,
+"C": 60000,
+"D": 25000
+}
+},
+"AIP12 PRO MAX-128G": {
+"petname": "AIP12 PRO MAX-128G",
+"name": "아이폰12 PRO MAX 128G",
+"model": "AIP12 PRO MAX-128G",
+"generation": "iPhone12",
+"release_price": 1474000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 250000,
+"B": 210000,
+"C": 160000,
+"D": 85000
+}
+},
+"AIP12 PRO MAX-256G": {
+"petname": "AIP12 PRO MAX-256G",
+"name": "아이폰12 PRO MAX 256G",
+"model": "AIP12 PRO MAX-256G",
+"generation": "iPhone12",
+"release_price": 1606000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 270000,
+"B": 240000,
+"C": 175000,
+"D": 95000
+}
+},
+"AIP12 PRO MAX-512G": {
+"petname": "AIP12 PRO MAX-512G",
+"name": "아이폰12 PRO MAX 512G",
+"model": "AIP12 PRO MAX-512G",
+"generation": "iPhone12",
+"release_price": 1870000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 270000,
+"B": 240000,
+"C": 175000,
+"D": 95000
+}
+},
+"AIP12 PRO-128G": {
+"petname": "AIP12 PRO-128G",
+"name": "아이폰12 PRO 128G",
+"model": "AIP12 PRO-128G",
+"generation": "iPhone12",
+"release_price": 1342000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 185000,
+"B": 155000,
+"C": 140000,
+"D": 75000
+}
+},
+"AIP12 PRO-256G": {
+"petname": "AIP12 PRO-256G",
+"name": "아이폰12 PRO 256G",
+"model": "AIP12 PRO-256G",
+"generation": "iPhone12",
+"release_price": 1474000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 215000,
+"B": 180000,
+"C": 160000,
+"D": 95000
+}
+},
+"AIP12 PRO-512G": {
+"petname": "AIP12 PRO-512G",
+"name": "아이폰12 PRO 512G",
+"model": "AIP12 PRO-512G",
+"generation": "iPhone12",
+"release_price": 1738000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 220000,
+"B": 180000,
+"C": 160000,
+"D": 95000
+}
+},
+"AIP11-64G": {
+"petname": "AIP11-64G",
+"name": "아이폰11 64G",
+"model": "AIP11-64G",
+"generation": "iPhone 11",
+"release_price": 990000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 110000,
+"B": 90000,
+"C": 85000,
+"D": 65000
+}
+},
+"AIP11-128G": {
+"petname": "AIP11-128G",
+"name": "아이폰11 128G",
+"model": "AIP11-128G",
+"generation": "iPhone 11",
+"release_price": 1056000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 105000,
+"B": 90000,
+"C": 80000,
+"D": 80000
+}
+},
+"AIP11-256G": {
+"petname": "AIP11-256G",
+"name": "아이폰11 256G",
+"model": "AIP11-256G",
+"generation": "iPhone 11",
+"release_price": 1188000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 125000,
+"B": 100000,
+"C": 95000,
+"D": 85000
+}
+},
+"AIP11 PRO-64G": {
+"petname": "AIP11 PRO-64G",
+"name": "아이폰11 PRO 64G",
+"model": "AIP11 PRO-64G",
+"generation": "iPhone 11",
+"release_price": 1375000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 130000,
+"B": 115000,
+"C": 100000,
+"D": 70000
+}
+},
+"AIP11 PRO-256G": {
+"petname": "AIP11 PRO-256G",
+"name": "아이폰11 PRO 256G",
+"model": "AIP11 PRO-256G",
+"generation": "iPhone 11",
+"release_price": 1584000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 140000,
+"B": 120000,
+"C": 110000,
+"D": 80000
+}
+},
+"AIP11 PRO-512G": {
+"petname": "AIP11 PRO-512G",
+"name": "아이폰11 PRO 512G",
+"model": "AIP11 PRO-512G",
+"generation": "iPhone 11",
+"release_price": 1837000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 150000,
+"B": 130000,
+"C": 110000,
+"D": 80000
+}
+},
+"AIP11 PRO MAX-64G": {
+"petname": "AIP11 PRO MAX-64G",
+"name": "아이폰11 PRO MAX 64G",
+"model": "AIP11 PRO MAX-64G",
+"generation": "iPhone 11",
+"release_price": 1529000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 155000,
+"B": 140000,
+"C": 130000,
+"D": 85000
+}
+},
+"AIP11 PRO MAX-256G": {
+"petname": "AIP11 PRO MAX-256G",
+"name": "아이폰11 PRO MAX 256G",
+"model": "AIP11 PRO MAX-256G",
+"generation": "iPhone 11",
+"release_price": 1738000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 170000,
+"B": 150000,
+"C": 140000,
+"D": 85000
+}
+},
+"AIP11 PRO MAX-512G": {
+"petname": "AIP11 PRO MAX-512G",
+"name": "아이폰11 PRO MAX 512G",
+"model": "AIP11 PRO MAX-512G",
+"generation": "iPhone 11",
+"release_price": 1991000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 180000,
+"B": 170000,
+"C": 145000,
+"D": 95000
+}
+},
+"AIPXS MAX-64G": {
+"petname": "AIPXS MAX-64G",
+"name": "아이폰XS MAX 64G",
+"model": "AIPXS MAX-64G",
+"generation": "iPhone X",
+"release_price": 1518000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 115000,
+"B": 105000,
+"C": 85000,
+"D": 65000
+}
+},
+"AIPXS MAX-256G": {
+"petname": "AIPXS MAX-256G",
+"name": "아이폰XS MAX 256G",
+"model": "AIPXS MAX-256G",
+"generation": "iPhone X",
+"release_price": 1716000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 110000,
+"B": 105000,
+"C": 95000,
+"D": 80000
+}
+},
+"AIPXS MAX-512G": {
+"petname": "AIPXS MAX-512G",
+"name": "아이폰XS MAX 512G",
+"model": "AIPXS MAX-512G",
+"generation": "iPhone X",
+"release_price": 1969000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 120000,
+"B": 115000,
+"C": 100000,
+"D": 75000
+}
+},
+"AIPXR-64G": {
+"petname": "AIPXR-64G",
+"name": "아이폰XR 64G",
+"model": "AIPXR-64G",
+"generation": "iPhone X",
+"release_price": 990000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 80000,
+"B": 75000,
+"C": 65000,
+"D": 60000
+}
+},
+"AIPXR-128G": {
+"petname": "AIPXR-128G",
+"name": "아이폰XR 128G",
+"model": "AIPXR-128G",
+"generation": "iPhone X",
+"release_price": 1056000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 85000,
+"B": 80000,
+"C": 70000,
+"D": 65000
+}
+},
+"AIPXR-256G": {
+"petname": "AIPXR-256G",
+"name": "아이폰XR 256G",
+"model": "AIPXR-256G",
+"generation": "iPhone X",
+"release_price": 1188000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 100000,
+"B": 95000,
+"C": 80000,
+"D": 70000
+}
+},
+"AIPXS-64G": {
+"petname": "AIPXS-64G",
+"name": "아이폰XS 64G",
+"model": "AIPXS-64G",
+"generation": "iPhone X",
+"release_price": 1364000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 85000,
+"B": 75000,
+"C": 70000,
+"D": 45000
+}
+},
+"AIPXS-256G": {
+"petname": "AIPXS-256G",
+"name": "아이폰XS 256G",
+"model": "AIPXS-256G",
+"generation": "iPhone X",
+"release_price": 1562000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 95000,
+"B": 90000,
+"C": 75000,
+"D": 45000
+}
+},
+"AIPXS-512G": {
+"petname": "AIPXS-512G",
+"name": "아이폰XS 512G",
+"model": "AIPXS-512G",
+"generation": "iPhone X",
+"release_price": 1815000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 95000,
+"B": 90000,
+"C": 85000,
+"D": 60000
+}
+},
+"AIPX-64G": {
+"petname": "AIPX-64G",
+"name": "아이폰X 64G",
+"model": "AIPX-64G",
+"generation": "iPhone X",
+"release_price": 1360700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 60000,
+"B": 55000,
+"C": 40000,
+"D": 20000
+}
+},
+"AIPX-256G": {
+"petname": "AIPX-256G",
+"name": "아이폰X 256G",
+"model": "AIPX-256G",
+"generation": "iPhone X",
+"release_price": 1557600.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 65000,
+"B": 60000,
+"C": 50000,
+"D": 20000
+}
+},
+"AIP8-64G": {
+"petname": "AIP8-64G",
+"name": "아이폰8 64G",
+"model": "AIP8-64G",
+"generation": "iPhone 8",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 85000,
+"B": 51000,
+"C": 43000,
+"D": 21000
+}
+},
+"AIP8-128G": {
+"petname": "AIP8-128G",
+"name": "아이폰8 128G",
+"model": "AIP8-128G",
+"generation": "iPhone 8",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 80000,
+"B": 50000,
+"C": 40000,
+"D": 20000
+}
+},
+"AIP8-256G": {
+"petname": "AIP8-256G",
+"name": "아이폰8 256G",
+"model": "AIP8-256G",
+"generation": "iPhone 8",
+"release_price": 1142900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 95000,
+"B": 58000,
+"C": 50000,
+"D": 21000
+}
+},
+"AIP8Plus-64G": {
+"petname": "AIP8Plus-64G",
+"name": "아이폰8Plus 64G",
+"model": "AIP8Plus-64G",
+"generation": "iPhone 8",
+"release_price": 1076900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 105000,
+"B": 60000,
+"C": 53000,
+"D": 39000
+}
+},
+"AIP8Plus-128G": {
+"petname": "AIP8Plus-128G",
+"name": "아이폰8Plus 128G",
+"model": "AIP8Plus-128G",
+"generation": "iPhone 8",
+"release_price": 1076900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 114000,
+"B": 77000,
+"C": 71000,
+"D": 40000
+}
+},
+"AIP8Plus-256G": {
+"petname": "AIP8Plus-256G",
+"name": "아이폰8Plus 256G",
+"model": "AIP8Plus-256G",
+"generation": "iPhone 8",
+"release_price": 1283700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 114000,
+"B": 77000,
+"C": 71000,
+"D": 40000
+}
+},
+"AIP7-32G": {
+"petname": "AIP7-32G",
+"name": "아이폰7 32G",
+"model": "AIP7-32G",
+"generation": "iPhone 7",
+"release_price": 920000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 56000,
+"B": 21000,
+"C": 17000,
+"D": 11000
+}
+},
+"AIP7-128G": {
+"petname": "AIP7-128G",
+"name": "아이폰7 128G",
+"model": "AIP7-128G",
+"generation": "iPhone 7",
+"release_price": 1060000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 65000,
+"B": 33000,
+"C": 25000,
+"D": 12000
+}
+},
+"AIP7-256G": {
+"petname": "AIP7-256G",
+"name": "아이폰7 256G",
+"model": "AIP7-256G",
+"generation": "iPhone 7",
+"release_price": 1200000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 65000,
+"B": 33000,
+"C": 25000,
+"D": 12000
+}
+},
+"AIP7Plus-32G": {
+"petname": "AIP7Plus-32G",
+"name": "아이폰7Plus 32G",
+"model": "AIP7Plus-32G",
+"generation": "iPhone 7",
+"release_price": 1090000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 75000,
+"B": 34000,
+"C": 28000,
+"D": 18000
+}
+},
+"AIP7Plus-128G": {
+"petname": "AIP7Plus-128G",
+"name": "아이폰7Plus 128G",
+"model": "AIP7Plus-128G",
+"generation": "iPhone 7",
+"release_price": 1230000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 89000,
+"B": 45000,
+"C": 38000,
+"D": 18000
+}
+},
+"AIP7Plus-256G": {
+"petname": "AIP7Plus-256G",
+"name": "아이폰7Plus 256G",
+"model": "AIP7Plus-256G",
+"generation": "iPhone 7",
+"release_price": 1370000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 89000,
+"B": 45000,
+"C": 38000,
+"D": 18000
+}
+},
+"AIP6SPlus-16G": {
+"petname": "AIP6SPlus-16G",
+"name": "아이폰6SPlus 16G",
+"model": "AIP6SPlus-16G",
+"generation": "iPhone 6",
+"release_price": 1060000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 49000,
+"B": 16000,
+"C": 8000,
+"D": 6000
+}
+},
+"AIP6SPlus-32G": {
+"petname": "AIP6SPlus-32G",
+"name": "아이폰6SPlus 32G",
+"model": "AIP6SPlus-32G",
+"generation": "iPhone 6",
+"release_price": 1065900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 49000,
+"B": 16000,
+"C": 8000,
+"D": 6000
+}
+},
+"AIP6SPlus-64G": {
+"petname": "AIP6SPlus-64G",
+"name": "아이폰6SPlus 64G",
+"model": "AIP6SPlus-64G",
+"generation": "iPhone 6",
+"release_price": 1200000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 52000,
+"B": 24000,
+"C": 17000,
+"D": 6000
+}
+},
+"AIP6SPlus-128G": {
+"petname": "AIP6SPlus-128G",
+"name": "아이폰6SPlus 128G",
+"model": "AIP6SPlus-128G",
+"generation": "iPhone 6",
+"release_price": 1340000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 52000,
+"B": 24000,
+"C": 17000,
+"D": 6000
+}
+},
+"AIP6S-16G": {
+"petname": "AIP6S-16G",
+"name": "아이폰6S 16G",
+"model": "AIP6S-16G",
+"generation": "iPhone 6",
+"release_price": 920000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 47000,
+"B": 7000,
+"C": 5000,
+"D": 5000
+}
+},
+"AIP6S-32G": {
+"petname": "AIP6S-32G",
+"name": "아이폰6S 32G",
+"model": "AIP6S-32G",
+"generation": "iPhone 6",
+"release_price": 935000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 47000,
+"B": 7000,
+"C": 5000,
+"D": 5000
+}
+},
+"AIP6S-64G": {
+"petname": "AIP6S-64G",
+"name": "아이폰6S 64G",
+"model": "AIP6S-64G",
+"generation": "iPhone 6",
+"release_price": 1060000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 47000,
+"B": 14000,
+"C": 8000,
+"D": 5000
+}
+},
+"AIP6S-128G": {
+"petname": "AIP6S-128G",
+"name": "아이폰6S 128G",
+"model": "AIP6S-128G",
+"generation": "iPhone 6",
+"release_price": 1200000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 47000,
+"B": 14000,
+"C": 8000,
+"D": 5000
+}
+},
+"AIP6-16G": {
+"petname": "AIP6-16G",
+"name": "아이폰6 16G",
+"model": "AIP6-16G",
+"generation": "iPhone 6",
+"release_price": 789800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 19000,
+"B": 7000,
+"C": 5000,
+"D": 3000
+}
+},
+"AIP6-32G": {
+"petname": "AIP6-32G",
+"name": "아이폰6 32G",
+"model": "AIP6-32G",
+"generation": "iPhone 6",
+"release_price": 789800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 19000,
+"B": 7000,
+"C": 5000,
+"D": 3000
+}
+},
+"AIP6-64G": {
+"petname": "AIP6-64G",
+"name": "아이폰6 64G",
+"model": "AIP6-64G",
+"generation": "iPhone 6",
+"release_price": 924000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 21000,
+"B": 9000,
+"C": 7000,
+"D": 3000
+}
+},
+"AIP6-128G": {
+"petname": "AIP6-128G",
+"name": "아이폰6 128G",
+"model": "AIP6-128G",
+"generation": "iPhone 6",
+"release_price": 1056000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 21000,
+"B": 9000,
+"C": 7000,
+"D": 3000
+}
+},
+"AIP6Plus-16G": {
+"petname": "AIP6Plus-16G",
+"name": "아이폰6Plus 16G",
+"model": "AIP6Plus-16G",
+"generation": "iPhone 6",
+"release_price": 899800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 23000,
+"B": 10000,
+"C": 8000,
+"D": 5000
+}
+},
+"AIP6Plus-32G": {
+"petname": "AIP6Plus-32G",
+"name": "아이폰6Plus 32G",
+"model": "AIP6Plus-32G",
+"generation": "iPhone 6",
+"release_price": 899800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 35000,
+"B": 20000,
+"C": 10000,
+"D": 7000
+}
+},
+"AIP6Plus-64G": {
+"petname": "AIP6Plus-64G",
+"name": "아이폰6Plus 64G",
+"model": "AIP6Plus-64G",
+"generation": "iPhone 6",
+"release_price": 1056000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 24000,
+"B": 16000,
+"C": 11000,
+"D": 5000
+}
+},
+"AIP6Plus-128G": {
+"petname": "AIP6Plus-128G",
+"name": "아이폰6Plus 128G",
+"model": "AIP6Plus-128G",
+"generation": "iPhone 6",
+"release_price": 1188000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 40000,
+"B": 35000,
+"C": 10000,
+"D": 7000
+}
+},
+"AIP5C-16G": {
+"petname": "AIP5C-16G",
+"name": "아이폰5C 16G",
+"model": "AIP5C-16G",
+"generation": "iPhone5",
+"release_price": 750000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"AIP5C-32G": {
+"petname": "AIP5C-32G",
+"name": "아이폰5C 32G",
+"model": "AIP5C-32G",
+"generation": "iPhone5",
+"release_price": 880000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"AIP5S-16G": {
+"petname": "AIP5S-16G",
+"name": "아이폰5S 16G",
+"model": "AIP5S-16G",
+"generation": "iPhone5",
+"release_price": 880000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 6000,
+"B": 5000,
+"C": 5000,
+"D": 3000
+}
+},
+"AIP5S-32G": {
+"petname": "AIP5S-32G",
+"name": "아이폰5S 32G",
+"model": "AIP5S-32G",
+"generation": "iPhone5",
+"release_price": 1010000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 6000,
+"B": 5000,
+"C": 5000,
+"D": 3000
+}
+},
+"AIP5S-64G": {
+"petname": "AIP5S-64G",
+"name": "아이폰5S 64G",
+"model": "AIP5S-64G",
+"generation": "iPhone5",
+"release_price": 1140000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"AIP5-16G": {
+"petname": "AIP5-16G",
+"name": "아이폰5 16G",
+"model": "AIP5-16G",
+"generation": "iPhone5",
+"release_price": 814000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP5-32G": {
+"petname": "AIP5-32G",
+"name": "아이폰5 32G",
+"model": "AIP5-32G",
+"generation": "iPhone5",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP4S-08G": {
+"petname": "AIP4S-08G",
+"name": "아이폰4S 8G",
+"model": "AIP4S-08G",
+"generation": "iPhone4",
+"release_price": 748000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP4S-16G": {
+"petname": "AIP4S-16G",
+"name": "아이폰4S 16G",
+"model": "AIP4S-16G",
+"generation": "iPhone4",
+"release_price": 814000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP4S-32G": {
+"petname": "AIP4S-32G",
+"name": "아이폰4S 32G",
+"model": "AIP4S-32G",
+"generation": "iPhone4",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP4S-64G": {
+"petname": "AIP4S-64G",
+"name": "아이폰4S 64G",
+"model": "AIP4S-64G",
+"generation": "iPhone4",
+"release_price": 1078000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP4-08G": {
+"petname": "AIP4-08G",
+"name": "아이폰4 8G",
+"model": "AIP4-08G",
+"generation": "iPhone4",
+"release_price": 616000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP4-16G": {
+"petname": "AIP4-16G",
+"name": "아이폰4 16G",
+"model": "AIP4-16G",
+"generation": "iPhone4",
+"release_price": 825000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP4-32G": {
+"petname": "AIP4-32G",
+"name": "아이폰4 32G",
+"model": "AIP4-32G",
+"generation": "iPhone4",
+"release_price": 957000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP3-08G": {
+"petname": "AIP3-08G",
+"name": "아이폰3GS 8G",
+"model": "AIP3-08G",
+"generation": "iPhone3",
+"release_price": 616000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP3-16G": {
+"petname": "AIP3-16G",
+"name": "아이폰3GS 16G",
+"model": "AIP3-16G",
+"generation": "iPhone3",
+"release_price": 682000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIP3-32G": {
+"petname": "AIP3-32G",
+"name": "아이폰3GS 32G",
+"model": "AIP3-32G",
+"generation": "iPhone3",
+"release_price": 748000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"AIPSE-16G": {
+"petname": "AIPSE-16G",
+"name": "아이폰SE 16G",
+"model": "AIPSE-16G",
+"generation": "iPhone SE",
+"release_price": 590000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 30000,
+"B": 15000,
+"C": 10000,
+"D": 5000
+}
+},
+"AIPSE-32G": {
+"petname": "AIPSE-32G",
+"name": "아이폰SE 32G",
+"model": "AIPSE-32G",
+"generation": "iPhone SE",
+"release_price": 590000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 30000,
+"B": 15000,
+"C": 10000,
+"D": 5000
+}
+},
+"AIPSE-64G": {
+"petname": "AIPSE-64G",
+"name": "아이폰SE 64G",
+"model": "AIPSE-64G",
+"generation": "iPhone SE",
+"release_price": 730000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 35000,
+"B": 25000,
+"C": 10000,
+"D": 5000
+}
+},
+"AIPSE-128G": {
+"petname": "AIPSE-128G",
+"name": "아이폰SE 128G",
+"model": "AIPSE-128G",
+"generation": "iPhone SE",
+"release_price": 730000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 35000,
+"B": 25000,
+"C": 10000,
+"D": 5000
+}
+},
+"AIPSE (2020)-64G": {
+"petname": "AIPSE (2020)-64G",
+"name": "아이폰SE2 64G",
+"model": "AIPSE (2020)-64G",
+"generation": "iPhone SE2",
+"release_price": 539000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 75000,
+"B": 65000,
+"C": 60000,
+"D": 55000
+}
+},
+"AIPSE (2020)-128G": {
+"petname": "AIPSE (2020)-128G",
+"name": "아이폰SE2 128G",
+"model": "AIPSE (2020)-128G",
+"generation": "iPhone SE2",
+"release_price": 605000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 90000,
+"B": 80000,
+"C": 75000,
+"D": 65000
+}
+},
+"AIPSE (2020)-256G": {
+"petname": "AIPSE (2020)-256G",
+"name": "아이폰SE2 256G",
+"model": "AIPSE (2020)-256G",
+"generation": "iPhone SE2",
+"release_price": 748000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 90000,
+"B": 75000,
+"C": 70000,
+"D": 65000
+}
+},
+"AIPSE3-64G": {
+"petname": "AIPSE3-64G",
+"name": "아이폰SE3 64G",
+"model": "AIPSE3-64G",
+"generation": "iPhone SE3",
+"release_price": 589600.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 65000,
+"B": 45000,
+"C": 35000,
+"D": 30000
+}
+},
+"AIPSE3-128G": {
+"petname": "AIPSE3-128G",
+"name": "아이폰SE3 128G",
+"model": "AIPSE3-128G",
+"generation": "iPhone SE3",
+"release_price": 660000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 110000,
+"B": 55000,
+"C": 45000,
+"D": 40000
+}
+},
+"AIPSE3-256G": {
+"petname": "AIPSE3-256G",
+"name": "아이폰SE3 256G",
+"model": "AIPSE3-256G",
+"generation": "iPhone SE3",
+"release_price": 799700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 150000,
+"B": 80000,
+"C": 50000,
+"D": 45000
+}
+},
+"SM-S942-256G": {
+"petname": "SM-S942-256G",
+"name": "갤럭시 S26 256G",
+"model": "SM-S942-256G",
+"generation": "갤럭시 S",
+"release_price": 1254000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 635000,
+"B": 565000,
+"C": 485000,
+"D": 305000
+}
+},
+"SM-S942-512G": {
+"petname": "SM-S942-512G",
+"name": "갤럭시 S26 512G",
+"model": "SM-S942-512G",
+"generation": "갤럭시 S",
+"release_price": 1507000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 640000,
+"B": 570000,
+"C": 485000,
+"D": 305000
+}
+},
+"SM-S947-256G": {
+"petname": "SM-S947-256G",
+"name": "갤럭시 S26 플러스 256G",
+"model": "SM-S947-256G",
+"generation": "갤럭시 S",
+"release_price": 1452000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 735000,
+"B": 640000,
+"C": 545000,
+"D": 310000
+}
+},
+"SM-S947-512G": {
+"petname": "SM-S947-512G",
+"name": "갤럭시 S26 플러스 512G",
+"model": "SM-S947-512G",
+"generation": "갤럭시 S",
+"release_price": 1705000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 740000,
+"B": 640000,
+"C": 545000,
+"D": 310000
+}
+},
+"SM-S948-256G": {
+"petname": "SM-S948-256G",
+"name": "갤럭시 S26 울트라 256G",
+"model": "SM-S948-256G",
+"generation": "갤럭시 S",
+"release_price": 1797400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 915000,
+"B": 830000,
+"C": 750000,
+"D": 310000
+}
+},
+"SM-S948-512G": {
+"petname": "SM-S948-512G",
+"name": "갤럭시 S26 울트라 512G",
+"model": "SM-S948-512G",
+"generation": "갤럭시 S",
+"release_price": 2050400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 920000,
+"B": 835000,
+"C": 760000,
+"D": 485000
+}
+},
+"SM-S948-1T": {
+"petname": "SM-S948-1T",
+"name": "갤럭시 S26 울트라 1T",
+"model": "SM-S948-1T",
+"generation": "갤럭시 S",
+"release_price": 2545400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 935000,
+"B": 845000,
+"C": 760000,
+"D": 485000
+}
+},
+"SM-S731": {
+"petname": "SM-S731",
+"name": "갤럭시 S25 FE",
+"model": "SM-S731",
+"generation": "갤럭시 S",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 350000,
+"B": 305000,
+"C": 260000,
+"D": 50000
+}
+},
+"SM-S937-256G": {
+"petname": "SM-S937-256G",
+"name": "갤럭시 S25 엣지 256G",
+"model": "SM-S937-256G",
+"generation": "갤럭시 S",
+"release_price": 1496000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 480000,
+"B": 430000,
+"C": 275000,
+"D": 210000
+}
+},
+"SM-S937-512G": {
+"petname": "SM-S937-512G",
+"name": "갤럭시 S25 엣지 512G",
+"model": "SM-S937-512G",
+"generation": "갤럭시 S",
+"release_price": 1639000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 490000,
+"B": 435000,
+"C": 275000,
+"D": 210000
+}
+},
+"SM-S931-256G": {
+"petname": "SM-S931-256G",
+"name": "갤럭시 S25 256G",
+"model": "SM-S931-256G",
+"generation": "갤럭시 S",
+"release_price": 1155000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 420000,
+"B": 365000,
+"C": 220000,
+"D": 155000
+}
+},
+"SM-S931-512G": {
+"petname": "SM-S931-512G",
+"name": "갤럭시 S25 512G",
+"model": "SM-S931-512G",
+"generation": "갤럭시 S",
+"release_price": 1298000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 420000,
+"B": 365000,
+"C": 230000,
+"D": 160000
+}
+},
+"SM-S936-256G": {
+"petname": "SM-S936-256G",
+"name": "갤럭시 S25 플러스 256G",
+"model": "SM-S936-256G",
+"generation": "갤럭시 S",
+"release_price": 1353000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 440000,
+"B": 380000,
+"C": 225000,
+"D": 160000
+}
+},
+"SM-S936-512G": {
+"petname": "SM-S936-512G",
+"name": "갤럭시 S25 플러스 512G",
+"model": "SM-S936-512G",
+"generation": "갤럭시 S",
+"release_price": 1496000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 440000,
+"B": 380000,
+"C": 230000,
+"D": 165000
+}
+},
+"SM-S938-256G": {
+"petname": "SM-S938-256G",
+"name": "갤럭시 S25 울트라 256G",
+"model": "SM-S938-256G",
+"generation": "갤럭시 S",
+"release_price": 1698400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 685000,
+"B": 610000,
+"C": 480000,
+"D": 345000
+}
+},
+"SM-S938-512G": {
+"petname": "SM-S938-512G",
+"name": "갤럭시 S25 울트라 512G",
+"model": "SM-S938-512G",
+"generation": "갤럭시 S",
+"release_price": 1841400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 685000,
+"B": 610000,
+"C": 485000,
+"D": 350000
+}
+},
+"SM-S938-1T": {
+"petname": "SM-S938-1T",
+"name": "갤럭시 S25 울트라 1T",
+"model": "SM-S938-1T",
+"generation": "갤럭시 S",
+"release_price": 2127400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 700000,
+"B": 615000,
+"C": 485000,
+"D": 355000
+}
+},
+"SM-S721": {
+"petname": "SM-S721",
+"name": "갤럭시 S24 FE",
+"model": "SM-S721",
+"generation": "갤럭시 S",
+"release_price": 946000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 250000,
+"B": 220000,
+"C": 155000,
+"D": 80000
+}
+},
+"SM-S921-256G": {
+"petname": "SM-S921-256G",
+"name": "갤럭시 S24 256G",
+"model": "SM-S921-256G",
+"generation": "갤럭시 S",
+"release_price": 1155000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 340000,
+"B": 280000,
+"C": 185000,
+"D": 115000
+}
+},
+"SM-S921-512G": {
+"petname": "SM-S921-512G",
+"name": "갤럭시 S24 512G",
+"model": "SM-S921-512G",
+"generation": "갤럭시 S",
+"release_price": 1298000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 340000,
+"B": 280000,
+"C": 185000,
+"D": 120000
+}
+},
+"SM-S926-256G": {
+"petname": "SM-S926-256G",
+"name": "갤럭시 S24 플러스 256G",
+"model": "SM-S926-256G",
+"generation": "갤럭시 S",
+"release_price": 1353000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 370000,
+"B": 290000,
+"C": 235000,
+"D": 140000
+}
+},
+"SM-S926-512G": {
+"petname": "SM-S926-512G",
+"name": "갤럭시 S24 플러스 512G",
+"model": "SM-S926-512G",
+"generation": "갤럭시 S",
+"release_price": 1496000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 370000,
+"B": 290000,
+"C": 235000,
+"D": 140000
+}
+},
+"SM-S928-256G": {
+"petname": "SM-S928-256G",
+"name": "갤럭시 S24 울트라 256G",
+"model": "SM-S928-256G",
+"generation": "갤럭시 S",
+"release_price": 1698400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 565000,
+"B": 510000,
+"C": 420000,
+"D": 245000
+}
+},
+"SM-S928-512G": {
+"petname": "SM-S928-512G",
+"name": "갤럭시 S24 울트라 512G",
+"model": "SM-S928-512G",
+"generation": "갤럭시 S",
+"release_price": 1841400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 565000,
+"B": 510000,
+"C": 430000,
+"D": 255000
+}
+},
+"SM-S928-1T": {
+"petname": "SM-S928-1T",
+"name": "갤럭시 S24 울트라 1T",
+"model": "SM-S928-1T",
+"generation": "갤럭시 S",
+"release_price": 2127400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 575000,
+"B": 515000,
+"C": 430000,
+"D": 255000
+}
+},
+"SM-S711-256G": {
+"petname": "SM-S711-256G",
+"name": "갤럭시 S23 FE 256G",
+"model": "SM-S711-256G",
+"generation": "갤럭시 S",
+"release_price": 847000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 200000,
+"B": 160000,
+"C": 100000,
+"D": 60000
+}
+},
+"SM-S916-256G": {
+"petname": "SM-S916-256G",
+"name": "갤럭시 S23+ 256G",
+"model": "SM-S916-256G",
+"generation": "갤럭시 S",
+"release_price": 1353000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 275000,
+"B": 235000,
+"C": 145000,
+"D": 95000
+}
+},
+"SM-S916-512G": {
+"petname": "SM-S916-512G",
+"name": "갤럭시 S23+ 512G",
+"model": "SM-S916-512G",
+"generation": "갤럭시 S",
+"release_price": 1474000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 275000,
+"B": 235000,
+"C": 145000,
+"D": 95000
+}
+},
+"SM-S918-256G": {
+"petname": "SM-S918-256G",
+"name": "갤럭시 S23 울트라 256G",
+"model": "SM-S918-256G",
+"generation": "갤럭시 S",
+"release_price": 1599400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 470000,
+"B": 425000,
+"C": 275000,
+"D": 185000
+}
+},
+"SM-S918-512G": {
+"petname": "SM-S918-512G",
+"name": "갤럭시 S23 울트라 512G",
+"model": "SM-S918-512G",
+"generation": "갤럭시 S",
+"release_price": 1720400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 470000,
+"B": 425000,
+"C": 275000,
+"D": 185000
+}
+},
+"SM-S918-1T": {
+"petname": "SM-S918-1T",
+"name": "갤럭시 S23 울트라 1T",
+"model": "SM-S918-1T",
+"generation": "갤럭시 S",
+"release_price": 1962400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 475000,
+"B": 430000,
+"C": 275000,
+"D": 185000
+}
+},
+"SM-S911-256G": {
+"petname": "SM-S911-256G",
+"name": "갤럭시 S23 256G",
+"model": "SM-S911-256G",
+"generation": "갤럭시 S",
+"release_price": 1155000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 250000,
+"B": 220000,
+"C": 130000,
+"D": 65000
+}
+},
+"SM-S911-512G": {
+"petname": "SM-S911-512G",
+"name": "갤럭시 S23 512G",
+"model": "SM-S911-512G",
+"generation": "갤럭시 S",
+"release_price": 1276000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 250000,
+"B": 220000,
+"C": 130000,
+"D": 65000
+}
+},
+"SM-S908-1T": {
+"petname": "SM-S908-1T",
+"name": "갤럭시 S22 울트라 1T",
+"model": "SM-S908-1T",
+"generation": "갤럭시 S",
+"release_price": 330000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 330000,
+"B": 295000,
+"C": 180000,
+"D": 105000
+}
+},
+"SM-S908-256G": {
+"petname": "SM-S908-256G",
+"name": "갤럭시 S22 울트라 256G",
+"model": "SM-S908-256G",
+"generation": "갤럭시 S",
+"release_price": 325000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 325000,
+"B": 285000,
+"C": 180000,
+"D": 105000
+}
+},
+"SM-S908-512G": {
+"petname": "SM-S908-512G",
+"name": "갤럭시 S22 울트라 512G",
+"model": "SM-S908-512G",
+"generation": "갤럭시 S",
+"release_price": 325000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 325000,
+"B": 285000,
+"C": 180000,
+"D": 105000
+}
+},
+"SM-G991": {
+"petname": "SM-G991",
+"name": "갤럭시 S21",
+"model": "SM-G991",
+"generation": "갤럭시 S",
+"release_price": 999900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 110000,
+"B": 80000,
+"C": 60000,
+"D": 35000
+}
+},
+"SM-G996": {
+"petname": "SM-G996",
+"name": "갤럭시 S21+",
+"model": "SM-G996",
+"generation": "갤럭시 S",
+"release_price": 1199000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 115000,
+"B": 80000,
+"C": 70000,
+"D": 40000
+}
+},
+"SM-S906": {
+"petname": "SM-S906",
+"name": "갤럭시 S22+",
+"model": "SM-S906",
+"generation": "갤럭시 S",
+"release_price": 220000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 220000,
+"B": 185000,
+"C": 100000,
+"D": 45000
+}
+},
+"SM-S901": {
+"petname": "SM-S901",
+"name": "갤럭시 S22",
+"model": "SM-S901",
+"generation": "갤럭시 S",
+"release_price": 200000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 200000,
+"B": 175000,
+"C": 90000,
+"D": 40000
+}
+},
+"SM-G998-256G": {
+"petname": "SM-G998-256G",
+"name": "갤럭시 S21 울트라 256G",
+"model": "SM-G998-256G",
+"generation": "갤럭시 S",
+"release_price": 1452000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 180000,
+"B": 130000,
+"C": 105000,
+"D": 70000
+}
+},
+"SM-G998-512G": {
+"petname": "SM-G998-512G",
+"name": "갤럭시 S21 울트라 512G",
+"model": "SM-G998-512G",
+"generation": "갤럭시 S",
+"release_price": 1599400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 180000,
+"B": 130000,
+"C": 105000,
+"D": 70000
+}
+},
+"SM-G781": {
+"petname": "SM-G781",
+"name": "갤럭시 S20 FE",
+"model": "SM-G781",
+"generation": "갤럭시 S",
+"release_price": 80000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 80000,
+"B": 65000,
+"C": 45000,
+"D": 30000
+}
+},
+"SM-G988": {
+"petname": "SM-G988",
+"name": "갤럭시 S20 울트라",
+"model": "SM-G988",
+"generation": "갤럭시 S",
+"release_price": 1595000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 170000,
+"B": 140000,
+"C": 110000,
+"D": 75000
+}
+},
+"SM-G981": {
+"petname": "SM-G981",
+"name": "갤럭시 S20",
+"model": "SM-G981",
+"generation": "갤럭시 S",
+"release_price": 1248500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 120000,
+"B": 95000,
+"C": 75000,
+"D": 40000
+}
+},
+"SM-G986": {
+"petname": "SM-G986",
+"name": "갤럭시 S20+",
+"model": "SM-G986",
+"generation": "갤럭시 S",
+"release_price": 1353000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 130000,
+"B": 100000,
+"C": 75000,
+"D": 40000
+}
+},
+"SM-G973-128G": {
+"petname": "SM-G973-128G",
+"name": "갤럭시 S10 128G",
+"model": "SM-G973-128G",
+"generation": "갤럭시 S",
+"release_price": 1056000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 105000,
+"B": 90000,
+"C": 80000,
+"D": 5000
+}
+},
+"SM-G973-512G": {
+"petname": "SM-G973-512G",
+"name": "갤럭시 S10 512G",
+"model": "SM-G973-512G",
+"generation": "갤럭시 S",
+"release_price": 1298000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 105000,
+"B": 90000,
+"C": 80000,
+"D": 5000
+}
+},
+"SM-G975-128G": {
+"petname": "SM-G975-128G",
+"name": "갤럭시 S10+ 128G",
+"model": "SM-G975-128G",
+"generation": "갤럭시 S",
+"release_price": 1155000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 140000,
+"B": 120000,
+"C": 105000,
+"D": 5000
+}
+},
+"SM-G975-512G": {
+"petname": "SM-G975-512G",
+"name": "갤럭시 S10+ 512G",
+"model": "SM-G975-512G",
+"generation": "갤럭시 S",
+"release_price": 1397000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 140000,
+"B": 120000,
+"C": 105000,
+"D": 5000
+}
+},
+"SM-G975-1T": {
+"petname": "SM-G975-1T",
+"name": "갤럭시 S10+ 1T",
+"model": "SM-G975-1T",
+"generation": "갤럭시 S",
+"release_price": 1740000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 140000,
+"B": 120000,
+"C": 105000,
+"D": 5000
+}
+},
+"SM-G970-128G": {
+"petname": "SM-G970-128G",
+"name": "갤럭시 S10e 128G",
+"model": "SM-G970-128G",
+"generation": "갤럭시 S",
+"release_price": 899800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 80000,
+"B": 70000,
+"C": 55000,
+"D": 5000
+}
+},
+"SM-G977-256G": {
+"petname": "SM-G977-256G",
+"name": "갤럭시 S10 5G 256G",
+"model": "SM-G977-256G",
+"generation": "갤럭시 S",
+"release_price": 1397000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 125000,
+"B": 100000,
+"C": 80000,
+"D": 30000
+}
+},
+"SM-G977-512G": {
+"petname": "SM-G977-512G",
+"name": "갤럭시 S10 5G 512G",
+"model": "SM-G977-512G",
+"generation": "갤럭시 S",
+"release_price": 1556500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 125000,
+"B": 100000,
+"C": 80000,
+"D": 30000
+}
+},
+"SM-G960": {
+"petname": "SM-G960",
+"name": "갤럭시 S9",
+"model": "SM-G960",
+"generation": "갤럭시 S",
+"release_price": 957000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 80000,
+"B": 65000,
+"C": 50000,
+"D": 10000
+}
+},
+"SM-G965-64G": {
+"petname": "SM-G965-64G",
+"name": "갤럭시 S9+ 64G",
+"model": "SM-G965-64G",
+"generation": "갤럭시 S",
+"release_price": 1056000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 85000,
+"B": 75000,
+"C": 55000,
+"D": 15000
+}
+},
+"SM-G965-256G": {
+"petname": "SM-G965-256G",
+"name": "갤럭시 S9+ 256G",
+"model": "SM-G965-256G",
+"generation": "갤럭시 S",
+"release_price": 1155000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 85000,
+"B": 75000,
+"C": 55000,
+"D": 15000
+}
+},
+"SM-G950": {
+"petname": "SM-G950",
+"name": "갤럭시 S8",
+"model": "SM-G950",
+"generation": "갤럭시 S",
+"release_price": 935000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 65000,
+"B": 60000,
+"C": 45000,
+"D": 10000
+}
+},
+"SM-G955-64G": {
+"petname": "SM-G955-64G",
+"name": "갤럭시 S8+ 64G",
+"model": "SM-G955-64G",
+"generation": "갤럭시 S",
+"release_price": 990000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 70000,
+"B": 65000,
+"C": 50000,
+"D": 10000
+}
+},
+"SM-G955-128G": {
+"petname": "SM-G955-128G",
+"name": "갤럭시 S8+ 128G",
+"model": "SM-G955-128G",
+"generation": "갤럭시 S",
+"release_price": 1094500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 70000,
+"B": 65000,
+"C": 50000,
+"D": 10000
+}
+},
+"SM-G935": {
+"petname": "SM-G935",
+"name": "갤럭시 S7 엣지",
+"model": "SM-G935",
+"generation": "갤럭시 S",
+"release_price": 968000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 12000,
+"B": 9000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G930": {
+"petname": "SM-G930",
+"name": "갤럭시 S7",
+"model": "SM-G930",
+"generation": "갤럭시 S",
+"release_price": 836000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 11000,
+"B": 8000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G928": {
+"petname": "SM-G928",
+"name": "갤럭시 S6 엣지+",
+"model": "SM-G928",
+"generation": "갤럭시 S",
+"release_price": 939400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 10000,
+"B": 8000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G920": {
+"petname": "SM-G920",
+"name": "갤럭시 S6",
+"model": "SM-G920",
+"generation": "갤럭시 S",
+"release_price": 924000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 8000,
+"B": 6000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G925": {
+"petname": "SM-G925",
+"name": "갤럭시 S6 엣지",
+"model": "SM-G925",
+"generation": "갤럭시 S",
+"release_price": 979000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 9000,
+"B": 6000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G906": {
+"petname": "SM-G906",
+"name": "갤럭시 S5 프라임",
+"model": "SM-G906",
+"generation": "갤럭시 S",
+"release_price": 940500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 4000
+}
+},
+"SM-G900": {
+"petname": "SM-G900",
+"name": "갤럭시 S5 LTE-A",
+"model": "SM-G900",
+"generation": "갤럭시 S",
+"release_price": 880000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 4000
+}
+},
+"SHV-E330": {
+"petname": "SHV-E330",
+"name": "갤럭시 S4 LTE-A",
+"model": "SHV-E330",
+"generation": "갤럭시 S",
+"release_price": 954800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E470": {
+"petname": "SHV-E470",
+"name": "갤럭시 S4 액티브",
+"model": "SHV-E470",
+"generation": "갤럭시 S",
+"release_price": 528000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E370": {
+"petname": "SHV-E370",
+"name": "갤럭시 S4 미니",
+"model": "SHV-E370",
+"generation": "갤럭시 S",
+"release_price": 550000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E300": {
+"petname": "SHV-E300",
+"name": "갤럭시 S4",
+"model": "SHV-E300",
+"generation": "갤럭시 S",
+"release_price": 899800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E210": {
+"petname": "SHV-E210",
+"name": "갤럭시 S3 LTE",
+"model": "SHV-E210",
+"generation": "갤럭시 S",
+"release_price": 799700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M440": {
+"petname": "SHW-M440",
+"name": "갤럭시 S3 3G",
+"model": "SHW-M440",
+"generation": "갤럭시 S",
+"release_price": 957000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E120": {
+"petname": "SHV-E120",
+"name": "갤럭시 S2 HD",
+"model": "SHV-E120",
+"generation": "갤럭시 S",
+"release_price": 910800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E110": {
+"petname": "SHV-E110",
+"name": "갤럭시 S2 LTE",
+"model": "SHV-E110",
+"generation": "갤럭시 S",
+"release_price": 869000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M250": {
+"petname": "SHW-M250",
+"name": "갤럭시 S2",
+"model": "SHW-M250",
+"generation": "갤럭시 S",
+"release_price": 858000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M110": {
+"petname": "SHW-M110",
+"name": "갤럭시S",
+"model": "SHW-M110",
+"generation": "갤럭시 S",
+"release_price": 825000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SM-F761": {
+"petname": "SM-F761",
+"name": "갤럭시 Z 플립7 FE",
+"model": "SM-F761",
+"generation": "갤럭시 Z 플립",
+"release_price": 1199000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 255000,
+"B": 155000,
+"C": 145000,
+"D": 25000
+}
+},
+"SM-F766-256G": {
+"petname": "SM-F766-256G",
+"name": "갤럭시 Z 플립7 256G",
+"model": "SM-F766-256G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1485000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 405000,
+"B": 315000,
+"C": 250000,
+"D": 85000
+}
+},
+"SM-F766-512G": {
+"petname": "SM-F766-512G",
+"name": "갤럭시 Z 플립7 512G",
+"model": "SM-F766-512G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1643400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 405000,
+"B": 315000,
+"C": 250000,
+"D": 85000
+}
+},
+"SM-F741-256G": {
+"petname": "SM-F741-256G",
+"name": "갤럭시 Z 플립6 256G",
+"model": "SM-F741-256G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1485000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 285000,
+"B": 180000,
+"C": 135000,
+"D": 35000
+}
+},
+"SM-F741-512G": {
+"petname": "SM-F741-512G",
+"name": "갤럭시 Z 플립6 512G",
+"model": "SM-F741-512G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1643400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 285000,
+"B": 180000,
+"C": 135000,
+"D": 35000
+}
+},
+"SM-F731-256G": {
+"petname": "SM-F731-256G",
+"name": "갤럭시 Z 플립5 256G",
+"model": "SM-F731-256G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1399200.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 170000,
+"B": 115000,
+"C": 85000,
+"D": 35000
+}
+},
+"SM-F731-512G": {
+"petname": "SM-F731-512G",
+"name": "갤럭시 Z 플립5 512G",
+"model": "SM-F731-512G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1520200.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 170000,
+"B": 115000,
+"C": 90000,
+"D": 35000
+}
+},
+"SM-F721-256G": {
+"petname": "SM-F721-256G",
+"name": "갤럭시 Z 플립4 256G",
+"model": "SM-F721-256G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1353000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 125000,
+"B": 100000,
+"C": 90000,
+"D": 30000
+}
+},
+"SM-F721-512G": {
+"petname": "SM-F721-512G",
+"name": "갤럭시 Z 플립4 512G",
+"model": "SM-F721-512G",
+"generation": "갤럭시 Z 플립",
+"release_price": 1474000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 125000,
+"B": 100000,
+"C": 90000,
+"D": 30000
+}
+},
+"SM-F711": {
+"petname": "SM-F711",
+"name": "갤럭시 Z 플립3",
+"model": "SM-F711",
+"generation": "갤럭시 Z 플립",
+"release_price": 1254000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 120000,
+"B": 85000,
+"C": 75000,
+"D": 30000
+}
+},
+"SM-F707": {
+"petname": "SM-F707",
+"name": "갤럭시 Z 플립 5G",
+"model": "SM-F707",
+"generation": "갤럭시 Z 플립",
+"release_price": 1650000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 95000,
+"B": 65000,
+"C": 55000,
+"D": 30000
+}
+},
+"SM-F700": {
+"petname": "SM-F700",
+"name": "갤럭시 Z 플립",
+"model": "SM-F700",
+"generation": "갤럭시 Z 플립",
+"release_price": 1650000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 95000,
+"B": 65000,
+"C": 55000,
+"D": 30000
+}
+},
+"SM-F966-256G": {
+"petname": "SM-F966-256G",
+"name": "갤럭시 Z 폴드7 256G",
+"model": "SM-F966-256G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2379300.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 840000,
+"B": 715000,
+"C": 650000,
+"D": 320000
+}
+},
+"SM-F966-512G": {
+"petname": "SM-F966-512G",
+"name": "갤럭시 Z 폴드7 512G",
+"model": "SM-F966-512G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2537700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 845000,
+"B": 715000,
+"C": 650000,
+"D": 320000
+}
+},
+"SM-F966-1T": {
+"petname": "SM-F966-1T",
+"name": "갤럭시 Z 폴드7 1T",
+"model": "SM-F966-1T",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2933700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 850000,
+"B": 725000,
+"C": 650000,
+"D": 320000
+}
+},
+"SM-F958": {
+"petname": "SM-F958",
+"name": "갤럭시 Z 폴드 SE",
+"model": "SM-F958",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2789600.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 565000,
+"B": 525000,
+"C": 475000,
+"D": 150000
+}
+},
+"SM-F956-256G": {
+"petname": "SM-F956-256G",
+"name": "갤럭시 Z 폴드6 256G",
+"model": "SM-F956-256G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2229700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 660000,
+"B": 485000,
+"C": 430000,
+"D": 130000
+}
+},
+"SM-F956-512G": {
+"petname": "SM-F956-512G",
+"name": "갤럭시 Z 폴드6 512G",
+"model": "SM-F956-512G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2388100.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 660000,
+"B": 485000,
+"C": 430000,
+"D": 130000
+}
+},
+"SM-F956-1T": {
+"petname": "SM-F956-1T",
+"name": "갤럭시 Z 폴드6 1T",
+"model": "SM-F956-1T",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2704900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 670000,
+"B": 495000,
+"C": 430000,
+"D": 130000
+}
+},
+"SM-F946-256G": {
+"petname": "SM-F946-256G",
+"name": "갤럭시 Z 폴드5 256G",
+"model": "SM-F946-256G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2097700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 430000,
+"B": 365000,
+"C": 310000,
+"D": 115000
+}
+},
+"SM-F946-512G": {
+"petname": "SM-F946-512G",
+"name": "갤럭시 Z 폴드5 512G",
+"model": "SM-F946-512G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2218700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 430000,
+"B": 365000,
+"C": 310000,
+"D": 115000
+}
+},
+"SM-F946-1T": {
+"petname": "SM-F946-1T",
+"name": "갤럭시 Z 폴드5 1T",
+"model": "SM-F946-1T",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2460700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 435000,
+"B": 375000,
+"C": 315000,
+"D": 115000
+}
+},
+"SM-F936-256G": {
+"petname": "SM-F936-256G",
+"name": "갤럭시 Z 폴드4 256G",
+"model": "SM-F936-256G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 1998700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 355000,
+"B": 280000,
+"C": 240000,
+"D": 80000
+}
+},
+"SM-F936-512G": {
+"petname": "SM-F936-512G",
+"name": "갤럭시 Z 폴드4 512G",
+"model": "SM-F936-512G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2119700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 355000,
+"B": 280000,
+"C": 240000,
+"D": 80000
+}
+},
+"SM-F936-1T": {
+"petname": "SM-F936-1T",
+"name": "갤럭시 Z 폴드4 1T",
+"model": "SM-F936-1T",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2361700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 355000,
+"B": 280000,
+"C": 240000,
+"D": 85000
+}
+},
+"SM-F926-256G": {
+"petname": "SM-F926-256G",
+"name": "갤럭시 Z 폴드3 256G",
+"model": "SM-F926-256G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 1998700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 270000,
+"B": 190000,
+"C": 160000,
+"D": 45000
+}
+},
+"SM-F926-512G": {
+"petname": "SM-F926-512G",
+"name": "갤럭시 Z 폴드3 512G",
+"model": "SM-F926-512G",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2097700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 270000,
+"B": 190000,
+"C": 160000,
+"D": 45000
+}
+},
+"SM-F916": {
+"petname": "SM-F916",
+"name": "갤럭시 Z 폴드2 5G",
+"model": "SM-F916",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2398000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 265000,
+"B": 190000,
+"C": 155000,
+"D": 55000
+}
+},
+"SM-F907": {
+"petname": "SM-F907",
+"name": "갤럭시 Z 폴드",
+"model": "SM-F907",
+"generation": "갤럭시 Z 폴드",
+"release_price": 2398000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 180000,
+"B": 115000,
+"C": 105000,
+"D": 30000
+}
+},
+"SM-N986": {
+"petname": "SM-N986",
+"name": "갤럭시 노트20 울트라",
+"model": "SM-N986",
+"generation": "갤럭시 노트",
+"release_price": 220000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 220000,
+"B": 185000,
+"C": 150000,
+"D": 75000
+}
+},
+"SM-N981": {
+"petname": "SM-N981",
+"name": "갤럭시 노트20 5G",
+"model": "SM-N981",
+"generation": "갤럭시 노트",
+"release_price": 140000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 140000,
+"B": 115000,
+"C": 85000,
+"D": 55000
+}
+},
+"SM-N971-256G": {
+"petname": "SM-N971-256G",
+"name": "갤럭시 노트10 256G",
+"model": "SM-N971-256G",
+"generation": "갤럭시 노트",
+"release_price": 1248500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 110000,
+"B": 95000,
+"C": 70000,
+"D": 30000
+}
+},
+"SM-N976-256G": {
+"petname": "SM-N976-256G",
+"name": "갤럭시 노트10+ 256G",
+"model": "SM-N976-256G",
+"generation": "갤럭시 노트",
+"release_price": 1397000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 165000,
+"B": 140000,
+"C": 115000,
+"D": 60000
+}
+},
+"SM-N976-512G": {
+"petname": "SM-N976-512G",
+"name": "갤럭시 노트10+ 512G",
+"model": "SM-N976-512G",
+"generation": "갤럭시 노트",
+"release_price": 1496000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 170000,
+"B": 140000,
+"C": 115000,
+"D": 60000
+}
+},
+"SM-N960-128G": {
+"petname": "SM-N960-128G",
+"name": "갤럭시 노트9 128G",
+"model": "SM-N960-128G",
+"generation": "갤럭시 노트",
+"release_price": 1094500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 100000,
+"B": 90000,
+"C": 65000,
+"D": 30000
+}
+},
+"SM-N960-512G": {
+"petname": "SM-N960-512G",
+"name": "갤럭시 노트9 512G",
+"model": "SM-N960-512G",
+"generation": "갤럭시 노트",
+"release_price": 1353000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 100000,
+"B": 90000,
+"C": 65000,
+"D": 30000
+}
+},
+"SM-N950-64G": {
+"petname": "SM-N950-64G",
+"name": "갤럭시 노트8 64G",
+"model": "SM-N950-64G",
+"generation": "갤럭시 노트",
+"release_price": 1094500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 75000,
+"B": 65000,
+"C": 50000,
+"D": 20000
+}
+},
+"SM-N950-256G": {
+"petname": "SM-N950-256G",
+"name": "갤럭시 노트8 256G",
+"model": "SM-N950-256G",
+"generation": "갤럭시 노트",
+"release_price": 1254000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 75000,
+"B": 65000,
+"C": 50000,
+"D": 20000
+}
+},
+"SM-N935": {
+"petname": "SM-N935",
+"name": "갤럭시 노트7 FE",
+"model": "SM-N935",
+"generation": "갤럭시 노트",
+"release_price": 699600.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 22000,
+"B": 7000,
+"C": 7000,
+"D": 6000
+}
+},
+"SM-N930": {
+"petname": "SM-N930",
+"name": "갤럭시 노트7",
+"model": "SM-N930",
+"generation": "갤럭시 노트",
+"release_price": 988900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 20000,
+"B": 7000,
+"C": 7000,
+"D": 7000
+}
+},
+"SM-N920": {
+"petname": "SM-N920",
+"name": "갤럭시 노트5",
+"model": "SM-N920",
+"generation": "갤럭시 노트",
+"release_price": 965800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 3000,
+"C": 3000,
+"D": 1000
+}
+},
+"SM-N916": {
+"petname": "SM-N916",
+"name": "갤럭시 노트4",
+"model": "SM-N916",
+"generation": "갤럭시 노트",
+"release_price": 957000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 3000,
+"C": 3000,
+"D": 2000
+}
+},
+"SM-N910": {
+"petname": "SM-N910",
+"name": "갤럭시 노트4",
+"model": "SM-N910",
+"generation": "갤럭시 노트",
+"release_price": 957000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 3000,
+"C": 3000,
+"D": 2000
+}
+},
+"SM-N915": {
+"petname": "SM-N915",
+"name": "갤럭시 노트4엣지",
+"model": "SM-N915",
+"generation": "갤럭시 노트",
+"release_price": 1067000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 3000,
+"C": 3000,
+"D": 2000
+}
+},
+"SM-N750": {
+"petname": "SM-N750",
+"name": "갤럭시 노트3 네오",
+"model": "SM-N750",
+"generation": "갤럭시 노트",
+"release_price": 799700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 2000,
+"B": 2000,
+"C": 2000,
+"D": 1000
+}
+},
+"SM-N900": {
+"petname": "SM-N900",
+"name": "갤럭시 노트3",
+"model": "SM-N900",
+"generation": "갤럭시 노트",
+"release_price": 1067000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 2000,
+"B": 2000,
+"C": 2000,
+"D": 1000
+}
+},
+"SHV-E250": {
+"petname": "SHV-E250",
+"name": "갤럭시 노트2",
+"model": "SHV-E250",
+"generation": "갤럭시 노트",
+"release_price": 1090000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E160": {
+"petname": "SHV-E160",
+"name": "갤럭시 노트1",
+"model": "SHV-E160",
+"generation": "갤럭시 노트",
+"release_price": 999000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 2000,
+"B": 2000,
+"C": 2000,
+"D": 2000
+}
+},
+"SM-A336": {
+"petname": "SM-A336",
+"name": "갤럭시 A33 5G",
+"model": "SM-A336",
+"generation": "갤럭시 A",
+"release_price": 111000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 111000,
+"B": 91000,
+"C": 76000,
+"D": 30000
+}
+},
+"SM-A235": {
+"petname": "SM-A235",
+"name": "갤럭시 A23",
+"model": "SM-A235",
+"generation": "갤럭시 A",
+"release_price": 76000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 76000,
+"B": 65000,
+"C": 27000,
+"D": 17000
+}
+},
+"SM-M366": {
+"petname": "SM-M366",
+"name": "갤럭시 점프4",
+"model": "SM-M366",
+"generation": "갤럭시 A",
+"release_price": 449900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 63000,
+"B": 51000,
+"C": 31000,
+"D": 13000
+}
+},
+"SM-A556": {
+"petname": "SM-A556",
+"name": "갤럭시 퀀텀5",
+"model": "SM-A556",
+"generation": "갤럭시 A",
+"release_price": 618200.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 160000,
+"B": 135000,
+"C": 100000,
+"D": 30000
+}
+},
+"SM-A356": {
+"petname": "SM-A356",
+"name": "갤럭시 A35",
+"model": "SM-A356",
+"generation": "갤럭시 A",
+"release_price": 499400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 140000,
+"B": 110000,
+"C": 80000,
+"D": 30000
+}
+},
+"SM-A366": {
+"petname": "SM-A366",
+"name": "갤럭시 A36",
+"model": "SM-A366",
+"generation": "갤럭시 A",
+"release_price": 499400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 135000,
+"B": 110000,
+"C": 75000,
+"D": 30000
+}
+},
+"SM-A155": {
+"petname": "SM-A155",
+"name": "갤럭시 A15",
+"model": "SM-A155",
+"generation": "갤럭시 A",
+"release_price": 319000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 70000,
+"B": 50000,
+"C": 30000,
+"D": 10000
+}
+},
+"SM-A256": {
+"petname": "SM-A256",
+"name": "갤럭시 A25",
+"model": "SM-A256",
+"generation": "갤럭시 A",
+"release_price": 449900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 95000,
+"B": 86000,
+"C": 76000,
+"D": 43000
+}
+},
+"SM-M446": {
+"petname": "SM-M446",
+"name": "갤럭시 점프3",
+"model": "SM-M446",
+"generation": "갤럭시 A",
+"release_price": 438900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 69000,
+"B": 42000,
+"C": 25000,
+"D": 7000
+}
+},
+"SM-A546": {
+"petname": "SM-A546",
+"name": "갤럭시 퀀텀4",
+"model": "SM-A546",
+"generation": "갤럭시 A",
+"release_price": 618200.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 126000,
+"B": 111000,
+"C": 96000,
+"D": 47000
+}
+},
+"SM-A245": {
+"petname": "SM-A245",
+"name": "갤럭시 A24",
+"model": "SM-A245",
+"generation": "갤럭시 A",
+"release_price": 396000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 65000,
+"B": 55000,
+"C": 46000,
+"D": 13000
+}
+},
+"SM-A346": {
+"petname": "SM-A346",
+"name": "갤럭시 A34",
+"model": "SM-A346",
+"generation": "갤럭시 A",
+"release_price": 499400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 106000,
+"B": 74000,
+"C": 60000,
+"D": 28000
+}
+},
+"SM-A136": {
+"petname": "SM-A136",
+"name": "갤럭시 와이드6",
+"model": "SM-A136",
+"generation": "갤럭시 A",
+"release_price": 349800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 46000,
+"B": 34000,
+"C": 22000,
+"D": 11000
+}
+},
+"SM-A135 ": {
+"petname": "SM-A135 ",
+"name": "갤럭시 A13",
+"model": "SM-A135",
+"generation": "갤럭시 A",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 49000,
+"B": 38000,
+"C": 24000,
+"D": 18000
+}
+},
+"SM-M236": {
+"petname": "SM-M236",
+"name": "갤럭시 버디2",
+"model": "SM-M236",
+"generation": "갤럭시 A",
+"release_price": 52000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 52000,
+"B": 29000,
+"C": 22000,
+"D": 16000
+}
+},
+"SM-M336": {
+"petname": "SM-M336",
+"name": "갤럭시 점프2",
+"model": "SM-M336",
+"generation": "갤럭시 A",
+"release_price": 65000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 65000,
+"B": 46000,
+"C": 32000,
+"D": 17000
+}
+},
+"SM-M536": {
+"petname": "SM-M536",
+"name": "갤럭시 퀀텀3",
+"model": "SM-M536",
+"generation": "갤럭시 A",
+"release_price": 74000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 74000,
+"B": 46000,
+"C": 24000,
+"D": 15000
+}
+},
+"SM-A528": {
+"petname": "SM-A528",
+"name": "갤럭시 A52s",
+"model": "SM-A528",
+"generation": "갤럭시 A",
+"release_price": 599500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 99000,
+"B": 87000,
+"C": 77000,
+"D": 35000
+}
+},
+"SM-E426": {
+"petname": "SM-E426",
+"name": "갤럭시 와이드5",
+"model": "SM-E426",
+"generation": "갤럭시 A",
+"release_price": 449900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 60000,
+"B": 43000,
+"C": 38000,
+"D": 17000
+}
+},
+"SM-A226": {
+"petname": "SM-A226",
+"name": "갤럭시 A22 버디",
+"model": "SM-A226",
+"generation": "갤럭시 A",
+"release_price": 58000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 58000,
+"B": 49000,
+"C": 38000,
+"D": 12000
+}
+},
+"SM-A326": {
+"petname": "SM-A326",
+"name": "갤럭시 A32 5G",
+"model": "SM-A326",
+"generation": "갤럭시 A",
+"release_price": 67000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 67000,
+"B": 53000,
+"C": 31000,
+"D": 18000
+}
+},
+"SM-A826": {
+"petname": "SM-A826",
+"name": "갤럭시 퀀텀2",
+"model": "SM-A826",
+"generation": "갤럭시 A",
+"release_price": 699600.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 75000,
+"B": 75000,
+"C": 58000,
+"D": 19000
+}
+},
+"SM-M127": {
+"petname": "SM-M127",
+"name": "갤럭시 M12",
+"model": "SM-M127",
+"generation": "갤럭시 A",
+"release_price": 198000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 40000,
+"B": 21000,
+"C": 11000,
+"D": 6000
+}
+},
+"SM-A426": {
+"petname": "SM-A426",
+"name": "갤럭시 A42 5G",
+"model": "SM-A426",
+"generation": "갤럭시 A",
+"release_price": 449900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 75000,
+"B": 58000,
+"C": 39000,
+"D": 7000
+}
+},
+"SM-A325": {
+"petname": "SM-A325",
+"name": "갤럭시 A32",
+"model": "SM-A325",
+"generation": "갤럭시 A",
+"release_price": 374000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 76000,
+"B": 61000,
+"C": 45000,
+"D": 17000
+}
+},
+"SM-A125": {
+"petname": "SM-A125",
+"name": "갤럭시 A12",
+"model": "SM-A125",
+"generation": "갤럭시 A",
+"release_price": 275000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 48000,
+"B": 38000,
+"C": 23000,
+"D": 7000
+}
+},
+"SM-A217": {
+"petname": "SM-A217",
+"name": "갤럭시 A21s",
+"model": "SM-A217",
+"generation": "갤럭시 A",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 49000,
+"B": 38000,
+"C": 24000,
+"D": 7000
+}
+},
+"SM-A315": {
+"petname": "SM-A315",
+"name": "갤럭시 A31",
+"model": "SM-A315",
+"generation": "갤럭시 A",
+"release_price": 374000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 62000,
+"B": 47000,
+"C": 38000,
+"D": 8000
+}
+},
+"SM-A716": {
+"petname": "SM-A716",
+"name": "갤럭시A퀀텀",
+"model": "SM-A716",
+"generation": "갤럭시 A",
+"release_price": 649000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 86000,
+"B": 67000,
+"C": 41000,
+"D": 9000
+}
+},
+"SM-A516": {
+"petname": "SM-A516",
+"name": "갤럭시 A51",
+"model": "SM-A516",
+"generation": "갤럭시 A",
+"release_price": 83000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 83000,
+"B": 63000,
+"C": 36000,
+"D": 10000
+}
+},
+"SM-A102": {
+"petname": "SM-A102",
+"name": "갤럭시 A10e",
+"model": "SM-A102",
+"generation": "갤럭시 A",
+"release_price": 199100.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 25000,
+"B": 11000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-A908": {
+"petname": "SM-A908",
+"name": "갤럭시 A90 5G",
+"model": "SM-A908",
+"generation": "갤럭시 A",
+"release_price": 799700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 69000,
+"B": 57000,
+"C": 48000,
+"D": 6000
+}
+},
+"SM-A405": {
+"petname": "SM-A405",
+"name": "갤럭시 A40",
+"model": "SM-A405",
+"generation": "갤럭시 A",
+"release_price": 399300.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 43000,
+"B": 30000,
+"C": 15000,
+"D": 5000
+}
+},
+"SM-A505": {
+"petname": "SM-A505",
+"name": "갤럭시 A50",
+"model": "SM-A505",
+"generation": "갤럭시 A",
+"release_price": 473000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 51000,
+"B": 36000,
+"C": 21000,
+"D": 5000
+}
+},
+"SM-A205": {
+"petname": "SM-A205",
+"name": "갤럭시 와이드4",
+"model": "SM-A205",
+"generation": "갤럭시 A",
+"release_price": 286000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 23000,
+"B": 11000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-A105": {
+"petname": "SM-A105",
+"name": "갤럭시A10",
+"model": "SM-A105",
+"generation": "갤럭시 A",
+"release_price": 209000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 32000,
+"B": 18000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-A805": {
+"petname": "SM-A805",
+"name": "갤럭시 A80",
+"model": "SM-A805",
+"generation": "갤럭시 A",
+"release_price": 599500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 99000,
+"B": 73000,
+"C": 44000,
+"D": 7000
+}
+},
+"SM-A305": {
+"petname": "SM-A305",
+"name": "갤럭시 A30",
+"model": "SM-A305",
+"generation": "갤럭시 A",
+"release_price": 349800.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 43000,
+"B": 33000,
+"C": 19000,
+"D": 5000
+}
+},
+"SM-A705": {
+"petname": "SM-A705",
+"name": "갤럭시 A70",
+"model": "SM-A705",
+"generation": "갤럭시 A",
+"release_price": 539000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 50000,
+"B": 36000,
+"C": 24000,
+"D": 7000
+}
+},
+"SM-G887": {
+"petname": "SM-G887",
+"name": "갤럭시 A9 PRO",
+"model": "SM-G887",
+"generation": "갤럭시 A",
+"release_price": 31000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 31000,
+"B": 21000,
+"C": 10000,
+"D": 6000
+}
+},
+"SM-A536": {
+"petname": "SM-A536",
+"name": "갤럭시 A53",
+"model": "SM-A536",
+"generation": "갤럭시 A",
+"release_price": 121000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 121000,
+"B": 101000,
+"C": 77000,
+"D": 27000
+}
+},
+"SM-A920": {
+"petname": "SM-A920",
+"name": "갤럭시 A9 2018",
+"model": "SM-A920",
+"generation": "갤럭시 A",
+"release_price": 43000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 43000,
+"B": 22000,
+"C": 10000,
+"D": 5000
+}
+},
+"SM-A750": {
+"petname": "SM-A750",
+"name": "갤럭시 A7(2018)",
+"model": "SM-A750",
+"generation": "갤럭시 A",
+"release_price": 499400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 45000,
+"B": 27000,
+"C": 18000,
+"D": 5000
+}
+},
+"SM-G885": {
+"petname": "SM-G885",
+"name": "갤럭시 A8 STAR",
+"model": "SM-G885",
+"generation": "갤럭시 A",
+"release_price": 30000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 30000,
+"B": 18000,
+"C": 7000,
+"D": 5000
+}
+},
+"SM-A600": {
+"petname": "SM-A600",
+"name": "갤럭시 A6(2018)",
+"model": "SM-A600",
+"generation": "갤럭시 A",
+"release_price": 396000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 20000,
+"B": 8000,
+"C": 7000,
+"D": 5000
+}
+},
+"SM-A730": {
+"petname": "SM-A730",
+"name": "갤럭시 A8+",
+"model": "SM-A730",
+"generation": "갤럭시 A",
+"release_price": 50000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 50000,
+"B": 24000,
+"C": 16000,
+"D": 7000
+}
+},
+"SM-A530": {
+"petname": "SM-A530",
+"name": "갤럭시 A8(2018)",
+"model": "SM-A530",
+"generation": "갤럭시 A",
+"release_price": 599500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 21000,
+"B": 8000,
+"C": 7000,
+"D": 5000
+}
+},
+"SM-A720": {
+"petname": "SM-A720",
+"name": "갤럭시 A7(2017)",
+"model": "SM-A720",
+"generation": "갤럭시 A",
+"release_price": 499400.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 21000,
+"B": 9000,
+"C": 7000,
+"D": 5000
+}
+},
+"SM-A320": {
+"petname": "SM-A320",
+"name": "갤럭시 A3(2017)",
+"model": "SM-A320",
+"generation": "갤럭시 A",
+"release_price": 352000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 19000,
+"B": 9000,
+"C": 7000,
+"D": 7000
+}
+},
+"SM-A520": {
+"petname": "SM-A520",
+"name": "갤럭시 A5(2017)",
+"model": "SM-A520",
+"generation": "갤럭시 A",
+"release_price": 548900.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 21000,
+"B": 9000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-A810": {
+"petname": "SM-A810",
+"name": "갤럭시 A8(2016)",
+"model": "SM-A810",
+"generation": "갤럭시 A",
+"release_price": 649000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 11000,
+"B": 6000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-A310": {
+"petname": "SM-A310",
+"name": "갤럭시 A3(2016)",
+"model": "SM-A310",
+"generation": "갤럭시 A",
+"release_price": 352000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 9000,
+"B": 7000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-A510": {
+"petname": "SM-A510",
+"name": "갤럭시 A5(2016)",
+"model": "SM-A510",
+"generation": "갤럭시 A",
+"release_price": 528000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 10000,
+"B": 7000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-A710": {
+"petname": "SM-A710",
+"name": "갤럭시 A7(2016)",
+"model": "SM-A710",
+"generation": "갤럭시 A",
+"release_price": 599500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 11000,
+"B": 7000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-A9000": {
+"petname": "SM-A9000",
+"name": "갤럭시 A9",
+"model": "SM-A9000",
+"generation": "갤럭시 A",
+"release_price": 599500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 7000,
+"B": 7000,
+"C": 7000,
+"D": 7000
+}
+},
+"SM-A800": {
+"petname": "SM-A800",
+"name": "갤럭시 A8",
+"model": "SM-A800",
+"generation": "갤럭시 A",
+"release_price": 649000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 6000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-A700": {
+"petname": "SM-A700",
+"name": "갤럭시 A7",
+"model": "SM-A700",
+"generation": "갤럭시 A",
+"release_price": 583000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 39000,
+"B": 23000,
+"C": 15000,
+"D": 5000
+}
+},
+"SM-A300": {
+"petname": "SM-A300",
+"name": "갤럭시 A3",
+"model": "SM-A300",
+"generation": "갤럭시 A",
+"release_price": 484000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 7000,
+"B": 7000,
+"C": 7000,
+"D": 7000
+}
+},
+"SM-A500": {
+"petname": "SM-A500",
+"name": "갤럭시 A5",
+"model": "SM-A500",
+"generation": "갤럭시 A",
+"release_price": 399300.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 6000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SHW-M100": {
+"petname": "SHW-M100",
+"name": "갤럭시 A",
+"model": "SHW-M100",
+"generation": "갤럭시 A",
+"release_price": 748000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SM-G525": {
+"petname": "SM-G525",
+"name": "갤럭시X Cover5",
+"model": "SM-G525",
+"generation": "갤럭시 J",
+"release_price": 23000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 23000,
+"B": 7000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-A202": {
+"petname": "SM-A202",
+"name": "갤럭시 진2",
+"model": "SM-A202",
+"generation": "갤럭시 J",
+"release_price": 253000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 21000,
+"B": 11000,
+"C": 7000,
+"D": 5000
+}
+},
+"SM-J415": {
+"petname": "SM-J415",
+"name": "갤럭시 J4+",
+"model": "SM-J415",
+"generation": "갤럭시 J",
+"release_price": 18000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 18000,
+"B": 6000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J600": {
+"petname": "SM-J600",
+"name": "갤럭시 J6",
+"model": "SM-J600",
+"generation": "갤럭시 J",
+"release_price": 14000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 14000,
+"B": 7000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-A605": {
+"petname": "SM-A605",
+"name": "갤럭시 진",
+"model": "SM-A605",
+"generation": "갤럭시 J",
+"release_price": 22000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 22000,
+"B": 18000,
+"C": 12000,
+"D": 5000
+}
+},
+"SM-J737": {
+"petname": "SM-J737",
+"name": "갤럭시 와이드3",
+"model": "SM-J737",
+"generation": "갤럭시 J",
+"release_price": 10000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 10000,
+"B": 7000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J250": {
+"petname": "SM-J250",
+"name": "갤럭시 J2 Pro",
+"model": "SM-J250",
+"generation": "갤럭시 J",
+"release_price": 199100.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 7000,
+"B": 7000,
+"C": 7000,
+"D": 7000
+}
+},
+"SM-G611": {
+"petname": "SM-G611",
+"name": "갤럭시 온7 프라임",
+"model": "SM-G611",
+"generation": "갤럭시 J",
+"release_price": 7000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 7000,
+"B": 7000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-J330": {
+"petname": "SM-J330",
+"name": "갤럭시 J3(2017)",
+"model": "SM-J330",
+"generation": "갤럭시 J",
+"release_price": 244200.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 7000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J730": {
+"petname": "SM-J730",
+"name": "갤럭시 J7(2017)",
+"model": "SM-J730",
+"generation": "갤럭시 J",
+"release_price": 396000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 15000,
+"B": 8000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-J530": {
+"petname": "SM-J530",
+"name": "갤럭시 J5(2017)",
+"model": "SM-J530",
+"generation": "갤럭시 J",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 10000,
+"B": 7000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J727": {
+"petname": "SM-J727",
+"name": "갤럭시 와이드2",
+"model": "SM-J727",
+"generation": "갤럭시 J",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 8000,
+"B": 6000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G610": {
+"petname": "SM-G610",
+"name": "갤럭시 온7",
+"model": "SM-G610",
+"generation": "갤럭시 J",
+"release_price": 399300.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 7000,
+"B": 7000,
+"C": 6000,
+"D": 5000
+}
+},
+"SM-G600": {
+"petname": "SM-G600",
+"name": "갤럭시 와이드",
+"model": "SM-G600",
+"generation": "갤럭시 J",
+"release_price": 319000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J310": {
+"petname": "SM-J310",
+"name": "갤럭시 J3 2016",
+"model": "SM-J310",
+"generation": "갤럭시 J",
+"release_price": 231000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 7000,
+"B": 7000,
+"C": 7000,
+"D": 7000
+}
+},
+"SM-J320": {
+"petname": "SM-J320",
+"name": "갤럭시 J3(2016)",
+"model": "SM-J320",
+"generation": "갤럭시 J",
+"release_price": 231000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 4000
+}
+},
+"SM-J510": {
+"petname": "SM-J510",
+"name": "갤럭시 J5(2016)",
+"model": "SM-J510",
+"generation": "갤럭시 J",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J710": {
+"petname": "SM-J710",
+"name": "갤럭시 J7(2016)",
+"model": "SM-J710",
+"generation": "갤럭시 J",
+"release_price": 363000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J700": {
+"petname": "SM-J700",
+"name": "갤럭시 J7",
+"model": "SM-J700",
+"generation": "갤럭시 J",
+"release_price": 369600.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-J500": {
+"petname": "SM-J500",
+"name": "갤럭시J5",
+"model": "SM-J500",
+"generation": "갤럭시 J",
+"release_price": 264000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G720": {
+"petname": "SM-G720",
+"name": "갤럭시 그랜드 맥스",
+"model": "SM-G720",
+"generation": "갤럭시 J",
+"release_price": 319000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G710": {
+"petname": "SM-G710",
+"name": "갤럭시 그랜드2",
+"model": "SM-G710",
+"generation": "갤럭시 J",
+"release_price": 374000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E275": {
+"petname": "SHV-E275",
+"name": "갤럭시 그랜드",
+"model": "SHV-E275",
+"generation": "갤럭시 J",
+"release_price": 269500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E270": {
+"petname": "SHV-E270",
+"name": "갤럭시 그랜드",
+"model": "SHV-E270",
+"generation": "갤럭시 J",
+"release_price": 269500.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SM-M205": {
+"petname": "SM-M205",
+"name": "갤럭시 M20",
+"model": "SM-M205",
+"generation": "기타",
+"release_price": 220000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 15000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G155": {
+"petname": "SM-G155",
+"name": "갤럭시 폴더",
+"model": "SM-G155",
+"generation": "기타",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 0,
+"B": 0,
+"C": 0,
+"D": 0
+}
+},
+"SM-G150": {
+"petname": "SM-G150",
+"name": "갤럭시 폴더",
+"model": "SM-G150",
+"generation": "기타",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 8000,
+"B": 4000,
+"C": 4000,
+"D": 4000
+}
+},
+"SM-G165": {
+"petname": "SM-G165",
+"name": "갤럭시 폴더2 3G",
+"model": "SM-G165",
+"generation": "기타",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 3000,
+"B": 3000,
+"C": 3000,
+"D": 3000
+}
+},
+"SM-G160": {
+"petname": "SM-G160",
+"name": "갤럭시 폴더2 LTE",
+"model": "SM-G160",
+"generation": "기타",
+"release_price": 297000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 17000,
+"B": 6000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-G850": {
+"petname": "SM-G850",
+"name": "갤럭시 알파",
+"model": "SM-G850",
+"generation": "기타",
+"release_price": 528000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 5000,
+"B": 5000,
+"C": 5000,
+"D": 5000
+}
+},
+"SM-C115": {
+"petname": "SM-C115",
+"name": "갤럭시 줌2",
+"model": "SM-C115",
+"generation": "기타",
+"release_price": 693000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E500": {
+"petname": "SHV-E500",
+"name": "갤럭시 윈",
+"model": "SHV-E500",
+"generation": "기타",
+"release_price": 555000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SM-G910": {
+"petname": "SM-G910",
+"name": "갤럭시 라운드",
+"model": "SM-G910",
+"generation": "기타",
+"release_price": 759000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SM-C105": {
+"petname": "SM-C105",
+"name": "갤럭시 줌",
+"model": "SM-C105",
+"generation": "기타",
+"release_price": 649000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E400": {
+"petname": "SHV-E400",
+"name": "갤럭시 골든",
+"model": "SHV-E400",
+"generation": "기타",
+"release_price": 799700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E310": {
+"petname": "SHV-E310",
+"name": "갤럭시 메가",
+"model": "SHV-E310",
+"generation": "기타",
+"release_price": 799700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E220": {
+"petname": "SHV-E220",
+"name": "갤럭시 팝",
+"model": "SHV-E220",
+"generation": "기타",
+"release_price": 319000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHV-E170": {
+"petname": "SHV-E170",
+"name": "갤럭시 R Style",
+"model": "SHV-E170",
+"generation": "기타",
+"release_price": 799700.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M340": {
+"petname": "SHW-M340",
+"name": "갤럭시 M",
+"model": "SHW-M340",
+"generation": "기타",
+"release_price": 599000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M420": {
+"petname": "SHW-M420",
+"name": "갤럭시 넥서스",
+"model": "SHW-M420",
+"generation": "기타",
+"release_price": 847000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M290": {
+"petname": "SHW-M290",
+"name": "갤럭시 지오",
+"model": "SHW-M290",
+"generation": "기타",
+"release_price": 550000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M190": {
+"petname": "SHW-M190",
+"name": "갤럭시 호핀",
+"model": "SHW-M190",
+"generation": "기타",
+"release_price": 836000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M200": {
+"petname": "SHW-M200",
+"name": "넥서스 S",
+"model": "SHW-M200",
+"generation": "기타",
+"release_price": 704000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M240": {
+"petname": "SHW-M240",
+"name": "갤럭시 에이스",
+"model": "SHW-M240",
+"generation": "기타",
+"release_price": 699600.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+},
+"SHW-M130": {
+"petname": "SHW-M130",
+"name": "갤럭시 K",
+"model": "SHW-M130",
+"generation": "기타",
+"release_price": 550000.0,
+"reg": "2026-12-11 00:00:00",
+"grades": {
+"A": 1000,
+"B": 1000,
+"C": 1000,
+"D": 1000
+}
+}
+}
+},
+"camprice": {
+"label": "CamPrice 카메라 판매완료 표본 평균",
+"url": "https://camprice.kr",
+"basis": "거래완료",
+"checked": "2026-12-15",
+"items": {
+"sony-a7-v": {
+"slug": "sony-a7-v",
+"title": "소니 A7 V 중고 평균 239만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 2390000,
+"lo": 2060000,
+"hi": 2830000,
+"sold_lo": 1640000,
+"sold_hi": 2900000,
+"sold_avg": 2385000,
+"n_list": 19,
+"n": 4,
+"list_avg": 2806000,
+"gap_pct": 18
+},
+"sony-a1-ii": {
+"slug": "sony-a1-ii",
+"title": "소니 A1 II 중고 평균 592만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 5920000,
+"lo": 5850000,
+"hi": 5990000,
+"sold_lo": 5800000,
+"sold_hi": 6050000,
+"sold_avg": 5918000,
+"n_list": 4,
+"n": 5
+},
+"canon-eos-r6-iii": {
+"slug": "canon-eos-r6-iii",
+"title": "캐논 EOS R6 Mark III 중고 평균 251만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 2510000,
+"lo": 2280000,
+"hi": 2680000,
+"sold_lo": 1900000,
+"sold_hi": 3250000,
+"sold_avg": 2509000,
+"n_list": 16,
+"n": 16,
+"list_avg": 2818000,
+"gap_pct": 12
+},
+"canon-eos-r50": {
+"slug": "canon-eos-r50",
+"title": "캐논 EOS R50 중고 평균 65만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 650000,
+"lo": 620000,
+"hi": 700000,
+"sold_lo": 550000,
+"sold_hi": 700000,
+"sold_avg": 651000,
+"n_list": 7,
+"n": 7,
+"list_avg": 691000,
+"gap_pct": 6
+},
+"nikon-z6-iii": {
+"slug": "nikon-z6-iii",
+"title": "니콘 Z6 III 중고 평균 198만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 1980000,
+"lo": 1780000,
+"hi": 2250000,
+"sold_lo": 1300000,
+"sold_hi": 2680000,
+"sold_avg": 1981000,
+"n_list": 8,
+"n": 12
+},
+"nikon-z8": {
+"slug": "nikon-z8",
+"title": "니콘 Z8 중고 평균 303만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 3030000,
+"sold_lo": 2400000,
+"sold_hi": 3600000,
+"sold_avg": 3033000,
+"n_list": 4,
+"n": 3,
+"list_avg": 3200000,
+"gap_pct": 5
+},
+"fujifilm-x-t5": {
+"slug": "fujifilm-x-t5",
+"title": "후지필름 X-T5 중고 평균 170만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 1700000,
+"sold_lo": 1500000,
+"sold_hi": 1950000,
+"sold_avg": 1700000,
+"n_list": 13,
+"n": 3
+},
+"panasonic-lumix-s5-ii": {
+"slug": "panasonic-lumix-s5-ii",
+"title": "Lumix S5 II 중고 평균 151만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 1510000,
+"sold_lo": 1300000,
+"sold_hi": 1900000,
+"sold_avg": 1506000,
+"n_list": 4,
+"n": 3,
+"list_avg": 1638000,
+"gap_pct": 9
+},
+"leica-q3": {
+"slug": "leica-q3",
+"title": "라이카 Q3 중고 평균 726만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"lo": 6700000,
+"hi": 7600000,
+"sold_lo": 6200000,
+"sold_hi": 9000000,
+"sold_avg": 7257000,
+"n_list": 3,
+"n": 7
+},
+"leica-m11": {
+"slug": "leica-m11",
+"title": "라이카 M11 중고 시세 — 중고 매물 가성비 분석 | CamPrice"
+},
+"gopro-hero13-black": {
+"slug": "gopro-hero13-black",
+"title": "고프로 GoPro HERO13 Black 중고 평균 43만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"lo": 350000,
+"hi": 450000,
+"sold_lo": 300000,
+"sold_hi": 670000,
+"sold_avg": 426000,
+"n_list": 18,
+"n": 12,
+"list_avg": 470000,
+"gap_pct": 10
+},
+"sony-zv-e1": {
+"slug": "sony-zv-e1",
+"title": "소니 ZV-E1 중고 평균 163만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 1630000,
+"lo": 1590000,
+"hi": 1740000,
+"sold_lo": 1400000,
+"sold_hi": 1800000,
+"sold_avg": 1632000,
+"n_list": 6,
+"n": 10
+},
+"sony-fx3": {
+"slug": "sony-fx3",
+"title": "소니 FX3 중고 평균 332만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 3320000,
+"lo": 3130000,
+"hi": 3900000,
+"sold_lo": 1700000,
+"sold_hi": 4000000,
+"sold_avg": 3321000,
+"n_list": 5,
+"n": 7,
+"list_avg": 4429000,
+"gap_pct": 33
+},
+"sony-zv-e10-ii": {
+"slug": "sony-zv-e10-ii",
+"title": "소니 ZV-E10 II 중고 평균 86만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 860000,
+"lo": 820000,
+"hi": 910000,
+"sold_lo": 750000,
+"sold_hi": 940000,
+"sold_avg": 858000,
+"n_list": 6,
+"n": 7,
+"list_avg": 975000,
+"gap_pct": 14
+},
+"sony-a7c-ii": {
+"slug": "sony-a7c-ii",
+"title": "소니 A7C II 중고 평균 168만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 1680000,
+"lo": 1610000,
+"hi": 1800000,
+"sold_lo": 1200000,
+"sold_hi": 2300000,
+"sold_avg": 1683000,
+"n_list": 91,
+"n": 19
+},
+"canon-g7x-mark-iii": {
+"slug": "canon-g7x-mark-iii",
+"title": "페이지를 찾을 수 없습니다 | CamPrice"
+},
+"nikon-coolpix-p1100": {
+"slug": "nikon-coolpix-p1100",
+"title": "페이지를 찾을 수 없습니다 | CamPrice"
+},
+"fujifilm-gfx100s-ii": {
+"slug": "fujifilm-gfx100s-ii",
+"title": "페이지를 찾을 수 없습니다 | CamPrice"
+},
+"panasonic-lumix-gh7": {
+"slug": "panasonic-lumix-gh7",
+"title": "페이지를 찾을 수 없습니다 | CamPrice"
+},
+"om-system-om-1-ii": {
+"slug": "om-system-om-1-ii",
+"title": "페이지를 찾을 수 없습니다 | CamPrice"
+},
+"canon-eos-r5-ii": {
+"slug": "canon-eos-r5-ii",
+"title": "캐논 EOS R5 Mark II 중고 평균 377만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"avg": 3770000,
+"lo": 3600000,
+"hi": 4050000,
+"sold_lo": 3100000,
+"sold_hi": 4350000,
+"sold_avg": 3766000,
+"n_list": 17,
+"n": 14
+},
+"fujifilm-gfx-100s-ii": {
+"slug": "fujifilm-gfx-100s-ii",
+"title": "후지필름 GFX 100S II 중고 평균 525만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"n_list": 1,
+"n": 0
+},
+"panasonic-lumix-dc-gh7": {
+"slug": "panasonic-lumix-dc-gh7",
+"title": "Lumix DC-GH7 중고 평균 263만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"n_list": 2,
+"n": 0
+},
+"canon-powershot-g7x-mark-iii": {
+"slug": "canon-powershot-g7x-mark-iii",
+"title": "페이지를 찾을 수 없습니다 | CamPrice"
+},
+"dji-osmo-pocket-4": {
+"slug": "dji-osmo-pocket-4",
+"title": "DJI Osmo Pocket 4 중고 평균 59만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"lo": 500000,
+"hi": 710000,
+"sold_lo": 280000,
+"sold_hi": 830000,
+"sold_avg": 592000,
+"n_list": 62,
+"n": 20,
+"list_avg": 633000,
+"gap_pct": 7
+},
+"dji-osmo-action-6": {
+"slug": "dji-osmo-action-6",
+"title": "DJI Osmo Action 6 중고 평균 55만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"lo": 520000,
+"hi": 600000,
+"sold_lo": 450000,
+"sold_hi": 620000,
+"sold_avg": 555000,
+"n_list": 28,
+"n": 12
+},
+"insta360-go-3s": {
+"slug": "insta360-go-3s",
+"title": "인스타360 GO 3S 중고 평균 30만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"sold_lo": 270000,
+"sold_hi": 340000,
+"sold_avg": 297000,
+"n_list": 21,
+"n": 3,
+"list_avg": 342000,
+"gap_pct": 15
+},
+"insta360-ace-pro-2": {
+"slug": "insta360-ace-pro-2",
+"title": "인스타360 Ace Pro 2 중고 평균 43만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"lo": 380000,
+"hi": 490000,
+"sold_lo": 280000,
+"sold_hi": 590000,
+"sold_avg": 434000,
+"n_list": 23,
+"n": 27,
+"list_avg": 521000,
+"gap_pct": 20
+},
+"insta360-x5": {
+"slug": "insta360-x5",
+"title": "인스타360 X5 중고 평균 57만원 — 시세 대비 싼 매물 분석 | CamPrice",
+"lo": 490000,
+"hi": 620000,
+"sold_lo": 420000,
+"sold_hi": 750000,
+"sold_avg": 566000,
+"n_list": 35,
+"n": 7,
+"list_avg": 638000,
+"gap_pct": 13
+},
+"dji-mini-5-pro": {
+"slug": "dji-mini-5-pro",
+"title": "페이지를 찾을 수 없습니다 | CamPrice"
+}
+}
+},
+"joongna": {
+"label": "중고나라 시세조회 EXECUTION(판매가=체결가)",
+"url": "https://web.joongna.com/search-price",
+"basis": "거래완료",
+"checked": "2026-12-15",
+"items": {
+"ipad_pro13": {
+"BID": {
+"n": 47,
+"med": 1750000,
+"p25": 1700000,
+"p75": 1840000,
+"p10": 1650000,
+"p90": 1900000,
+"min": 1550000,
+"max": 1950000,
+"last_avg": 1900000,
+"last_date": "2026-12-15",
+"titles": [
+"아이패드프로m5 13인치 셀룰러256",
+"아이패드프로 m5 13인치 256gb 셀룰러 스페이스그레이 +애플펜슬",
+"아이패드 프로 13 M5 WiFi 256GB 실버 MDYK4KH/A",
+"아이패드프로 13 M5 셀룰러 256g + 애플펜슬",
+"아이패드 프로 13(m5) 셀룰러 256gb,애플매직키보드,애플펜슬 일괄판매합니다",
+"아이패드프로 m5 13인치 스페이스블랙 256gb wifi모델 판매합니다",
+"(마지막 가격) 애케플 아이패드 프로 M5 13 와이파이 256 + 매직 키보드 + 애플펜슬 프로",
+"아이패드 프로m5 13 256g+애플펜슬프로+케이스"
+]
+},
+"EXECUTION": {
+"n": 17,
+"med": 1700000,
+"p25": 1650000,
+"p75": 1800000,
+"p10": 1650000,
+"p90": 1808000,
+"min": 1550000,
+"max": 1850000,
+"last_avg": 1725000,
+"last_date": "2026-12-11",
+"titles": [
+"아이패드프로m5 13인치 셀룰러256",
+"아이패드프로 m5 13인치 256gb 셀룰러 스페이스그레이 +애플펜슬",
+"아이패드 프로 13 M5 WiFi 256GB 실버 MDYK4KH/A",
+"아이패드프로 13 M5 셀룰러 256g + 애플펜슬",
+"아이패드 프로 13(m5) 셀룰러 256gb,애플매직키보드,애플펜슬 일괄판매합니다",
+"아이패드프로 m5 13인치 스페이스블랙 256gb wifi모델 판매합니다",
+"(마지막 가격) 애케플 아이패드 프로 M5 13 와이파이 256 + 매직 키보드 + 애플펜슬 프로",
+"아이패드 프로m5 13 256g+애플펜슬프로+케이스"
+]
+},
+"kw": "아이패드 프로 13 M5 256",
+"url": "https://web.joongna.com/search-price/%EC%95%84%EC%9D%B4%ED%8C%A8%EB%93%9C%20%ED%94%84%EB%A1%9C%2013%20M5%20256"
+},
+"ipad_pro11": {
+"BID": {
+"n": 112,
+"med": 1350000,
+"p25": 1200000,
+"p75": 1455000,
+"p10": 1091000,
+"p90": 1500000,
+"min": 850000,
+"max": 1555555,
+"last_avg": 1250000,
+"last_date": "2026-12-15",
+"titles": [
+"아이패드 프로 11인치(M5) Wi-Fi 256GB 스페이스 블랙(스탠다드 글래스, 국내 정발판) 미개봉 새상품",
+"아이패드 프로 11 (M5) 실버 256GB 와이파이",
+"애플 아이패드 프로 11 M5 Wi-Fi+셀룰러 2TB",
+"아이패드 프로 11 m5 256gb + 정품 매직키보드",
+"정품 아이패드프로 11형 매직 키보드 (M4, M5 모델 호환)",
+"아이패드프로11 m5 셀룰러",
+"애플 아이패드 프로 (M5) 512기가 11인치 실버",
+"아이패드 프로 M5 11,13 미개봉 새상품"
+]
+},
+"EXECUTION": {
+"n": 45,
+"med": 1300000,
+"p25": 1200000,
+"p75": 1400000,
+"p10": 1030000,
+"p90": 1473000,
+"min": 300000,
+"max": 1565600,
+"last_avg": 1290000,
+"last_date": "2026-12-13",
+"titles": [
+"아이패드 프로 11인치(M5) Wi-Fi 256GB 스페이스 블랙(스탠다드 글래스, 국내 정발판) 미개봉 새상품",
+"아이패드 프로 11 (M5) 실버 256GB 와이파이",
+"애플 아이패드 프로 11 M5 Wi-Fi+셀룰러 2TB",
+"아이패드 프로 11 m5 256gb + 정품 매직키보드",
+"정품 아이패드프로 11형 매직 키보드 (M4, M5 모델 호환)",
+"아이패드프로11 m5 셀룰러",
+"애플 아이패드 프로 (M5) 512기가 11인치 실버",
+"아이패드 프로 M5 11,13 미개봉 새상품"
+]
+},
+"kw": "아이패드 프로 11 M5",
+"url": "https://web.joongna.com/search-price/%EC%95%84%EC%9D%B4%ED%8C%A8%EB%93%9C%20%ED%94%84%EB%A1%9C%2011%20M5"
+},
+"ipad_air13": {
+"BID": {
+"n": 35,
+"med": 1150000,
+"p25": 1100000,
+"p75": 1281500,
+"p10": 1000000,
+"p90": 1336000,
+"min": 950000,
+"max": 1400000,
+"last_avg": 1340000,
+"last_date": "2026-12-14",
+"titles": [
+"아이패드에어m4 13 1tb wifi 매직키보드 새재품급",
+"애플 iPad Air 13(M4) 스페이스 그레이 128GB",
+"(미개봉)애플 아이패드 에어 M4 13 512G",
+"(새상품) 아이패드 에어 13 M4 셀룰러 512GB",
+"미개봉 아이패드에어13(m4) 512g wifi+cellular모델",
+"아이패드 에어 13 m4 8세대 128 스페이스그레이+애플펜슬프로 미개봉 새상품",
+"아이패드 에어 13 m4 8세대 128 스페이스그레이 미개봉 새상품",
+"아이패드 에어 13 m4 8세대 256 블루+애플펜슬프로 미개봉 새상품"
+]
+},
+"EXECUTION": {
+"n": 15,
+"med": 1100000,
+"p25": 1025000,
+"p75": 1150000,
+"p10": 938000,
+"p90": 1200000,
+"min": 900000,
+"max": 1250000,
+"last_avg": 1050000,
+"last_date": "2026-12-12",
+"titles": [
+"아이패드에어m4 13 1tb wifi 매직키보드 새재품급",
+"애플 iPad Air 13(M4) 스페이스 그레이 128GB",
+"(미개봉)애플 아이패드 에어 M4 13 512G",
+"(새상품) 아이패드 에어 13 M4 셀룰러 512GB",
+"미개봉 아이패드에어13(m4) 512g wifi+cellular모델",
+"아이패드 에어 13 m4 8세대 128 스페이스그레이+애플펜슬프로 미개봉 새상품",
+"아이패드 에어 13 m4 8세대 128 스페이스그레이 미개봉 새상품",
+"아이패드 에어 13 m4 8세대 256 블루+애플펜슬프로 미개봉 새상품"
+]
+},
+"kw": "아이패드 에어 13 M4",
+"url": "https://web.joongna.com/search-price/%EC%95%84%EC%9D%B4%ED%8C%A8%EB%93%9C%20%EC%97%90%EC%96%B4%2013%20M4"
+},
+"ipad_air11": {
+"BID": {
+"n": 72,
+"med": 950000,
+"p25": 900000,
+"p75": 1074500,
+"p10": 841000,
+"p90": 1150000,
+"min": 800000,
+"max": 1150000,
+"last_avg": 925000,
+"last_date": "2026-12-15",
+"titles": [
+"(미개봉) 아이패드 에어 11인치 256GB m4 +애플펜슬 프로",
+"미개봉 애플 아이패드 에어 11 M4 128GB",
+"아이패드 에어11 m4 애캐플+팬슬+필름+케이스",
+"아이패드 에어11 M4 애플펜슬 프로",
+"미개봉 아이패드 에어11 M4 256GB WiFi 미개봉 팝니다",
+"미개봉 아이패드 에어11 m4 128g wifi 스그컬러",
+"미개봉) 애플 아이패드 에어11 M4 Wi-Fi 128GB 블루",
+"애플 아이패드 에어 11 M4 256GB"
+]
+},
+"EXECUTION": {
+"n": 23,
+"med": 960000,
+"p25": 870000,
+"p75": 1044000,
+"p10": 804000,
+"p90": 1100000,
+"min": 750000,
+"max": 1150000,
+"last_avg": 860000,
+"last_date": "2026-12-13",
+"titles": [
+"(미개봉) 아이패드 에어 11인치 256GB m4 +애플펜슬 프로",
+"미개봉 애플 아이패드 에어 11 M4 128GB",
+"아이패드 에어11 m4 애캐플+팬슬+필름+케이스",
+"아이패드 에어11 M4 애플펜슬 프로",
+"미개봉 아이패드 에어11 M4 256GB WiFi 미개봉 팝니다",
+"미개봉 아이패드 에어11 m4 128g wifi 스그컬러",
+"미개봉) 애플 아이패드 에어11 M4 Wi-Fi 128GB 블루",
+"애플 아이패드 에어 11 M4 256GB"
+]
+},
+"kw": "아이패드 에어 11 M4",
+"url": "https://web.joongna.com/search-price/%EC%95%84%EC%9D%B4%ED%8C%A8%EB%93%9C%20%EC%97%90%EC%96%B4%2011%20M4"
+},
+"ipad_mini": {
+"BID": {
+"n": 117,
+"med": 620000,
+"p25": 580000,
+"p75": 665000,
+"p10": 550000,
+"p90": 714000,
+"min": 549000,
+"max": 760000,
+"last_avg": 680000,
+"last_date": "2026-12-15",
+"titles": [
+"아이패드 미니 7 셀룰러 5G / 스타라이트 / 128GB Storage",
+"미개봉 아이패드 미니 7 128 셀룰러 블루",
+"애플 아이패드 미니 7세대 (A17pro) S급 스타라이트",
+"아이패드 미니7 256GB 셀룰러 스그 | 배터리100%·애케플27.03·풀박스",
+"아이패드 미니 7세대 A17 Pro 그레이 128GB, Wi-Fi",
+"[S급/배터리100%] 아이패드 미니 7세대 256GB Wi-Fi 스페이스 그레이 풀박스",
+"(S급) 아이패드 미니 7 (A17pro) 128기가 + 셀룰러 모델",
+"아이패드 미니 7 A17 pro 128GB Wi-Fi 풀박 + 애플 펜슬 프로 + 정품 케이스"
+]
+},
+"EXECUTION": {
+"n": 52,
+"med": 605000,
+"p25": 577500,
+"p75": 650000,
+"p10": 550000,
+"p90": 689000,
+"min": 550000,
+"max": 710000,
+"last_avg": 595000,
+"last_date": "2026-12-13",
+"titles": [
+"아이패드 미니 7 셀룰러 5G / 스타라이트 / 128GB Storage",
+"미개봉 아이패드 미니 7 128 셀룰러 블루",
+"애플 아이패드 미니 7세대 (A17pro) S급 스타라이트",
+"아이패드 미니7 256GB 셀룰러 스그 | 배터리100%·애케플27.03·풀박스",
+"아이패드 미니 7세대 A17 Pro 그레이 128GB, Wi-Fi",
+"[S급/배터리100%] 아이패드 미니 7세대 256GB Wi-Fi 스페이스 그레이 풀박스",
+"(S급) 아이패드 미니 7 (A17pro) 128기가 + 셀룰러 모델",
+"아이패드 미니 7 A17 pro 128GB Wi-Fi 풀박 + 애플 펜슬 프로 + 정품 케이스"
+]
+},
+"kw": "아이패드 미니 7",
+"url": "https://web.joongna.com/search-price/%EC%95%84%EC%9D%B4%ED%8C%A8%EB%93%9C%20%EB%AF%B8%EB%8B%88%207"
+},
+"ipad_base": {
+"BID": {
+"n": 71,
+"med": 500000,
+"p25": 450000,
+"p75": 530000,
+"p10": 420000,
+"p90": 550000,
+"min": 410000,
+"max": 570000,
+"last_avg": 440000,
+"last_date": "2026-12-15",
+"titles": [
+"SSS급 배터리상태100)아이패드a16 실버",
+"아이패드a16 애플펜슬 1세대 포함",
+"Apple 정품 매직 키보드 폴리오 iPad(A16 모델)용 신상품급",
+"아이패드 11세대 A16 wi-fi 128GB",
+"애플 아이패드A16 s급 배터리100+애플펜슬",
+"아이패드 a16 128 실버",
+"아이패드 11세대 a16 wifi 128gb",
+"미개봉 아이패드 11 a16 128 실버 와이파이 팝니다!!"
+]
+},
+"EXECUTION": {
+"n": 41,
+"med": 450000,
+"p25": 410000,
+"p75": 510000,
+"p10": 400000,
+"p90": 530000,
+"min": 400000,
+"max": 530000,
+"last_avg": 500000,
+"last_date": "2026-12-13",
+"titles": [
+"SSS급 배터리상태100)아이패드a16 실버",
+"아이패드a16 애플펜슬 1세대 포함",
+"Apple 정품 매직 키보드 폴리오 iPad(A16 모델)용 신상품급",
+"아이패드 11세대 A16 wi-fi 128GB",
+"애플 아이패드A16 s급 배터리100+애플펜슬",
+"아이패드 a16 128 실버",
+"아이패드 11세대 a16 wifi 128gb",
+"미개봉 아이패드 11 a16 128 실버 와이파이 팝니다!!"
+]
+},
+"kw": "아이패드 A16",
+"url": "https://web.joongna.com/search-price/%EC%95%84%EC%9D%B4%ED%8C%A8%EB%93%9C%20A16"
+},
+"macbook_air13": {
+"BID": {
+"n": 60,
+"med": 1800000,
+"p25": 1622500,
+"p75": 1872500,
+"p10": 1550000,
+"p90": 1920000,
+"min": 1500000,
+"max": 1920000,
+"last_avg": 1500000,
+"last_date": "2026-12-15",
+"titles": [
+"새상품급 맥북에어 13인치 M5 배터리 100",
+"맥북 에어 13인치 m5 24gb 1tb",
+"맥북에어m5 13인치 기본모델 팝니다(미사용-단순개봉)",
+"SSS급 Apple 맥북 에어 13 M5칩 스카이 블루/ M5 10코어/512GB/4GB/10월구입",
+"맥북에어 M5 13인치 실버 24GB / 1TB 신품급 판매합니다.",
+"S급 ) 맥북 에어 M5 13인치 16gb 512ssd 스카이블루",
+"맥북에어 13인치 M5 16 512 실버",
+"맥북에어 m5 13인치 24g 512"
+]
+},
+"EXECUTION": {
+"n": 16,
+"med": 1750000,
+"p25": 1622500,
+"p75": 1850000,
+"p10": 1600000,
+"p90": 2000000,
+"min": 1550000,
+"max": 2000000,
+"last_avg": 2000000,
+"last_date": "2026-12-13",
+"titles": [
+"새상품급 맥북에어 13인치 M5 배터리 100",
+"맥북 에어 13인치 m5 24gb 1tb",
+"맥북에어m5 13인치 기본모델 팝니다(미사용-단순개봉)",
+"SSS급 Apple 맥북 에어 13 M5칩 스카이 블루/ M5 10코어/512GB/4GB/10월구입",
+"맥북에어 M5 13인치 실버 24GB / 1TB 신품급 판매합니다.",
+"S급 ) 맥북 에어 M5 13인치 16gb 512ssd 스카이블루",
+"맥북에어 13인치 M5 16 512 실버",
+"맥북에어 m5 13인치 24g 512"
+]
+},
+"kw": "맥북 에어 13 M5",
+"url": "https://web.joongna.com/search-price/%EB%A7%A5%EB%B6%81%20%EC%97%90%EC%96%B4%2013%20M5"
+},
+"macbook_air15": {
+"BID": {
+"n": 46,
+"med": 1890000,
+"p25": 1850000,
+"p75": 1997500,
+"p10": 1715000,
+"p90": 2075000,
+"min": 1700000,
+"max": 2180000,
+"last_avg": 1850000,
+"last_date": "2026-12-15",
+"titles": [
+"맥북 에어 15 m5 24 / 512 스카이블루",
+"[신품급] 맥북 에어 15 M5, 실버, 24GB, 512GB",
+"애플 맥북 에어m5 15인치 스카이 블루 32GB 1TB",
+"(미개봉) 맥북에어 m5 실버 15인치 16/512 팝니다!!",
+"맥북 에어 15 M5 32GB/1TB 미드나이트 단순개봉 새상품급",
+"(안전결제 가능) 맥북 에어 15 m5 24 / 512 스카이블루",
+"[미개봉] 맥북에어 15 M5 24GB 1Tb 실버 팝니다",
+"맥북에어 15인치 미드나이트 m5 512g 램16기가"
+]
+},
+"EXECUTION": {
+"n": 11,
+"med": 1800000,
+"p25": 1740000,
+"p75": 1900000,
+"p10": 1700000,
+"p90": 1900000,
+"min": 1700000,
+"max": 1900000,
+"last_avg": 1750000,
+"last_date": "2026-12-10",
+"titles": [
+"맥북 에어 15 m5 24 / 512 스카이블루",
+"[신품급] 맥북 에어 15 M5, 실버, 24GB, 512GB",
+"애플 맥북 에어m5 15인치 스카이 블루 32GB 1TB",
+"(미개봉) 맥북에어 m5 실버 15인치 16/512 팝니다!!",
+"맥북 에어 15 M5 32GB/1TB 미드나이트 단순개봉 새상품급",
+"(안전결제 가능) 맥북 에어 15 m5 24 / 512 스카이블루",
+"[미개봉] 맥북에어 15 M5 24GB 1Tb 실버 팝니다",
+"맥북에어 15인치 미드나이트 m5 512g 램16기가"
+]
+},
+"kw": "맥북 에어 15 M5",
+"url": "https://web.joongna.com/search-price/%EB%A7%A5%EB%B6%81%20%EC%97%90%EC%96%B4%2015%20M5"
+},
+"macbook_pro14": {
+"BID": {
+"n": 46,
+"med": 2825000,
+"p25": 2567500,
+"p75": 3287500,
+"p10": 2500000,
+"p90": 3600000,
+"min": 2300000,
+"max": 4300000,
+"last_avg": 2945000,
+"last_date": "2026-12-15",
+"titles": [
+"맥북 M5 pro 14인치 24gb 1tb 스페이스블랙 컷칩(애플케어 포함)",
+"[미개봉 새상품] Apple 맥북 프로 14 M5칩 실버(M5 10코어, 1TB, 16GB)",
+"[미개봉] 맥북 프로 14 M5 Pro 칩 및 PROLED XDR 스페이스 블랙 18코어 CPU",
+"Apple MacBook Pro 14인치 고사양 모델 M5 Pro CTO 64GB 2TB (애케플)",
+"애플 맥북 프로 14 M5 24GB 512GB",
+"맥북 프로 14 M5 32GB 1TB 스페이스 블랙",
+"(미개봉)맥북 프로 14 M5 32gb/1t 실버",
+"풀박스 맥북 프로 14인치 M5 Pro (48GB / 1TB / 나노텍스쳐 / 140W 업글)"
+]
+},
+"EXECUTION": {
+"n": 16,
+"med": 2650000,
+"p25": 2537500,
+"p75": 2825000,
+"p10": 2290000,
+"p90": 3175000,
+"min": 2000000,
+"max": 3400000,
+"last_avg": 2725000,
+"last_date": "2026-12-11",
+"titles": [
+"맥북 M5 pro 14인치 24gb 1tb 스페이스블랙 컷칩(애플케어 포함)",
+"[미개봉 새상품] Apple 맥북 프로 14 M5칩 실버(M5 10코어, 1TB, 16GB)",
+"[미개봉] 맥북 프로 14 M5 Pro 칩 및 PROLED XDR 스페이스 블랙 18코어 CPU",
+"Apple MacBook Pro 14인치 고사양 모델 M5 Pro CTO 64GB 2TB (애케플)",
+"애플 맥북 프로 14 M5 24GB 512GB",
+"맥북 프로 14 M5 32GB 1TB 스페이스 블랙",
+"(미개봉)맥북 프로 14 M5 32gb/1t 실버",
+"풀박스 맥북 프로 14인치 M5 Pro (48GB / 1TB / 나노텍스쳐 / 140W 업글)"
+]
+},
+"kw": "맥북 프로 14 M5",
+"url": "https://web.joongna.com/search-price/%EB%A7%A5%EB%B6%81%20%ED%94%84%EB%A1%9C%2014%20M5"
+},
+"macbook_pro16": {
+"BID": {
+"n": 58,
+"med": 3650000,
+"p25": 3343750,
+"p75": 4300000,
+"p10": 2570000,
+"p90": 5060000,
+"min": 2390000,
+"max": 5690000,
+"last_avg": 3800000,
+"last_date": "2026-12-14",
+"titles": [
+"맥북프로 16인치 M5 Max, 48GB, 2TB, 스페이스 블랙 미개봉 판매합니다",
+"맥북프로 m5 512/16 스페이스 블랙 미개봉팝니다(일어자판)",
+"급처) 맥북프로 16 M5 Max 128GB 2TB 영문자판",
+"맥북프로 14인치 M5 16GB 1TB 스페이스 블랙 풀박스",
+"맥북프로 Proled 16 M5Pro 실버색상 (미개봉)",
+"맥북프로 14 M5 16gb 512gb",
+"[미개봉]애플 맥북프로 16 M5 Pro 48GB 1TB 노트북",
+"맥북프로14 m5 16/512 스페이스그레이 + 파우치"
+]
+},
+"EXECUTION": {
+"n": 19,
+"med": 3800000,
+"p25": 3223500,
+"p75": 4125000,
+"p10": 2398000,
+"p90": 4810000,
+"min": 2250000,
+"max": 5500000,
+"last_avg": 3800000,
+"last_date": "2026-12-14",
+"titles": [
+"맥북프로 16인치 M5 Max, 48GB, 2TB, 스페이스 블랙 미개봉 판매합니다",
+"맥북프로 m5 512/16 스페이스 블랙 미개봉팝니다(일어자판)",
+"급처) 맥북프로 16 M5 Max 128GB 2TB 영문자판",
+"맥북프로 14인치 M5 16GB 1TB 스페이스 블랙 풀박스",
+"맥북프로 Proled 16 M5Pro 실버색상 (미개봉)",
+"맥북프로 14 M5 16gb 512gb",
+"[미개봉]애플 맥북프로 16 M5 Pro 48GB 1TB 노트북",
+"맥북프로14 m5 16/512 스페이스그레이 + 파우치"
+]
+},
+"kw": "맥북프로 16 M5",
+"url": "https://web.joongna.com/search-price/%EB%A7%A5%EB%B6%81%ED%94%84%EB%A1%9C%2016%20M5"
+},
+"macbook_neo": {
+"BID": {
+"n": 57,
+"med": 850000,
+"p25": 760000,
+"p75": 900000,
+"p10": 750000,
+"p90": 930000,
+"min": 750000,
+"max": 950000,
+"last_avg": 800000,
+"last_date": "2026-12-14",
+"titles": [
+"파이널컷,로직0 | 맥북 네오 실버 기본형 | 배터리 14회·100% | 보증 27년 3월",
+"맥북 네오 사기꾼",
+"S급 ) 맥북 네오 512gb 실버",
+"미개봉 맥북네오 실버 블러쉬...최저가 99만",
+"미개봉 맥북네오 실버 블러쉬...최저가 99만",
+"맥북 네오 13인치 블러시 8G/256G 풀박스 팝니다 (보증 남음 / 배터리 100%)",
+"[미사용급] 맥북 네오 512GB 실버 영문 키보드",
+"맥북네오 기본형+매직마우스 판매합니다"
+]
+},
+"EXECUTION": {
+"n": 17,
+"med": 790000,
+"p25": 750000,
+"p75": 850000,
+"p10": 742000,
+"p90": 850000,
+"min": 725000,
+"max": 850000,
+"last_avg": 760000,
+"last_date": "2026-12-12",
+"titles": [
+"파이널컷,로직0 | 맥북 네오 실버 기본형 | 배터리 14회·100% | 보증 27년 3월",
+"맥북 네오 사기꾼",
+"S급 ) 맥북 네오 512gb 실버",
+"미개봉 맥북네오 실버 블러쉬...최저가 99만",
+"미개봉 맥북네오 실버 블러쉬...최저가 99만",
+"맥북 네오 13인치 블러시 8G/256G 풀박스 팝니다 (보증 남음 / 배터리 100%)",
+"[미사용급] 맥북 네오 512GB 실버 영문 키보드",
+"맥북네오 기본형+매직마우스 판매합니다"
+]
+},
+"kw": "맥북 네오",
+"url": "https://web.joongna.com/search-price/%EB%A7%A5%EB%B6%81%20%EB%84%A4%EC%98%A4"
+},
+"galaxy_book_pro": {
+"BID": {
+"n": 118,
+"med": 1500000,
+"p25": 1350000,
+"p75": 1650000,
+"p10": 1026000,
+"p90": 1749300,
+"min": 850000,
+"max": 1800000,
+"last_avg": 1500000,
+"last_date": "2026-12-15",
+"titles": [
+"갤럭시북5프로 360",
+"삼성 노트북 갤럭시북4 프로 NT960XGQ 16인치, 울트라5, 16G, 256G",
+"갤럭시 북5 프로 14인치 팝니다",
+"삼성 갤럭시북5 프로 16GB 256GB 노트북",
+"삼성 갤럭시북4 프로 NT940XGQ 터치모델 14인치 U5/16/SSD256 실버",
+"S급 갤럭시 북4 프로 16인치 노트북 울트라5 16램 SSD 256GB",
+"(급처) 삼성 갤럭시북5 프로 360 그레이",
+"[삼성] 갤럭시북 프로 13인치 NT930XDB-KC59S i5/8GB/256GB"
+]
+},
+"EXECUTION": {
+"n": 45,
+"med": 1500000,
+"p25": 1400000,
+"p75": 1650000,
+"p10": 1170000,
+"p90": 1749600,
+"min": 840000,
+"max": 1800000,
+"last_avg": 1500000,
+"last_date": "2026-12-13",
+"titles": [
+"갤럭시북5프로 360",
+"삼성 노트북 갤럭시북4 프로 NT960XGQ 16인치, 울트라5, 16G, 256G",
+"갤럭시 북5 프로 14인치 팝니다",
+"삼성 갤럭시북5 프로 16GB 256GB 노트북",
+"삼성 갤럭시북4 프로 NT940XGQ 터치모델 14인치 U5/16/SSD256 실버",
+"S급 갤럭시 북4 프로 16인치 노트북 울트라5 16램 SSD 256GB",
+"(급처) 삼성 갤럭시북5 프로 360 그레이",
+"[삼성] 갤럭시북 프로 13인치 NT930XDB-KC59S i5/8GB/256GB"
+]
+},
+"kw": "갤럭시북5 프로",
+"url": "https://web.joongna.com/search-price/%EA%B0%A4%EB%9F%AD%EC%8B%9C%EB%B6%815%20%ED%94%84%EB%A1%9C"
+},
+"galaxy_book": {
+"BID": {
+"n": 142,
+"med": 1375000,
+"p25": 927500,
+"p75": 1550000,
+"p10": 750000,
+"p90": 1659000,
+"min": 600000,
+"max": 1749000,
+"last_avg": 1475000,
+"last_date": "2026-12-15",
+"titles": [
+"갤럭시북5프로 360",
+"갤럭시 북5 Core Ultra 7 512GB 노트북",
+"갤럭시북S 512GB [ 인텔 i5 10세대 ] 2023년 구매품",
+"삼성 노트북 갤럭시북4 프로 NT960XGQ 16인치, 울트라5, 16G, 256G",
+"갤럭시 북5 프로 14인치 팝니다",
+"삼성 갤럭시북5 프로 16GB 256GB 노트북",
+"갤럭시북3GO 5G+정품 고급 파우치",
+"삼성 갤럭시북4 프로 NT940XGQ 터치모델 14인치 U5/16/SSD256 실버"
+]
+},
+"EXECUTION": {
+"n": 65,
+"med": 1400000,
+"p25": 950000,
+"p75": 1600000,
+"p10": 714400,
+"p90": 1700000,
+"min": 550000,
+"max": 1750000,
+"last_avg": 590000,
+"last_date": "2026-12-14",
+"titles": [
+"갤럭시북5프로 360",
+"갤럭시 북5 Core Ultra 7 512GB 노트북",
+"갤럭시북S 512GB [ 인텔 i5 10세대 ] 2023년 구매품",
+"삼성 노트북 갤럭시북4 프로 NT960XGQ 16인치, 울트라5, 16G, 256G",
+"갤럭시 북5 프로 14인치 팝니다",
+"삼성 갤럭시북5 프로 16GB 256GB 노트북",
+"갤럭시북3GO 5G+정품 고급 파우치",
+"삼성 갤럭시북4 프로 NT940XGQ 터치모델 14인치 U5/16/SSD256 실버"
+]
+},
+"kw": "갤럭시북5",
+"url": "https://web.joongna.com/search-price/%EA%B0%A4%EB%9F%AD%EC%8B%9C%EB%B6%815"
+},
+"lg_gram": {
+"BID": {
+"n": 154,
+"med": 950000,
+"p25": 800000,
+"p75": 1200000,
+"p10": 691600,
+"p90": 1434000,
+"min": 670000,
+"max": 1600000,
+"last_avg": 950000,
+"last_date": "2026-12-15",
+"titles": [
+"LG 그램 프로 AI 2026 16인치 단순 1회 개봉 16Z90U-KU7EK 울트라X7 32GB 2TB",
+"LG 그램 프로16 16ZD90SP-GX56K 울트라5 16GB 144Hz",
+"LG 그램 16인치 i7 / RAM 32GB / RTX 3050 신품급 풀박스 판매",
+"LG 2025 그램 Pro 360 16 코어Ultra5 애로우레이크 옵시디안 블랙 512GB 16GB 새상품 팝니다",
+"LG 그램 노트북 16인치 16Z95U-GS5WK(12월16일 하루 서울쪽직거래가능)",
+"i5-10세대,512G+16G!!>초슬림 LG그램15인치사무용노트북",
+"LG 그램 민트급 16인치 12코어 i5 태블릿 스타일 2in1 360 터치",
+"LG 그램 프로 16Z95U GS5MK (LG 노트북)"
+]
+},
+"EXECUTION": {
+"n": 52,
+"med": 800000,
+"p25": 667500,
+"p75": 1182500,
+"p10": 553000,
+"p90": 1438000,
+"min": 500000,
+"max": 1600000,
+"last_avg": 630375,
+"last_date": "2026-12-14",
+"titles": [
+"LG 그램 프로 AI 2026 16인치 단순 1회 개봉 16Z90U-KU7EK 울트라X7 32GB 2TB",
+"LG 그램 프로16 16ZD90SP-GX56K 울트라5 16GB 144Hz",
+"LG 그램 16인치 i7 / RAM 32GB / RTX 3050 신품급 풀박스 판매",
+"LG 2025 그램 Pro 360 16 코어Ultra5 애로우레이크 옵시디안 블랙 512GB 16GB 새상품 팝니다",
+"LG 그램 노트북 16인치 16Z95U-GS5WK(12월16일 하루 서울쪽직거래가능)",
+"i5-10세대,512G+16G!!>초슬림 LG그램15인치사무용노트북",
+"LG 그램 민트급 16인치 12코어 i5 태블릿 스타일 2in1 360 터치",
+"LG 그램 프로 16Z95U GS5MK (LG 노트북)"
+]
+},
+"kw": "LG 그램 16",
+"url": "https://web.joongna.com/search-price/LG%20%EA%B7%B8%EB%9E%A8%2016"
+},
+"apple_watch_series": {
+"BID": {
+"n": 49,
+"med": 550000,
+"p25": 500000,
+"p75": 720000,
+"p10": 500000,
+"p90": 784000,
+"min": 490000,
+"max": 800000,
+"last_avg": 590000,
+"last_date": "2026-12-14",
+"titles": [
+"애플워치 12 알루미늄 블랙배터리 100",
+"애플워치12",
+"애플워치 시리즈 12 블랙 42mm",
+"애플워치12 46mm 블랙 gps 단순개봉 풀박 팝니다!!",
+"애플워치12 블랙 46mm gps 블랙 스포츠 밴드 s/m",
+"애플워치12 42mm 내추럴 티타늄(애케플) 판매합니다.",
+"애플워치12 티타늄 46mm",
+"애플워치 12 래디언트 골드 티타늄"
+]
+},
+"EXECUTION": {
+"n": 24,
+"med": 582500,
+"p25": 520000,
+"p75": 800000,
+"p10": 500000,
+"p90": 800000,
+"min": 485000,
+"max": 850000,
+"last_avg": 800000,
+"last_date": "2026-12-14",
+"titles": [
+"애플워치 12 알루미늄 블랙배터리 100",
+"애플워치12",
+"애플워치 시리즈 12 블랙 42mm",
+"애플워치12 46mm 블랙 gps 단순개봉 풀박 팝니다!!",
+"애플워치12 블랙 46mm gps 블랙 스포츠 밴드 s/m",
+"애플워치12 42mm 내추럴 티타늄(애케플) 판매합니다.",
+"애플워치12 티타늄 46mm",
+"애플워치 12 래디언트 골드 티타늄"
+]
+},
+"kw": "애플워치 12",
+"url": "https://web.joongna.com/search-price/%EC%95%A0%ED%94%8C%EC%9B%8C%EC%B9%98%2012"
+},
+"apple_watch_ultra": {
+"BID": {
+"n": 18,
+"med": 960000,
+"p25": 932500,
+"p75": 1000000,
+"p10": 900000,
+"p90": 1050000,
+"min": 850000,
+"max": 1080000,
+"last_avg": 910000,
+"last_date": "2026-12-14",
+"titles": [
+"애플워치 울트라4 49mm 내추럴 미개봉 팔아요",
+"애플 워치 울트라4 미개봉 새제품",
+"애플워치 울트라4 티타늄 밀레니즈루프M 급처합니다~",
+"애플워치 울트라4 블랙 밀레니즈루프M S급 판매합니다",
+"애플워치 울트라4 49mm 내추럴 티타늄(S급/풀박스)",
+"(애케플)애플워치 울트라4 내추럴 저렴하게 급처합니다!",
+"(급처)애플워치 울트라4 블랙 티타늄 49mm 오션밴드 / 페어링만 해본 미사용",
+"애플워치 울트라 3 에르메스와 울트라4 블랙 교환"
+]
+},
+"EXECUTION": {
+"n": 11,
+"med": 930000,
+"p25": 900000,
+"p75": 950000,
+"p10": 840000,
+"p90": 990000,
+"min": 840000,
+"max": 1000000,
+"last_avg": 840000,
+"last_date": "2026-12-12",
+"titles": [
+"애플워치 울트라4 49mm 내추럴 미개봉 팔아요",
+"애플 워치 울트라4 미개봉 새제품",
+"애플워치 울트라4 티타늄 밀레니즈루프M 급처합니다~",
+"애플워치 울트라4 블랙 밀레니즈루프M S급 판매합니다",
+"애플워치 울트라4 49mm 내추럴 티타늄(S급/풀박스)",
+"(애케플)애플워치 울트라4 내추럴 저렴하게 급처합니다!",
+"(급처)애플워치 울트라4 블랙 티타늄 49mm 오션밴드 / 페어링만 해본 미사용",
+"애플워치 울트라 3 에르메스와 울트라4 블랙 교환"
+]
+},
+"kw": "애플워치 울트라 4",
+"url": "https://web.joongna.com/search-price/%EC%95%A0%ED%94%8C%EC%9B%8C%EC%B9%98%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%204"
+},
+"airpods_5": {
+"BID": {
+"n": 100,
+"med": 160000,
+"p25": 150000,
+"p75": 175000,
+"p10": 130000,
+"p90": 180000,
+"min": 90000,
+"max": 185000,
+"last_avg": 155000,
+"last_date": "2026-12-15",
+"titles": [
+"애플 에어팟5 미개봉 새상품 MKFW4KH/A (맥북 사은품)",
+"[미개봉] 애플 에어팟 5 액티브 노이즈 캔슬링",
+"에어팟5 노캔 무선충전(단순개봉)",
+"에어팟 5세대 노캔",
+"에어팟5 무선충전",
+"[미개봉] 에어팟 5세대 (무선충전, 노캔o, 국내정품, 새제품)",
+"[미개봉 매입] 에어팟 프로3,에어팟5,애플워치 SE3,버즈4,버즈4프로,워치9",
+"에어팟5"
+]
+},
+"EXECUTION": {
+"n": 46,
+"med": 170000,
+"p25": 152500,
+"p75": 180000,
+"p10": 145000,
+"p90": 188500,
+"min": 130000,
+"max": 190000,
+"last_avg": 170000,
+"last_date": "2026-12-14",
+"titles": [
+"애플 에어팟5 미개봉 새상품 MKFW4KH/A (맥북 사은품)",
+"[미개봉] 애플 에어팟 5 액티브 노이즈 캔슬링",
+"에어팟5 노캔 무선충전(단순개봉)",
+"에어팟 5세대 노캔",
+"에어팟5 무선충전",
+"[미개봉] 에어팟 5세대 (무선충전, 노캔o, 국내정품, 새제품)",
+"[미개봉 매입] 에어팟 프로3,에어팟5,애플워치 SE3,버즈4,버즈4프로,워치9",
+"에어팟5"
+]
+},
+"kw": "에어팟 5",
+"url": "https://web.joongna.com/search-price/%EC%97%90%EC%96%B4%ED%8C%9F%205"
+},
+"airpods_max2": {
+"BID": {
+"n": 31,
+"med": 460000,
+"p25": 450000,
+"p75": 500000,
+"p10": 430000,
+"p90": 515000,
+"min": 420000,
+"max": 535000,
+"last_avg": 450000,
+"last_date": "2026-12-15",
+"titles": [
+"에어팟 맥스2",
+"(새거급!) 에어팟 맥스 2(26년 9월 구매!)",
+"(새제품!)에어팟 맥스 2(26년 6월 제조!)+케이스추가!",
+"[미개봉] 에어팟 맥스 2 (USB-C) 미드나이트 정품 팝니다",
+"애플 정품 에어팟맥스 2 H2칩 미드나이트 색상 새제품급 팝니다",
+"에어팟맥스2 스타라이트",
+"에어팟 맥스 2 미드나잇 풀박스 (실착 2회 / 보증 27년 7월까지)",
+"에어팟 맥스2 팝니다"
+]
+},
+"EXECUTION": {
+"n": 13,
+"med": 480000,
+"p25": 430000,
+"p75": 500000,
+"p10": 420000,
+"p90": 501800,
+"min": 420000,
+"max": 510000,
+"last_avg": 500000,
+"last_date": "2026-12-13",
+"titles": [
+"에어팟 맥스2",
+"(새거급!) 에어팟 맥스 2(26년 9월 구매!)",
+"(새제품!)에어팟 맥스 2(26년 6월 제조!)+케이스추가!",
+"[미개봉] 에어팟 맥스 2 (USB-C) 미드나이트 정품 팝니다",
+"애플 정품 에어팟맥스 2 H2칩 미드나이트 색상 새제품급 팝니다",
+"에어팟맥스2 스타라이트",
+"에어팟 맥스 2 미드나잇 풀박스 (실착 2회 / 보증 27년 7월까지)",
+"에어팟 맥스2 팝니다"
+]
+},
+"kw": "에어팟 맥스 2",
+"url": "https://web.joongna.com/search-price/%EC%97%90%EC%96%B4%ED%8C%9F%20%EB%A7%A5%EC%8A%A4%202"
+},
+"sony_wf1000xm6": {
+"BID": {
+"n": 17,
+"med": 300000,
+"p25": 280000,
+"p75": 310000,
+"p10": 280000,
+"p90": 318000,
+"min": 280000,
+"max": 330000,
+"last_avg": 280000,
+"last_date": "2026-12-14",
+"titles": [
+"소니 WF-1000XM6 팝니다",
+"소니 이어폰 wf1000-xm6 그레이",
+"(거의 새것!) 소니 WF-1000XM6 블랙 풀박스 판매합니다",
+"소니 WF-1000XM6 무선 이어폰",
+"소니 wf-1000xm6",
+"소니 WF-1000XM6 (실리콘케이스+아즈라 이어팁 포함)",
+"소니 WF-1000XM6 이어폰 블랙 S급 풀박스",
+"소니 WF-1000XM6 무선 이어폰 미개봉"
+]
+},
+"EXECUTION": {
+"n": 18,
+"med": 300000,
+"p25": 300000,
+"p75": 315000,
+"p10": 300000,
+"p90": 330000,
+"min": 295000,
+"max": 330000,
+"last_avg": 330000,
+"last_date": "2026-11-30",
+"titles": [
+"소니 WF-1000XM6 팝니다",
+"소니 이어폰 wf1000-xm6 그레이",
+"(거의 새것!) 소니 WF-1000XM6 블랙 풀박스 판매합니다",
+"소니 WF-1000XM6 무선 이어폰",
+"소니 wf-1000xm6",
+"소니 WF-1000XM6 (실리콘케이스+아즈라 이어팁 포함)",
+"소니 WF-1000XM6 이어폰 블랙 S급 풀박스",
+"소니 WF-1000XM6 무선 이어폰 미개봉"
+]
+},
+"kw": "WF-1000XM6",
+"url": "https://web.joongna.com/search-price/WF-1000XM6"
+},
+"sony_wh1000xm6": {
+"BID": {
+"n": 35,
+"med": 332000,
+"p25": 312000,
+"p75": 350000,
+"p10": 300000,
+"p90": 376000,
+"min": 299800,
+"max": 390000,
+"last_avg": 332000,
+"last_date": "2026-12-14",
+"titles": [
+"소니 WH-1000XM6",
+"미개봉 쌔거 소니 Wh1000xm6 실버 / 블랙",
+"소니 WH-1000XM6 노이즈캔슬링 헤드셋 팝니다.",
+"(진열중고)소니정품 블루투스 노이즈켄슬링 헤드폰 WH-1000XM6 실버 풀박스",
+"소니 WH-1000XM6 헤드폰",
+"미개봉 소니 wh 1000xm6 블랙, 실버",
+"소니 WH-1000XM6 헤드폰",
+"소니 WH-1000XM6 무선 헤드폰"
+]
+},
+"EXECUTION": {
+"n": 15,
+"med": 310000,
+"p25": 300000,
+"p75": 345000,
+"p10": 294000,
+"p90": 350000,
+"min": 290000,
+"max": 350000,
+"last_avg": 300000,
+"last_date": "2026-12-12",
+"titles": [
+"소니 WH-1000XM6",
+"미개봉 쌔거 소니 Wh1000xm6 실버 / 블랙",
+"소니 WH-1000XM6 노이즈캔슬링 헤드셋 팝니다.",
+"(진열중고)소니정품 블루투스 노이즈켄슬링 헤드폰 WH-1000XM6 실버 풀박스",
+"소니 WH-1000XM6 헤드폰",
+"미개봉 소니 wh 1000xm6 블랙, 실버",
+"소니 WH-1000XM6 헤드폰",
+"소니 WH-1000XM6 무선 헤드폰"
+]
+},
+"kw": "WH-1000XM6",
+"url": "https://web.joongna.com/search-price/WH-1000XM6"
+},
+"switch2": {
+"BID": {
+"n": 32,
+"med": 632500,
+"p25": 600000,
+"p75": 662000,
+"p10": 571500,
+"p90": 679000,
+"min": 550000,
+"max": 710000,
+"last_avg": 670000,
+"last_date": "2026-12-14",
+"titles": [
+"닌텐도 스위치2 본체+게임28개+카메라+조이스틱 등등 일괄판매합니다.",
+"스위치2본체 시간의 오카리나 미개봉",
+"닌텐도 스위치2 포코피아 에디션 본체 미개봉 + 필름",
+"닌텐도 스위치 2 본체 + 게임 타이틀 4종 세트",
+"닌텐도 스위치2 본체 미개봉 새제품",
+"[미개봉] 닌텐도 스위치 2 본체 팝니다",
+"닌텐도 스위치2 본체와 조이콘",
+"닌텐도 스위치 2 본체 풀악세사리 미개봉 새상품"
+]
+},
+"EXECUTION": {
+"n": 12,
+"med": 595000,
+"p25": 565000,
+"p75": 600000,
+"p10": 550000,
+"p90": 600000,
+"min": 550000,
+"max": 655000,
+"last_avg": 550000,
+"last_date": "2026-12-11",
+"titles": [
+"닌텐도 스위치2 본체+게임28개+카메라+조이스틱 등등 일괄판매합니다.",
+"스위치2본체 시간의 오카리나 미개봉",
+"닌텐도 스위치2 포코피아 에디션 본체 미개봉 + 필름",
+"닌텐도 스위치 2 본체 + 게임 타이틀 4종 세트",
+"닌텐도 스위치2 본체 미개봉 새제품",
+"[미개봉] 닌텐도 스위치 2 본체 팝니다",
+"닌텐도 스위치2 본체와 조이콘",
+"닌텐도 스위치 2 본체 풀악세사리 미개봉 새상품"
+]
+},
+"kw": "스위치2 본체",
+"url": "https://web.joongna.com/search-price/%EC%8A%A4%EC%9C%84%EC%B9%982%20%EB%B3%B8%EC%B2%B4"
+},
+"switch_lite": {
+"BID": {
+"n": 95,
+"med": 140000,
+"p25": 120000,
+"p75": 157500,
+"p10": 107000,
+"p90": 185400,
+"min": 100000,
+"max": 200000,
+"last_avg": 120000,
+"last_date": "2026-12-15",
+"titles": [
+"닌텐도 스위치 라이트 판매합니다",
+"닌텐도스위치라이트",
+"닌텐도스위치 라이트 자시안 자마젠타 소드 실드 에디션 단품",
+"닌텐도 스위치 라이트 옐로우 + 스컬앤코 케이스/파우치",
+"닌텐도 스위치 라이트 터콰이즈+충전기",
+"닌텐도 스위치 라이트 그레이+충전기,냥발캡",
+"동숲하우징O)닌텐도 스위치 라이트 터콰이즈+충전기,파우치",
+"액정필름O)닌텐도 스위치 라이트 터콰이즈 단품"
+]
+},
+"EXECUTION": {
+"n": 33,
+"med": 110000,
+"p25": 95000,
+"p75": 140000,
+"p10": 90000,
+"p90": 150000,
+"min": 75000,
+"max": 160000,
+"last_avg": 100000,
+"last_date": "2026-12-13",
+"titles": [
+"닌텐도 스위치 라이트 판매합니다",
+"닌텐도스위치라이트",
+"닌텐도스위치 라이트 자시안 자마젠타 소드 실드 에디션 단품",
+"닌텐도 스위치 라이트 옐로우 + 스컬앤코 케이스/파우치",
+"닌텐도 스위치 라이트 터콰이즈+충전기",
+"닌텐도 스위치 라이트 그레이+충전기,냥발캡",
+"동숲하우징O)닌텐도 스위치 라이트 터콰이즈+충전기,파우치",
+"액정필름O)닌텐도 스위치 라이트 터콰이즈 단품"
+]
+},
+"kw": "닌텐도 스위치 라이트",
+"url": "https://web.joongna.com/search-price/%EB%8B%8C%ED%85%90%EB%8F%84%20%EC%8A%A4%EC%9C%84%EC%B9%98%20%EB%9D%BC%EC%9D%B4%ED%8A%B8"
+},
+"ps5": {
+"BID": {
+"n": 33,
+"med": 700000,
+"p25": 650000,
+"p75": 850000,
+"p10": 622000,
+"p90": 1110000,
+"min": 600000,
+"max": 1449000,
+"last_avg": 650000,
+"last_date": "2026-12-14",
+"titles": [
+"소니 플레이스테이션 5 CFI-1018A 본체",
+"소니 플레이스테이션 5 프로 2TB 본체",
+"플스5 PS5 디스크 에디션 본체 (CFI-1218A01)",
+"플레이스테이션 5 PRO 2TB 본체 거치대 수납 스탠드",
+"플레이스테이션 5 디지털 에디션 본체",
+"플레이스테이션 5 본체 및 무선 컨트롤러",
+"소니 플레이스테이션 5 본체",
+"PS5 슬림 본체 및 DualSense 무선 컨트롤러"
+]
+},
+"EXECUTION": {
+"n": 17,
+"med": 650000,
+"p25": 620000,
+"p75": 700000,
+"p10": 600000,
+"p90": 900000,
+"min": 590000,
+"max": 1150000,
+"last_avg": 650000,
+"last_date": "2026-12-13",
+"titles": [
+"소니 플레이스테이션 5 CFI-1018A 본체",
+"소니 플레이스테이션 5 프로 2TB 본체",
+"플스5 PS5 디스크 에디션 본체 (CFI-1218A01)",
+"플레이스테이션 5 PRO 2TB 본체 거치대 수납 스탠드",
+"플레이스테이션 5 디지털 에디션 본체",
+"플레이스테이션 5 본체 및 무선 컨트롤러",
+"소니 플레이스테이션 5 본체",
+"PS5 슬림 본체 및 DualSense 무선 컨트롤러"
+]
+},
+"kw": "PS5 본체",
+"url": "https://web.joongna.com/search-price/PS5%20%EB%B3%B8%EC%B2%B4"
+},
+"ps5_pro": {
+"BID": {
+"n": 192,
+"med": 1460000,
+"p25": 1300000,
+"p75": 1580000,
+"p10": 1055000,
+"p90": 1649000,
+"min": 400000,
+"max": 1680000,
+"last_avg": 950000,
+"last_date": "2026-12-15",
+"titles": [
+"플스5 프로 신공정 팝니다",
+"PS4 PRO 5억 에디션 2TB",
+"PS5 프로 신공정 S급 대구직거래만",
+"ps5 pro",
+"소니 PS5 Pro 2TB 게임기",
+"플스5프로 신공정팝니다 신품급 풀박스",
+"소니 PS5 플스5 프로 7022",
+"PS5 PRO 디스크 에디션 구공정"
+]
+},
+"EXECUTION": {
+"n": 121,
+"med": 1460000,
+"p25": 1350000,
+"p75": 1590000,
+"p10": 1300000,
+"p90": 1620000,
+"min": 1050000,
+"max": 1650000,
+"last_avg": 1500000,
+"last_date": "2026-12-14",
+"titles": [
+"플스5 프로 신공정 팝니다",
+"PS4 PRO 5억 에디션 2TB",
+"PS5 프로 신공정 S급 대구직거래만",
+"ps5 pro",
+"소니 PS5 Pro 2TB 게임기",
+"플스5프로 신공정팝니다 신품급 풀박스",
+"소니 PS5 플스5 프로 7022",
+"PS5 PRO 디스크 에디션 구공정"
+]
+},
+"kw": "플레이스테이션5 프로",
+"url": "https://web.joongna.com/search-price/%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%985%20%ED%94%84%EB%A1%9C"
+},
+"ps_portal": {
+"BID": {
+"n": 80,
+"med": 280000,
+"p25": 260000,
+"p75": 300000,
+"p10": 250000,
+"p90": 310000,
+"min": 250000,
+"max": 340000,
+"last_avg": 290000,
+"last_date": "2026-12-14",
+"titles": [
+"(S급) 슈피겐 플레이스테이션 포탈(구버전) 슬림 하드케이스 씬핏",
+"플스5 포탈 화이트 박스포함 S급(국내매장판, 25년 4월 제조품)",
+"플레이스테이션 포탈 판매 합니다(상태좋아요)",
+"플스5 포탈",
+"ps5 포탈 미개봉",
+"PS 포탈 플레이어(미개봉)",
+"미개봉 PS5 포탈 신형 블랙",
+"ps5 플스 포탈"
+]
+},
+"EXECUTION": {
+"n": 60,
+"med": 270000,
+"p25": 257500,
+"p75": 288500,
+"p10": 250000,
+"p90": 300000,
+"min": 250000,
+"max": 320000,
+"last_avg": 260000,
+"last_date": "2026-12-13",
+"titles": [
+"(S급) 슈피겐 플레이스테이션 포탈(구버전) 슬림 하드케이스 씬핏",
+"플스5 포탈 화이트 박스포함 S급(국내매장판, 25년 4월 제조품)",
+"플레이스테이션 포탈 판매 합니다(상태좋아요)",
+"플스5 포탈",
+"ps5 포탈 미개봉",
+"PS 포탈 플레이어(미개봉)",
+"미개봉 PS5 포탈 신형 블랙",
+"ps5 플스 포탈"
+]
+},
+"kw": "플레이스테이션 포탈",
+"url": "https://web.joongna.com/search-price/%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%ED%8F%AC%ED%83%88"
+},
+"xbox_series_x": {
+"BID": {
+"n": 61,
+"med": 600000,
+"p25": 560000,
+"p75": 610000,
+"p10": 500000,
+"p90": 640000,
+"min": 400000,
+"max": 670000,
+"last_avg": 600000,
+"last_date": "2026-12-14",
+"titles": [
+"엑스박스 시리즈 x (교환가능)",
+"[대구] XBOX SERIES X 엑스박스 시리즈 X 미개봉 새상품",
+"엑스박스 시리즈 X + 엘리트패드 2 풀박",
+"XBOX 시리즈 X 헤일로에디션 미개봉 새제품",
+"엑스박스 시리즈X 엑시엑 s급",
+"XSX 엑스박스 시리즈X 알리 스타라이트 스킨입힌 컨트롤러",
+"엑스박스 XBOX 시리즈 X 1TB 블랙",
+"엑스박스 시리즈 X 1TB (엑시엑) 풀박스 판매"
+]
+},
+"EXECUTION": {
+"n": 37,
+"med": 600000,
+"p25": 570000,
+"p75": 610000,
+"p10": 538000,
+"p90": 634000,
+"min": 465000,
+"max": 650000,
+"last_avg": 550000,
+"last_date": "2026-12-13",
+"titles": [
+"엑스박스 시리즈 x (교환가능)",
+"[대구] XBOX SERIES X 엑스박스 시리즈 X 미개봉 새상품",
+"엑스박스 시리즈 X + 엘리트패드 2 풀박",
+"XBOX 시리즈 X 헤일로에디션 미개봉 새제품",
+"엑스박스 시리즈X 엑시엑 s급",
+"XSX 엑스박스 시리즈X 알리 스타라이트 스킨입힌 컨트롤러",
+"엑스박스 XBOX 시리즈 X 1TB 블랙",
+"엑스박스 시리즈 X 1TB (엑시엑) 풀박스 판매"
+]
+},
+"kw": "엑스박스 시리즈 X",
+"url": "https://web.joongna.com/search-price/%EC%97%91%EC%8A%A4%EB%B0%95%EC%8A%A4%20%EC%8B%9C%EB%A6%AC%EC%A6%88%20X"
+},
+"xbox_series_s": {
+"BID": {
+"n": 32,
+"med": 372500,
+"p25": 350000,
+"p75": 400000,
+"p10": 331000,
+"p90": 400000,
+"min": 300000,
+"max": 420000,
+"last_avg": 380000,
+"last_date": "2026-12-14",
+"titles": [
+"마이크로소프트 엑스박스 시리즈 S 화이트",
+"엑스박스 시리즈X 엑시엑 s급",
+"엑스박스 시리즈 s",
+"엑스박스 시리즈s",
+"엑스박스 시리즈s 풀박스 gta6계정넘김",
+"웨스턴디지털 블랙 엑스박스 시리즈 X,S 전용 1TB 확장스토리지 SSD",
+"엑스박스 시리즈 S 구매원함 가격제시해주세요",
+"엑스박스 시리즈 S 본체 및 컨트롤러 세트"
+]
+},
+"EXECUTION": {
+"n": 20,
+"med": 350000,
+"p25": 337500,
+"p75": 371250,
+"p10": 317000,
+"p90": 391000,
+"min": 290000,
+"max": 400000,
+"last_avg": 340000,
+"last_date": "2026-12-13",
+"titles": [
+"마이크로소프트 엑스박스 시리즈 S 화이트",
+"엑스박스 시리즈X 엑시엑 s급",
+"엑스박스 시리즈 s",
+"엑스박스 시리즈s",
+"엑스박스 시리즈s 풀박스 gta6계정넘김",
+"웨스턴디지털 블랙 엑스박스 시리즈 X,S 전용 1TB 확장스토리지 SSD",
+"엑스박스 시리즈 S 구매원함 가격제시해주세요",
+"엑스박스 시리즈 S 본체 및 컨트롤러 세트"
+]
+},
+"kw": "엑스박스 시리즈 S",
+"url": "https://web.joongna.com/search-price/%EC%97%91%EC%8A%A4%EB%B0%95%EC%8A%A4%20%EC%8B%9C%EB%A6%AC%EC%A6%88%20S"
+},
+"steamdeck_oled": {
+"BID": {
+"n": 54,
+"med": 700000,
+"p25": 650000,
+"p75": 757500,
+"p10": 640000,
+"p90": 821000,
+"min": 620000,
+"max": 880000,
+"last_avg": 700000,
+"last_date": "2026-12-14",
+"titles": [
+"스팀덱 oled 2tb 팔아요",
+"스팀덱 OLED 화이트 에디션 박풀 2tb 판매 합니다",
+"스팀덱 OLED 1TB + UGREEN 독, 보호케이스, 파우치 등등",
+"스팀덱OLED 512GB 판매합니다",
+"풀박스 스팀덱 oled 1테라",
+"스팀덱 화이트 oled 1tb 배터리효율 100 상태깨끗 팔아요",
+"스팀덱 OLED 화이트 1TB 정품충전기 증정 사용감 살짝 있음",
+"한정판 스팀덱 OLED 1TB 화이트 S급 팝니다."
+]
+},
+"EXECUTION": {
+"n": 25,
+"med": 680000,
+"p25": 650000,
+"p75": 750000,
+"p10": 624000,
+"p90": 756000,
+"min": 620000,
+"max": 780000,
+"last_avg": 700000,
+"last_date": "2026-12-11",
+"titles": [
+"스팀덱 oled 2tb 팔아요",
+"스팀덱 OLED 화이트 에디션 박풀 2tb 판매 합니다",
+"스팀덱 OLED 1TB + UGREEN 독, 보호케이스, 파우치 등등",
+"스팀덱OLED 512GB 판매합니다",
+"풀박스 스팀덱 oled 1테라",
+"스팀덱 화이트 oled 1tb 배터리효율 100 상태깨끗 팔아요",
+"스팀덱 OLED 화이트 1TB 정품충전기 증정 사용감 살짝 있음",
+"한정판 스팀덱 OLED 1TB 화이트 S급 팝니다."
+]
+},
+"kw": "스팀덱 OLED",
+"url": "https://web.joongna.com/search-price/%EC%8A%A4%ED%8C%80%EB%8D%B1%20OLED"
+},
+"ally_x": {
+"BID": {
+"n": 64,
+"med": 900000,
+"p25": 850000,
+"p75": 950000,
+"p10": 750000,
+"p90": 964000,
+"min": 700000,
+"max": 1000000,
+"last_avg": 915000,
+"last_date": "2026-12-15",
+"titles": [
+"ROG XBOX ALLY X 팝니다",
+"ASUS ROG Ally X 20주년 한정판 미개봉",
+"ASUS ROG ALLY X 9월 구매품 판매",
+"엑갈리 x / 에이수스 로그 알리 엑스박스 x / ASUS ROG Ally xbox x / 블랙 / 1테라",
+"rog Xbox ally x 1tb 풀박스 + 악세사리 셋트",
+"asus rog ally x 흑갈리",
+"ASUS ROG Ally X (흑갈리) 1TB 풀박스 + 유그린 독/케이스 일괄",
+"ROG XBOX ALLY X 휴대용 게임기"
+]
+},
+"EXECUTION": {
+"n": 41,
+"med": 880000,
+"p25": 850000,
+"p75": 930000,
+"p10": 779000,
+"p90": 950000,
+"min": 700000,
+"max": 950000,
+"last_avg": 950000,
+"last_date": "2026-12-14",
+"titles": [
+"ROG XBOX ALLY X 팝니다",
+"ASUS ROG Ally X 20주년 한정판 미개봉",
+"ASUS ROG ALLY X 9월 구매품 판매",
+"엑갈리 x / 에이수스 로그 알리 엑스박스 x / ASUS ROG Ally xbox x / 블랙 / 1테라",
+"rog Xbox ally x 1tb 풀박스 + 악세사리 셋트",
+"asus rog ally x 흑갈리",
+"ASUS ROG Ally X (흑갈리) 1TB 풀박스 + 유그린 독/케이스 일괄",
+"ROG XBOX ALLY X 휴대용 게임기"
+]
+},
+"kw": "ROG Ally X",
+"url": "https://web.joongna.com/search-price/ROG%20Ally%20X"
+},
+"dji_mini5": {
+"BID": {
+"n": 35,
+"med": 1150000,
+"p25": 1100000,
+"p75": 1155000,
+"p10": 1100000,
+"p90": 1200000,
+"min": 1090000,
+"max": 1200000,
+"last_avg": 1130000,
+"last_date": "2026-12-13",
+"titles": [
+"DJI 미니5 프로 플라이 모어 콤보 플러스 DJI RC 2, 케어 포함 드론 판매",
+"DJI MINI5 PRO PLY MORE COMBO PULS 미개봉새상품",
+"DJI 미니3프로/미니4프로/미니5프로 배터리,충전허브,필터,광각,조종기 거치대,후드,가방,짐벌커버,날개 처분해요!",
+"드론>DJI 미니 5 프로 콤보 플러스",
+"DJI 미니5프로 플라이모어콤보",
+"DJI 미니5프로 플라이모어콤보 RC-N3",
+"DJI Mini 5 Pro 플라이 모어 콤보 플러스 드론",
+"dji 미니5프로 플라이모어콤보플러스"
+]
+},
+"EXECUTION": {
+"n": 24,
+"med": 1100000,
+"p25": 1100000,
+"p75": 1150000,
+"p10": 1090000,
+"p90": 1150000,
+"min": 1080000,
+"max": 1150000,
+"last_avg": 1150000,
+"last_date": "2026-12-12",
+"titles": [
+"DJI 미니5 프로 플라이 모어 콤보 플러스 DJI RC 2, 케어 포함 드론 판매",
+"DJI MINI5 PRO PLY MORE COMBO PULS 미개봉새상품",
+"DJI 미니3프로/미니4프로/미니5프로 배터리,충전허브,필터,광각,조종기 거치대,후드,가방,짐벌커버,날개 처분해요!",
+"드론>DJI 미니 5 프로 콤보 플러스",
+"DJI 미니5프로 플라이모어콤보",
+"DJI 미니5프로 플라이모어콤보 RC-N3",
+"DJI Mini 5 Pro 플라이 모어 콤보 플러스 드론",
+"dji 미니5프로 플라이모어콤보플러스"
+]
+},
+"kw": "DJI Mini 5 Pro",
+"url": "https://web.joongna.com/search-price/DJI%20Mini%205%20Pro"
+},
+"dji_air3s": {
+"BID": {
+"n": 19,
+"med": 1300000,
+"p25": 1250000,
+"p75": 1400000,
+"p10": 1060000,
+"p90": 1430000,
+"min": 333333,
+"max": 1480000,
+"last_avg": 1420000,
+"last_date": "2026-12-15",
+"titles": [
+"DJI 매빅에어3S 콤보 세트, 케어 넘깁니다 [ MAVIC ]",
+"DJI air3s 드론 풀세트",
+"DJI air3s 케어 리프레시 2년",
+"DJI 매빅에어3/에어3S 충전허브,충전기,광각,필터,거치대,후드,가방,케이스,프로펠러(날개),짐벌커버 처분해요 !",
+"DJI 드론 박스만(매빅3,아바타1,에어3,에어3S,에어2S,미니4,매빅2프로,오즈모포켓3,FPV,플립,네오,RC)",
+"DJI 에어3S",
+"DJI 매빅에어3S 플라이모어 콤보",
+"dji 에어3s 가방 (미사용)"
+]
+},
+"EXECUTION": {
+"n": 19,
+"med": 1300000,
+"p25": 1250000,
+"p75": 1335000,
+"p10": 1200000,
+"p90": 1350000,
+"min": 1200000,
+"max": 1380000,
+"last_avg": 1300000,
+"last_date": "2026-12-07",
+"titles": [
+"DJI 매빅에어3S 콤보 세트, 케어 넘깁니다 [ MAVIC ]",
+"DJI air3s 드론 풀세트",
+"DJI air3s 케어 리프레시 2년",
+"DJI 매빅에어3/에어3S 충전허브,충전기,광각,필터,거치대,후드,가방,케이스,프로펠러(날개),짐벌커버 처분해요 !",
+"DJI 드론 박스만(매빅3,아바타1,에어3,에어3S,에어2S,미니4,매빅2프로,오즈모포켓3,FPV,플립,네오,RC)",
+"DJI 에어3S",
+"DJI 매빅에어3S 플라이모어 콤보",
+"dji 에어3s 가방 (미사용)"
+]
+},
+"kw": "DJI Air 3S",
+"url": "https://web.joongna.com/search-price/DJI%20Air%203S"
+},
+"iphone_17": {
+"BID": {
+"n": 379,
+"med": 950000,
+"p25": 750000,
+"p75": 1250000,
+"p10": 110000,
+"p90": 1364000,
+"min": 59000,
+"max": 1480000,
+"last_avg": 1150000,
+"last_date": "2026-12-15",
+"titles": [
+"아이폰 17프로 256GB",
+"아이폰 17프로 512기가 92% 초S급",
+"아이폰17프로 실버 256gb 안심거래",
+"케이스티파이 아이폰17프로맥스(18프로맥스 호환) 케이스 팝니다",
+"아이폰17프로맥스 512기가 실버 자급제 팝니다",
+"아이폰17 프로맥스 256기가 자급제 실버 단순개봉 새제품 판매",
+"아이폰 17 256 화이트",
+"아이폰 17 프로 맥스 1TB 오렌지 (배터리 99%)"
+]
+},
+"EXECUTION": {
+"n": 196,
+"med": 1050000,
+"p25": 880000,
+"p75": 1300000,
+"p10": 785000,
+"p90": 1380000,
+"min": 650000,
+"max": 1450000,
+"last_avg": 1205000,
+"last_date": "2026-12-14",
+"titles": [
+"아이폰 17프로 256GB",
+"아이폰 17프로 512기가 92% 초S급",
+"아이폰17프로 실버 256gb 안심거래",
+"케이스티파이 아이폰17프로맥스(18프로맥스 호환) 케이스 팝니다",
+"아이폰17프로맥스 512기가 실버 자급제 팝니다",
+"아이폰17 프로맥스 256기가 자급제 실버 단순개봉 새제품 판매",
+"아이폰 17 256 화이트",
+"아이폰 17 프로 맥스 1TB 오렌지 (배터리 99%)"
+]
+},
+"kw": "아이폰 17",
+"url": "https://web.joongna.com/search-price/%EC%95%84%EC%9D%B4%ED%8F%B0%2017"
+},
+"galaxy_fold8": {
+"BID": {
+"n": 118,
+"med": 1690000,
+"p25": 1579250,
+"p75": 1800000,
+"p10": 1450000,
+"p90": 1850000,
+"min": 1400000,
+"max": 1900000,
+"last_avg": 1430000,
+"last_date": "2026-12-15",
+"titles": [
+"갤럭시 Z 폴드8 울트라 256 크림",
+"갤럭시 Z 폴드 8 크림 256gb",
+"갤럭시 Z 폴드8 울트라 1TB",
+"갤럭시 Z 폴드8울트라 폴드8와이드 플립8 미개봉 팝니다",
+"갤럭시 Z 폴드8 1TB 라벤더",
+"삼성 갤럭시Z폴드8 울트라 512GB 크림색 유심기변 풀박스",
+"삼성 갤럭시 Z 폴드8 울트라 실리콘 마그넷 케이스",
+"갤럭시 Z 폴드8 512GB 스마트폰"
+]
+},
+"EXECUTION": {
+"n": 54,
+"med": 1690000,
+"p25": 1581750,
+"p75": 1750000,
+"p10": 1493000,
+"p90": 1800000,
+"min": 1450000,
+"max": 1850000,
+"last_avg": 1510000,
+"last_date": "2026-12-14",
+"titles": [
+"갤럭시 Z 폴드8 울트라 256 크림",
+"갤럭시 Z 폴드 8 크림 256gb",
+"갤럭시 Z 폴드8 울트라 1TB",
+"갤럭시 Z 폴드8울트라 폴드8와이드 플립8 미개봉 팝니다",
+"갤럭시 Z 폴드8 1TB 라벤더",
+"삼성 갤럭시Z폴드8 울트라 512GB 크림색 유심기변 풀박스",
+"삼성 갤럭시 Z 폴드8 울트라 실리콘 마그넷 케이스",
+"갤럭시 Z 폴드8 512GB 스마트폰"
+]
+},
+"kw": "갤럭시 Z 폴드8",
+"url": "https://web.joongna.com/search-price/%EA%B0%A4%EB%9F%AD%EC%8B%9C%20Z%20%ED%8F%B4%EB%93%9C8"
+},
+"galaxy_s26": {
+"BID": {
+"n": 380,
+"med": 1080000,
+"p25": 850000,
+"p75": 1100000,
+"p10": 789700,
+"p90": 1100000,
+"min": 729000,
+"max": 1150000,
+"last_avg": 910000,
+"last_date": "2026-12-15",
+"titles": [
+"A급) 갤럭시S26+플러스 512G 블랙 65069",
+"S급) 갤럭시S26+플러스 256G 퍼플 64923",
+"A급) 갤럭시S26울트라 256G 무잔상 블랙 17181",
+"갤럭시 S26 울트라 512GB 팔아요",
+"S급) 갤럭시S26+플러스 256G 퍼플 64923",
+"S급) 갤럭시S26울트라 256G 무잔상 블루 64900",
+"S급) 갤럭시S26+플러스 512G 블루 48322",
+"A급) 갤럭시S26울트라 256G 무잔상 블랙 17181"
+]
+},
+"EXECUTION": {
+"n": 92,
+"med": 945000,
+"p25": 785250,
+"p75": 1117500,
+"p10": 730000,
+"p90": 1200000,
+"min": 200000,
+"max": 1300000,
+"last_avg": 750000,
+"last_date": "2026-12-14",
+"titles": [
+"A급) 갤럭시S26+플러스 512G 블랙 65069",
+"S급) 갤럭시S26+플러스 256G 퍼플 64923",
+"A급) 갤럭시S26울트라 256G 무잔상 블랙 17181",
+"갤럭시 S26 울트라 512GB 팔아요",
+"S급) 갤럭시S26+플러스 256G 퍼플 64923",
+"S급) 갤럭시S26울트라 256G 무잔상 블루 64900",
+"S급) 갤럭시S26+플러스 512G 블루 48322",
+"A급) 갤럭시S26울트라 256G 무잔상 블랙 17181"
+]
+},
+"kw": "갤럭시 S26",
+"url": "https://web.joongna.com/search-price/%EA%B0%A4%EB%9F%AD%EC%8B%9C%20S26"
+},
+"galaxy_buds": {
+"BID": {
+"n": 74,
+"med": 240000,
+"p25": 211250,
+"p75": 243000,
+"p10": 200000,
+"p90": 250000,
+"min": 170000,
+"max": 260000,
+"last_avg": 240000,
+"last_date": "2026-12-15",
+"titles": [
+"삼성 갤럭시 버즈 프로4 블랙",
+"미개봉새상품 삼성 갤럭시 버즈4프로 화이트",
+"미개봉새상품 삼성 갤럭시 버즈4프로 블랙",
+"갤럭시 버즈4 프로",
+"갤럭시 버즈4 버즈4 프로 정품 약과 케이스 삼성",
+"미개봉새상품 삼성 갤럭시 버즈4프로 블랙",
+"갤럭시 버즈프로4 묻따 급처",
+"갤럭시 버즈 4 프로 블랙 풀박스"
+]
+},
+"EXECUTION": {
+"n": 36,
+"med": 240000,
+"p25": 220000,
+"p75": 250000,
+"p10": 200000,
+"p90": 260000,
+"min": 190000,
+"max": 260000,
+"last_avg": 240000,
+"last_date": "2026-12-12",
+"titles": [
+"삼성 갤럭시 버즈 프로4 블랙",
+"미개봉새상품 삼성 갤럭시 버즈4프로 화이트",
+"미개봉새상품 삼성 갤럭시 버즈4프로 블랙",
+"갤럭시 버즈4 프로",
+"갤럭시 버즈4 버즈4 프로 정품 약과 케이스 삼성",
+"미개봉새상품 삼성 갤럭시 버즈4프로 블랙",
+"갤럭시 버즈프로4 묻따 급처",
+"갤럭시 버즈 4 프로 블랙 풀박스"
+]
+},
+"kw": "갤럭시 버즈4 프로",
+"url": "https://web.joongna.com/search-price/%EA%B0%A4%EB%9F%AD%EC%8B%9C%20%EB%B2%84%EC%A6%884%20%ED%94%84%EB%A1%9C"
+},
+"bose_qcultra": {
+"BID": {
+"n": 39,
+"med": 326000,
+"p25": 275000,
+"p75": 370000,
+"p10": 250000,
+"p90": 385000,
+"min": 204980,
+"max": 385000,
+"last_avg": 350000,
+"last_date": "2026-12-14",
+"titles": [
+"[미개봉] 보스 QC 울트라 헤드폰 2세대 블랙",
+"[미개봉] 보스 QC 울트라 헤드폰 2세대 블랙",
+"보스 QC 울트라 노이즈캔슬링 헤드폰 블랙",
+"S급 BOSE 보스 QC 울트라 헤드폰 2세대 화이트 노캔 노이즈 캔슬링",
+"보스 QC 울트라 헤드폰 2세대 화이트 미개봉 + 이어쿠션",
+"(미개봉 + 추가 쿠션) 보스 Bose QC 울트라 2세대 헤드폰",
+"보스 QC 울트라 헤드폰 2세대 미개봉 새제품 블랙",
+"보스 QC 울트라 헤드폰 2세대 국내정품 미개봉 (데저트골드)"
+]
+},
+"EXECUTION": {
+"n": 20,
+"med": 320500,
+"p25": 277500,
+"p75": 370000,
+"p10": 200000,
+"p90": 385000,
+"min": 200000,
+"max": 385000,
+"last_avg": 200000,
+"last_date": "2026-12-14",
+"titles": [
+"[미개봉] 보스 QC 울트라 헤드폰 2세대 블랙",
+"[미개봉] 보스 QC 울트라 헤드폰 2세대 블랙",
+"보스 QC 울트라 노이즈캔슬링 헤드폰 블랙",
+"S급 BOSE 보스 QC 울트라 헤드폰 2세대 화이트 노캔 노이즈 캔슬링",
+"보스 QC 울트라 헤드폰 2세대 화이트 미개봉 + 이어쿠션",
+"(미개봉 + 추가 쿠션) 보스 Bose QC 울트라 2세대 헤드폰",
+"보스 QC 울트라 헤드폰 2세대 미개봉 새제품 블랙",
+"보스 QC 울트라 헤드폰 2세대 국내정품 미개봉 (데저트골드)"
+]
+},
+"kw": "보스 QC 울트라 헤드폰",
+"url": "https://web.joongna.com/search-price/%EB%B3%B4%EC%8A%A4%20QC%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%20%ED%97%A4%EB%93%9C%ED%8F%B0"
+}
+}
+},
+"sinjoong": {
+"label": "신중 시세집계(판매 희망가=호가)",
+"url": "https://sinjoong.kr/price",
+"basis": "판매호가",
+"checked": "2026-12-15",
+"items": {
+"oakley_meta": {
+"med": 710000,
+"n": 11,
+"asof": "2026-12-15 06:00",
+"slug": "oakley-meta-vanguard",
+"url": "https://sinjoong.kr/price/oakley-meta-vanguard"
+},
+"rog_ally": {
+"med": 550000,
+"n": 20,
+"asof": "2026-12-15 06:00",
+"slug": "rog-ally",
+"url": "https://sinjoong.kr/price/rog-ally"
+},
+"nintendo_switch2": {
+"med": 655000,
+"n": 44,
+"asof": "2026-12-14 23:00",
+"slug": "nintendo-switch-2",
+"url": "https://sinjoong.kr/price/nintendo-switch-2"
+},
+"rayban_meta": {
+"med": 585000,
+"n": 12,
+"asof": "2026-12-15 06:00",
+"slug": "rayban-meta-2",
+"url": "https://sinjoong.kr/price/rayban-meta-2",
+"note": "3세대는 별도 69.5만원"
+},
+"canon_g7x3": {
+"med": 1300000,
+"n": 30,
+"asof": "2026-12-15 06:00",
+"slug": "canon-g7x-mark-iii",
+"url": "https://sinjoong.kr/price/canon-g7x-mark-iii"
+}
+}
+}
+}
+}
