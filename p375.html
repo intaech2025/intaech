@@ -13,7 +13,7 @@
   var p = new URLSearchParams(location.search);
   var f = document.createElement("iframe");
   var h = p.get("hash") || "";
-  f.src = "/intaech/" + (h ? "#" + h : "");
+  f.src = "/intaech/?v=" + Date.now() + (h ? "#" + h : "");
   f.onload = function () {
     try {
       var w = f.contentWindow;

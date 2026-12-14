@@ -3545,7 +3545,7 @@ function lineChart(cfg) {
     let ly = g.cy + (below ? 14 + stack * 11 : -11 - stack * 11);
     ly = Math.min(padT + plotH - 3, Math.max(padT + 9, ly));
     const lx = Math.min(W - padR - 22, Math.max(padL + 22, g.cx));
-    const leader = `<line x1="${g.cx.toFixed(1)}" y1="${(g.cy + (below ? 4 : -4)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + (below ? -4 : 4)).toFixed(1)}" style="stroke:${g.color};stroke-width:0.9;stroke-dasharray:2 2"/>`;
+    const leader = g.n === 1 ? `<line x1="${g.cx.toFixed(1)}" y1="${(g.cy + (below ? 4 : -4)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + (below ? -4 : 4)).toFixed(1)}" style="stroke:${g.color};stroke-width:0.9;stroke-dasharray:2 2"/>` : "";
     return leader + `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" style="fill:${g.color};font-size:9px;font-weight:800;${TXT_HALO}">${escapeHtml(g.label)}</text>`;
   }).join("");
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${escapeHtml(cfg.aria || "비용 그래프")}">${shade}${grid}${xTicks}${lines}${tags}${dots}${marks}</svg>`;
