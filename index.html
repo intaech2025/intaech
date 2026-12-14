@@ -3908,9 +3908,9 @@ function renderStep4() {
       const from = cp.atStart ? 0 : Math.max(1, Math.ceil(cp.x - 0.0001));
       occCrosses.push({ i: i, cp: cp.x });
       occMarks.push({ x: cp.x, y: cp.y, color: occColors[i], label: (from <= 0 ? "처음부터" : from + "회부터") });
-      occChips.push(`<span class="be-chip"><i class="dot" style="background:${occColors[i]}"></i><b>${escapeHtml(r.label)}</b> ${from <= 0 ? "처음부터" : from + "회부터"} 유리 <em>5회 ${d5txt}</em></span>`);
+      occChips.push(`<span class="be-chip"><i class="dot" style="background:${occColors[i]}"></i><b>${escapeHtml(r.label)}</b> ${from <= 0 ? "처음부터" : from + "회부터"} 유리 <em>5회 ${d5txt}${Math.abs(d5) < 1000 ? "" : " 절감"}</em></span>`);
     } else {
-      occChips.push(`<span class="be-chip"><i class="dot" style="background:${occColors[i]}"></i><b>${escapeHtml(r.label)}</b> 범위 내 역전 없음 <em class="add">5회 ${d5txt}</em></span>`);
+      occChips.push(`<span class="be-chip"><i class="dot" style="background:${occColors[i]}"></i><b>${escapeHtml(r.label)}</b> 범위 내 역전 없음 <em class="add">5회 ${d5txt}${Math.abs(d5) < 1000 ? "" : " 추가"}</em></span>`);
     }
   });
   const occShade = occCrosses.filter(x => x.i === 0)[0];
