@@ -2980,8 +2980,41 @@ function repairPeril(m, peril) {
      basis: 화면에 그대로 표시하는 근거 문구
    }
    ========================================================= */
+// 상품별로 명시한 limit 이 없는 경우(기종별로 따로 적린 카드 등)에는 이름·비고에 적린 금액·횟수를 읽어 같은 기준을 씁니다.
+function limitFromText(p) {
+  const n = String((p && p.name) || "");
+  const t = [p && p.note, p && p.hit, p && p.loss].filter(Boolean).join(" ");
+  const man = re => { const m = String(t).match(re); return m ? Math.round(Number(m[1].replace(/,/g, "")) * 10000) : null; };
+  if (/AppleCare/.test(n)) return { count: Infinity, cap: Infinity, basis: "우발적 손상 횟수·총액 제한 없음" };
+  if (/여행자보험/.test(n)) return { count: Infinity, capPer: 200000, basis: "1개당 20만원 한도(초과분 본인 부담)" };
+  if (/카카오/.test(n)) {
+    return { count: 3, cap: Infinity, capPer: man(/최대\s*보상한도\s*([\d,.]+)\s*만/) || 5000000,
+      basis: "건당 보상한도(기기별) · 보상 횟수 2~5회 중 선택(계산은 최저가 기준 3회)" };
+  }
+  if (/케어플러스/.test(n)) {
+    return /After 60/.test(n)
+      ? { count: 2, cap: Infinity, basis: "파손 보상 최대 2회(After 60)" }
+      : { count: Infinity, cap: Infinity, basis: "삼성 케어플러스 파손 보상 횟수 제한 없음(2023-12-28 이후 가입)" };
+  }
+  if (/올케어/.test(n)) return { count: 5, cap: Infinity, basis: "파손 보상 최대 5회(회당 보험가액 한도)" };
+  if (/폰케어|KT 365/.test(n)) {
+    const cap = man(/최대\s*가입\s*금액\s*([\d,.]+)\s*만/);
+    return { count: Infinity, cap: cap || Infinity, restore: cap ? 1 : 0, basis: cap
+      ? "보상한도 가입금액 " + commaNum(cap) + "원(소진 시 1회 복원), 한도 내 횟수 제한 없음"
+      : "보상한도 가입금액 내에서 반복 보상(소진 시 1회 복원)" };
+  }
+  if (/폰안심패스|LG U\+/.test(n)) {
+    return { count: Infinity, capByRisk: { damage: 1000000, loss: 3000000 },
+      basis: "파손은 가입금액(100만원) 내 반복, 분실+파손은 출고가·300만원 중 낮은 금액" };
+  }
+  if (/ADP One/.test(n)) return { count: 1, cap: Infinity, basis: "ADP One은 가입 기간 내 1회 보상" };
+  if (/ADP/.test(n)) return { count: Infinity, cap: Infinity, basis: "ADP는 기기 가액 한도 내 여러 번 보상" };
+  if (/Xiaomi Care/.test(n)) return { count: 2, window: "year", cap: Infinity, basis: "사고 손상 연 최대 2회" };
+  if (/EHS/.test(n)) return { count: Infinity, cap: Infinity, basis: "고장 교체 횟수 무제한" };
+  return null;
+}
 function planLimit(p, st) {
-  const L = (p && p.limit) || null;
+  const L = (p && p.limit) || limitFromText(p) || null;
   const out = { count: Infinity, window: "term", cap: Infinity, capPer: Infinity, restore: 0, unknown: true, basis: "상품 데이터에 횟수·금액 한도 표기 없음" };
   if (!L) return out;
   Object.keys(L).forEach(k => { if (L[k] !== undefined) out[k] = L[k]; });
