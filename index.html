@@ -366,16 +366,100 @@
   }
   .cost-table td, .all-table td, .mini-table td { word-break: keep-all; overflow-wrap: anywhere; }
   .cost-table td.num { font-variant-numeric: tabular-nums; }
+
+  /* ── 커버(소개) 화면: 첫 방문자가 이 페이지가 무엇인지 한 화면에서 파악 ── */
+  [hidden] { display: none !important; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+  .brand-btn {
+    display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent;
+    padding: 4px 2px; font-family: inherit; font-size: 13.5px; font-weight: 800; color: var(--ink);
+    letter-spacing: -0.01em; cursor: pointer;
+  }
+  .brand-btn:active { opacity: 0.7; }
+  .brand-mark {
+    width: 21px; height: 21px; border-radius: 7px; background: var(--accent);
+    display: inline-grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; line-height: 1;
+  }
+  @media (prefers-color-scheme: dark) { .brand-mark { color: #082f2c; } }
+  .brand-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .top-link {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700;
+    font-family: inherit; cursor: pointer; white-space: nowrap;
+  }
+  .top-link:active { opacity: 0.7; }
+
+  .cover { display: grid; gap: 9px; }
+  .cover-hero { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 16px; }
+  .cover-hero .kicker { display: block; margin-bottom: 7px; }
+  .cover-title { margin: 0 0 9px; font-size: 26px; line-height: 1.24; letter-spacing: -0.035em; font-weight: 800; }
+  .cover-title .hl { color: var(--accent-ink); }
+  .cover-sub { margin: 0 0 13px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .cover-sub b { color: var(--ink); font-weight: 700; }
+  .cover-stats { display: flex; gap: 6px; margin-bottom: 13px; }
+  .cover-stat { flex: 1 1 0; min-width: 0; background: var(--surface-2); border-radius: 10px; padding: 7px 5px; text-align: center; }
+  .cover-stat b { display: block; font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.03em; }
+  .cover-stat span { display: block; margin-top: 1px; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+  .cover-cta {
+    width: 100%; border: 0; border-radius: 13px; background: var(--accent); color: #fff;
+    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.015em;
+    padding: 14px 12px; cursor: pointer; box-shadow: 0 6px 16px rgba(15, 118, 110, 0.18);
+  }
+  .cover-cta:active { transform: translateY(1px); box-shadow: 0 3px 10px rgba(15, 118, 110, 0.16); }
+  @media (prefers-color-scheme: dark) { .cover-cta { color: #082f2c; } }
+  .cover-fine { margin: 8px 0 0; font-size: 10px; color: var(--muted); text-align: center; }
+
+  .cover-block { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 13px 12px; }
+  .cover-h2 { margin: 0 0 9px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.01em; }
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .flow li { background: var(--surface-2); border-radius: 10px; padding: 7px 4px; text-align: center; }
+  .flow-n {
+    display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-ink); font-family: var(--mono); font-size: 9.5px; font-weight: 800;
+  }
+  .flow-t { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; }
+  .flow em { display: none; }
+  .cover-tip { margin: 9px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+
+  .trust { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .trust li { display: grid; grid-template-columns: 12px 1fr; gap: 6px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .trust .ck { color: var(--accent); font-weight: 800; font-size: 11px; }
+  .trust b { color: var(--ink); font-weight: 700; }
+  .cover-legal { margin: 1px 0 0; font-size: 10px; line-height: 1.55; color: var(--muted); text-align: center; }
+
+  @media (min-width: 760px) {
+    .cover { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; gap: 10px; }
+    .cover-hero { grid-row: span 2; padding: 24px 22px 22px; }
+    .cover-title { font-size: 31px; }
+    .cover-sub { font-size: 13px; }
+    .cover-stat b { font-size: 15px; }
+    .cover-stat span { font-size: 10px; }
+    .cover-cta { font-size: 16px; padding: 15px 12px; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .flow li { padding: 9px 9px 10px; text-align: left; }
+    .flow-t { font-size: 12px; margin-top: 5px; }
+    .flow em { display: block; margin-top: 2px; font-size: 10px; line-height: 1.45; color: var(--muted); font-style: normal; }
+    .trust li { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="notice-top">
+  <div class="topbar">
+    <button class="brand-btn" onclick="showCover()" aria-label="서비스 소개 화면으로 돌아가기">
+      <span class="brand-mark" aria-hidden="true">⇄</span>인태크 <span class="brand-sub">기기 보험 대조</span>
+    </button>
+    <button class="top-link" id="introLink" onclick="showCover()" hidden>소개 보기</button>
+  </div>
+
+  <div id="coverView"></div>
+
+  <div class="notice-top" id="noticeTop">
     <strong>정보 제공 안내</strong> · 보험 모집·중개·청약 대리가 아닙니다. <strong>최종 업데이트: 2026-12-14</strong> · 모든 상품을 같은 기준으로 대조합니다.<br>
     각 사 공식 공개 상품표와 약관 조건을 기종별로 대조해 보여주는 참고용 도구입니다. 이미 가입한 상품은 3번(상품) 단계 카드에서 '내 현재 조건'으로 표시하면 대안과 나란히 비교됩니다.
   </div>
 
-  <header>
+  <header id="pageHead">
     <div class="kicker">DEVICE INSURANCE COMPARE · 2026.12</div>
     <h1>IT 기기 보험 조건 대조 · 구독과 단말보험 비교</h1>
     <p class="sub">보험·구독을 새로 알아보는 경우와 이미 가입한 경우 모두, 조건을 넣으면 같은 표로 나란히 대조합니다. 특정 상품을 권하지 않고 계산값과 조건 부합 여부만 보여 줍니다.</p>
@@ -384,7 +468,7 @@
 
   <div id="stepView"></div>
 
-  <div class="log-panel">
+  <div class="log-panel" id="logPanel">
     <div class="log-head">
       <span class="log-title">조회 기록 (이 브라우저에만 저장 · 서버 전송 없음)</span>
       <button class="mini-btn" onclick="downloadCsv()">로그 CSV 다운로드</button>
@@ -1785,6 +1869,7 @@ const DEFAULT_MODEL = MODELS.find(m => m.id === "iphone_duo") || MODELS[0];
 
 let state = {
   step: 1,
+  cover: true,   // true = 첫 장 소개(커버) 화면, false = 4단계 위저드
   cat: DEFAULT_MODEL.cat,
   brand: DEFAULT_MODEL.brand,
   series: DEFAULT_MODEL.series,
@@ -2122,9 +2207,115 @@ function focusStep(n) {
 
 function render() {
   syncMyPlan();
+  const coverEl = document.getElementById("coverView");
   const view = document.getElementById("stepView");
-  if (view) view.innerHTML = renderWizard();
-  syncHash();
+  if (state.cover) {
+    if (coverEl) coverEl.innerHTML = renderCover();
+    if (view) view.innerHTML = "";
+    setWizardVisible(false);
+    clearHash();
+  } else {
+    if (coverEl) coverEl.innerHTML = "";
+    setWizardVisible(true);
+    if (view) view.innerHTML = renderWizard();
+    syncHash();
+  }
+}
+
+/* ---------------- 커버(소개) 화면 ---------------- */
+// 상품 수는 데이터에서 직접 세어 표기합니다(기종 추가·보험 추가 시 자동 반영).
+function countPlans() {
+  let n = 0;
+  MODELS.forEach(m => { n += (m.plans || []).length; });
+  return n;
+}
+function renderCover() {
+  const nModels = MODELS.filter(modelVisible).length;
+  const nPlans = countPlans();
+  return `
+  <div class="cover">
+    <section class="cover-hero">
+      <span class="kicker">DEVICE INSURANCE COMPARE · 2026.12</span>
+      <h1 class="cover-title">내 기기 보험,<br><span class="hl">같은 기준으로</span> 한 표에</h1>
+      <p class="cover-sub">스마트폰·태블릿·노트북·워치·카메라 등 제조사 케어·통신사 보험·서드파티 파손보험·구독클럽을, <b>내 구매·회선·보유 기간 조건</b>에 맞춰 총비용으로 무료 대조합니다. 특정 상품을 권하지 않습니다.</p>
+      <div class="cover-stats">
+        <div class="cover-stat"><b>${nModels}종</b><span>국내 정발 기종</span></div>
+        <div class="cover-stat"><b>${nPlans}개</b><span>비교 상품</span></div>
+        <div class="cover-stat"><b>0원</b><span>이용료</span></div>
+      </div>
+      <button class="cover-cta" onclick="startWizard()">내 기기 보험 비교 시작하기 <span aria-hidden="true">→</span></button>
+      <p class="cover-fine">로그인 없이 바로 · 입력한 조건은 이 브라우저에만 저장됩니다</p>
+    </section>
+
+    <section class="cover-block">
+      <h2 class="cover-h2">4단계면 끝납니다</h2>
+      <ol class="flow">
+        <li><span class="flow-n">1</span><span class="flow-t">기기 선택</span><em>스마트폰부터 드론까지, 국내 정발 기종</em></li>
+        <li><span class="flow-n">2</span><span class="flow-t">구매·회선 조건</span><em>자급제·통신사·해외직구, 보유 기간</em></li>
+        <li><span class="flow-n">3</span><span class="flow-t">가입 가능 상품</span><em>내 조건에서 가입되는 상품만</em></li>
+        <li><span class="flow-n">4</span><span class="flow-t">총비용 대조</span><em>보험료+자기부담, 손익분기</em></li>
+      </ol>
+      <p class="cover-tip">이미 가입한 상품이 있어도 현재 조건을 넣어 대안과 나란히 볼 수 있습니다.</p>
+    </section>
+
+    <section class="cover-block">
+      <h2 class="cover-h2">이렇게 만들었습니다</h2>
+      <ul class="trust">
+        <li><span class="ck" aria-hidden="true">✓</span><span><b>광고·제휴 수수료 없음</b> — 특정 상품을 위로 올리지 않습니다.</span></li>
+        <li><span class="ck" aria-hidden="true">✓</span><span><b>공식 약관·공시 자료 기준</b> — 계산식과 가정을 화면에 그대로 공개합니다.</span></li>
+        <li><span class="ck" aria-hidden="true">✓</span><span><b>가입 알선 없음</b> — 보험 모집·중개가 아니며 각 사 공식 안내만 연결합니다.</span></li>
+      </ul>
+    </section>
+  </div>
+  <p class="cover-legal">보험 모집·중개·청약 대리가 아니며 제휴 수수료를 받지 않습니다 · 최종 업데이트 2026-12-14</p>`;
+}
+
+// 커버 화면과 위저드 화면의 표시를 전환합니다.
+function setWizardVisible(on) {
+  ["noticeTop", "pageHead", "stepView", "logPanel"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = !on;
+  });
+  const link = document.getElementById("introLink");
+  if (link) link.hidden = !on;
+}
+
+// 커버의 시작 버튼 → 부드럽게 STEP 1(기기 선택)로 진입
+function startWizard() {
+  state.cover = false;
+  state.step = 1;
+  state.query = "";
+  render();
+  try {
+    const q = document.getElementById("qBox");
+    if (q) q.value = "";
+  } catch (e) { /* 검색창이 없어도 진행에는 영향 없음 */ }
+  focusStep(1);
+}
+
+// 로고·'소개 보기' → 언제든 커버 화면으로 복귀(단계·기종 선택은 그대로 유지)
+function showCover() {
+  if (state.cover) { scrollTopSmooth(); return; }
+  state.cover = true;
+  render();
+  scrollTopSmooth();
+}
+
+function scrollTopSmooth() {
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.scrollTo(0, 0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) { /* 스크롤 실패는 무시 */ }
+}
+
+// 커버에서는 주소 해시를 비워, 새로고침해도 첫 장(소개)부터 보이게 합니다.
+function clearHash() {
+  try {
+    if (!currentHash()) return;
+    if (typeof history !== "undefined" && history.replaceState && typeof location !== "undefined") {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  } catch (e) { /* file:// 등에서는 주소를 못 바꿔도 화면은 그대로 동작 */ }
 }
 
 /* ---------------- 기종 탐색 트리: 범주 → 브랜드 → 시리즈 → 기종 ---------------- */
@@ -3557,13 +3748,17 @@ function downloadCsv() {
 
 loadSubscriptionClub();
 state.myPlans = loadMyPlans();   // 이 브라우저에 저장해 둔 '내 현재 조건'(기종별)
-applyHash();
+// 기종이 담긴 주소(#스마트폰/애플/…)로 들어오면 바로 그 화면을 열고, 그렇지 않으면 커버부터 보여줍니다.
+if (applyHash()) state.cover = false;
 restoreMyPlan();
 render();
 renderLogs();
 try {
   if (typeof window !== "undefined" && window.addEventListener) {
-    window.addEventListener("hashchange", function () { applyHash(); render(); });
+    window.addEventListener("hashchange", function () {
+      if (!applyHash()) state.cover = true;   // 해시가 비면(뒤로 가기 등) 커버로 돌아갑니다
+      render();
+    });
   }
 } catch (e) { /* 해시 복원 실패는 무시 */ }
 </script>
