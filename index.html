@@ -4492,7 +4492,7 @@ function renderStep4() {
   });
   const occShade = occCrosses.filter(x => x.i === 0)[0];
   const occChart = !occRows.length ? "" : `<div class="chart-card">
-    <div class="chart-title">사고 횟수별 총비용 — 보험 없음과 비교</div>
+    <div class="chart-title">파손 횟수별 총비용</div>
     <div class="chart-sub">점선(보험 없음)보다 아래로 내려가면 그때부터 보험이 더 싸요.</div>
     <div class="be-chips">${occChips.join("")}</div>
     ${occMarks.length ? "" : `<div class="be-banner nowin">0~5회 범위 안에서는 '보험 없음(자비 수리)'이 항상 더 낮습니다 — 범위 내 역전 없음</div>`}
@@ -4833,11 +4833,11 @@ function priceLinksHTML(m) {
   const name = ((state.customModel || m.name || "").split(" (")[0]).replace(/\s+/g, " ").trim();
   const q = encodeURIComponent(name);
   const L = [
-    { n: "민팃 시세조회", s: "A~D 예상가 · 주 1회 갱신", u: "https://www.mintit.co.kr/price-check" },
-    { n: "세티즌 시세", s: "미사용·상급 실거래 평균 · 매일", u: "https://price.cetizen.com/price.php" },
-    { n: "번개장터 검색", s: "판매 호가 · " + name, u: "https://m.bunjang.co.kr/keywords/" + q },
-    { n: "당근 검색", s: "동네 매물 호가 · " + name, u: "https://www.daangn.com/kr/search/buy-sell/?q=" + q },
-    { n: "중고나라 시세", s: "등록가·판매가 요약", u: "https://web.joongna.com/search-price" }
+    { n: "민팃 시세", u: "https://www.mintit.co.kr/price-check" },
+    { n: "세티즌 시세", u: "https://price.cetizen.com/price.php" },
+    { n: "번개장터", s: name, u: "https://m.bunjang.co.kr/keywords/" + q },
+    { n: "당근", s: name, u: "https://www.daangn.com/kr/search/buy-sell/?q=" + q },
+    { n: "중고나라", u: "https://web.joongna.com/search-price" }
   ];
   return `<div class="plink-grid">${L.map(x => `<a class="plink" href="${x.u}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${x.u}')"><b>${escapeHtml(x.n)} ↗</b><span>${escapeHtml(x.s)}</span></a>`).join("")}</div>
     <div class="tiny">눌러서 지금 값을 확인하고, 아래에 넣으면 바로 다시 계산해요.</div>`;
@@ -5092,7 +5092,7 @@ function renderStep5() {
         <div class="q-label">수리비는 누가 내나요</div>
         <div class="pill-row">${via.filter(v => v.key !== "mine" || hasMine).map(v => `<button class="pill ${state.repairVia === v.key ? "active" : ""}" onclick="setCond('repairVia','${v.key}')">${escapeHtml(v.label)}</button>`).join("")}</div>
         ${rq ? `<div class="tiny">수리비 ${won(rq.repair)} 중 내 부담 <b>${won(rq.pay)}</b> (${escapeHtml(rq.label)})</div>` : ""}
-      </div>` : `<div class="tiny">파손·배터리를 고르면 '수리 후 매각'도 같이 계산해요.</div>`}
+      </div>` : ""}
     </div>
     <div class="chart-card">
       <div class="chart-title">내 시세로 다시 계산</div>
