@@ -4830,7 +4830,7 @@ function marketOf(m, st) {
   };
 }
 function priceLinksHTML(m) {
-  const name = ((state.customModel || m.name || "").split(" (")[0]).replace(/\s+/g, " ").trim();
+  const name = ((state.customModel || m.name || "").split(" (")[0]).split(" / ")[0].replace(/\s+/g, " ").trim();
   const q = encodeURIComponent(name);
   const L = [
     { n: "민팃 시세", u: "https://www.mintit.co.kr/price-check" },
