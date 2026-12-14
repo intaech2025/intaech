@@ -3756,7 +3756,8 @@ renderLogs();
 try {
   if (typeof window !== "undefined" && window.addEventListener) {
     window.addEventListener("hashchange", function () {
-      if (!applyHash()) state.cover = true;   // 해시가 비면(뒤로 가기 등) 커버로 돌아갑니다
+      // 기종이 담긴 해시로 이동하면 그 화면을 열고, 해시가 비거나 잘못되면 커버로 돌아갑니다.
+      state.cover = !applyHash();
       render();
     });
   }
