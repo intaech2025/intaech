@@ -482,6 +482,7 @@
   .duo-table th, .duo-table td { white-space: normal; }
   .duo-table td:first-child, .duo-table th:first-child { white-space: nowrap; color: var(--muted); font-size: 10.5px; }
   .duo-table td.num { white-space: nowrap; }
+  .duo-table td.txt { text-align: left; }
   .win-line { background: var(--accent-tint); border: 1px solid var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 800; color: var(--accent-ink); line-height: 1.5; margin: 10px 0 0; }
   .win-line span { display: block; font-weight: 500; color: var(--ink); font-size: 11px; margin-top: 4px; }
   .disp-table th:first-child, .disp-table td:first-child { width: auto; }
@@ -3853,7 +3854,7 @@ function duoCardHTML(m, st, opt) {
   const cols = [one, pair].filter(Boolean);
   const names = ["1개 단독", "2개 조합"];
   const label = c => c.list.map(p => shortName(p)).join(" + ");
-  const row = (title, vals) => `<tr><td>${title}</td>${vals.map(v => `<td class="num">${v}</td>`).join("")}</tr>`;
+  const row = (title, vals, isText) => `<tr><td>${title}</td>${vals.map(v => `<td class="${isText ? "txt" : "num"}">${v}</td>`).join("")}</tr>`;
   const coverLen = c => coverLabels(c).length;
   return `<div class="chart-card">
     <div class="chart-title">${cols.length > 1 ? "1개 단독 vs 2개 조합 — 나란히 비교" : "1개 단독 — 비교할 조합이 없습니다"}</div>
@@ -3862,12 +3863,12 @@ function duoCardHTML(m, st, opt) {
       <table class="cost-table duo-table" style="min-width:0;">
         <thead><tr><th>항목</th>${cols.map((c, i) => `<th>${names[i]}</th>`).join("")}</tr></thead>
         <tbody>
-          ${row("구성", cols.map(c => escapeHtml(label(c))))}
+          ${row("구성", cols.map(c => escapeHtml(label(c))), true)}
           ${row("보험료 합계", cols.map(c => won(c.premium)))}
           ${row("기대 총비용", cols.map(c => won(c.expected)))}
           ${row("최악 1회 부담", cols.map(c => won(c.worst)))}
           ${row("실질 보유 비용", cols.map(c => `<b>${won(c.net)}</b>`))}
-          ${row("받아 주는 사고", cols.map(c => coverLen(c) + "종"))}
+          ${row("받아 주는 사고", cols.map(c => coverLen(c) + "종"), true)}
         </tbody>
       </table>
     </div>
