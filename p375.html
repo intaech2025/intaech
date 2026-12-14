@@ -19,6 +19,7 @@
       var w = f.contentWindow;
       if (p.get("step")) w.goStep(Number(p.get("step")));
       if (p.get("js")) w.eval(p.get("js"));
+      if (p.get("full")) { f.style.height = (w.document.documentElement.scrollHeight + 20) + "px"; }
     } catch (e) { document.title = "ERR " + e.message; }
   };
   document.body.appendChild(f);
