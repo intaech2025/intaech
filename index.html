@@ -11,15 +11,21 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
   :root {
-    --bg: #f4f6f9;
+    /* 토스(Toss) 톤 팔레트: 회색은 토스 그레이 스케일, 포인트는 시그니처 블루 */
+    --bg: #f4f6f8;
     --surface: #ffffff;
-    --surface-2: #edf1f6;
-    --ink: #111827;
-    --muted: #586272;
-    --line: #dce2eb;
-    --accent: #0f766e;
-    --accent-soft: #e6f4f1;
-    --accent-ink: #0a4f49;
+    --surface-2: #f2f4f6;
+    --ink: #191f28;
+    --muted: #6b7684;
+    --line: #e5e8eb;
+    --accent: #3182f6;            /* 메인 블루 */
+    --accent-hover: #1b64da;      /* 호버·눌림 */
+    --accent-soft: #e8f3ff;       /* 연한 배경 */
+    --accent-tint: #f2f7ff;       /* 더 연한 배경 */
+    --accent-ink: #1b64da;        /* 연한 배경 위 글자·차트 포인트 */
+    --accent-ring: rgba(49, 130, 246, 0.28);
+    --accent-shadow: rgba(49, 130, 246, 0.22);
+    --on-accent: #ffffff;         /* 블루 채움 위 글자 */
     --warn: #b45309;
     --warn-soft: #fef3c7;
     --bad: #b91c1c;
@@ -29,15 +35,20 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b0f14;
-      --surface: #141a22;
-      --surface-2: #1c2430;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --line: #273140;
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --accent-ink: #99f6e4;
+      --bg: #101319;
+      --surface: #171b22;
+      --surface-2: #212731;
+      --ink: #f2f4f6;
+      --muted: #9aa5b4;
+      --line: #2c3441;
+      --accent: #4593fc;          /* 다크 배경에서 대비가 선명한 블루 */
+      --accent-hover: #3182f6;
+      --accent-soft: rgba(69, 147, 252, 0.16);
+      --accent-tint: rgba(69, 147, 252, 0.08);
+      --accent-ink: #8abbff;
+      --accent-ring: rgba(69, 147, 252, 0.38);
+      --accent-shadow: rgba(69, 147, 252, 0.28);
+      --on-accent: #0a1020;
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.14);
       --bad: #f87171;
@@ -50,6 +61,22 @@
   body { padding-bottom: 40px; line-height: 1.55; }
 
   .wrap { max-width: 780px; margin: 0 auto; padding: 14px 14px 0; }
+
+  /* 키보드 포커스도 블루 계열로 (마우스·터치 클릭에는 링이 보이지 않습니다) */
+  :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .search-box:focus, .custom-box:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring);
+  }
+  /* 포인트 컬러 요소의 호버·눌림 상태 */
+  .btn.primary:hover, .cover-cta:hover, .cat-tab.active:hover, .pill.active:hover, .brand-chip.active:hover {
+    background: var(--accent-hover); border-color: var(--accent-hover);
+  }
+  .btn.primary:active, .step-next:active, .cover-cta:active { transform: scale(0.98); }
+  @media (prefers-reduced-motion: reduce) {
+    .btn.primary:active, .step-next:active, .cover-cta:active { transform: none; }
+  }
 
   .notice-top {
     background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
@@ -68,7 +95,7 @@
   /* 스텝 진행 바 (1 기기 -> 2 조건 -> 3 상품 -> 4 대조) */
   .prog {
     display: flex; align-items: center; padding: 10px 12px; background: var(--surface);
-    border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px;
+    border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px;
   }
   .prog-node {
     display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent;
@@ -81,15 +108,14 @@
     background: var(--surface-2); color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700;
   }
   .prog-node.done .prog-dot { background: var(--accent-soft); color: var(--accent-ink); }
-  .prog-node.cur .prog-dot { background: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .prog-node.cur .prog-dot { color: #082f2c; } }
+  .prog-node.cur .prog-dot { background: var(--accent); color: var(--on-accent); }
   .prog-bar { flex: 1 1 8px; height: 2px; border-radius: 2px; background: var(--line); margin: 0 6px; }
   .prog-bar.done { background: var(--accent); }
 
   /* 스텝 카드: 지난 단계는 요약만 남기고 접히며, 누르면 다시 열립니다 */
   .step-stack { display: grid; gap: 10px; }
   .step-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .step-card.active { border-color: var(--accent); box-shadow: 0 4px 18px rgba(15, 118, 110, 0.07); }
+  .step-card.active { border-color: var(--accent); box-shadow: 0 6px 20px var(--accent-shadow); }
   .step-card.next { opacity: 0.6; }
   .step-head {
     display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 0; padding: 13px 14px;
@@ -101,9 +127,8 @@
     flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center;
     background: var(--surface-2); color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 700;
   }
-  .step-card.active .step-badge { background: var(--accent); color: #fff; }
+  .step-card.active .step-badge { background: var(--accent); color: var(--on-accent); }
   .step-card.done .step-badge { background: var(--accent-soft); color: var(--accent-ink); }
-  @media (prefers-color-scheme: dark) { .step-card.active .step-badge { color: #082f2c; } }
   .step-headtext { flex: 1 1 auto; min-width: 0; }
   .step-title { display: block; font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
   .step-card.next .step-title { font-weight: 600; color: var(--muted); }
@@ -119,7 +144,7 @@
   .step-body { padding: 13px 14px 15px; border-top: 1px solid var(--line); }
   .step-lead { font-size: 12.5px; color: var(--muted); margin: 0 0 11px; line-height: 1.55; }
   .step-foot { display: grid; gap: 8px; margin-top: 16px; padding-top: 13px; border-top: 1px dashed var(--line); }
-  .step-next { width: 100%; flex: none; padding: 13px 12px; font-size: 14px; border-radius: 12px; }
+  .step-next { width: 100%; flex: none; padding: 13px 12px; font-size: 14px; border-radius: 14px; }
   .step-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
   .link-btn {
     border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px;
@@ -140,12 +165,11 @@
     border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700;
     cursor: pointer; font-family: inherit; white-space: nowrap; flex: 0 0 auto;
   }
-  .cat-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .cat-tab.active { color: #082f2c; } }
+  .cat-tab.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
   .search-box, .custom-box {
     width: 100%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-    border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; margin-bottom: 10px;
+    border-radius: 12px; padding: 11px 13px; font-size: 14px; font-family: inherit; margin-bottom: 10px;
   }
   .custom-row { display: flex; gap: 8px; margin-top: 4px; }
   .custom-row .custom-box { margin-bottom: 0; }
@@ -154,7 +178,7 @@
   @media (min-width: 640px) { .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .model-btn {
     border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-    border-radius: 12px; padding: 10px 11px; text-align: left; cursor: pointer; font-family: inherit;
+    border-radius: 14px; padding: 11px 12px; text-align: left; cursor: pointer; font-family: inherit;
   }
   .model-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 0 0 1px var(--accent); }
   .m-name { font-size: 13px; font-weight: 700; display: block; }
@@ -169,26 +193,25 @@
     border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
     border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
   }
-  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .pill.active { color: #082f2c; } }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
   .nav-row { display: flex; gap: 8px; margin-top: 14px; }
   .btn {
     flex: 1; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-    border-radius: 10px; padding: 11px 12px; font-size: 13px; font-weight: 700;
+    border-radius: 14px; padding: 11px 12px; font-size: 13px; font-weight: 700;
     cursor: pointer; text-align: center; text-decoration: none; font-family: inherit; display: inline-block;
+    transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease;
   }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #082f2c; } }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
   .summary-strip {
-    background: var(--surface-2); border-radius: 12px; padding: 11px 13px; margin-bottom: 12px;
+    background: var(--surface-2); border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
     font-size: 13px;
   }
   .res-list { display: grid; gap: 10px; }
   .res-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 15px; display: flex; flex-direction: column; gap: 8px;
   }
   .res-card.fit { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .res-card.disabled { opacity: 0.66; }
@@ -203,7 +226,7 @@
 
   .kv {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    background: var(--surface-2); border-radius: 10px; padding: 10px;
+    background: var(--surface-2); border-radius: 12px; padding: 10px;
   }
   .kv-k { font-size: 11px; color: var(--muted); }
   .kv-v { font-size: 12px; font-weight: 700; font-family: var(--mono); }
@@ -213,15 +236,15 @@
   .source-line { font-size: 11px; color: var(--muted); }
 
   footer {
-    margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px; font-size: 10.5px; color: var(--muted); line-height: 1.65;
+    margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 15px; font-size: 10.5px; color: var(--muted); line-height: 1.65;
   }
   footer strong { color: var(--ink); font-size: 11px; }
   footer a { color: var(--accent); }
 
   /* 로그 패널 */
   .log-panel {
-    margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
     padding: 14px; font-size: 12px; color: var(--muted);
   }
   .log-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -235,7 +258,7 @@
   .log-list .t { font-family: var(--mono); color: var(--muted); margin-right: 6px; }
   .mini-btn {
     border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-    border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+    border-radius: 10px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
 
   .mini-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
@@ -268,7 +291,7 @@
   .cost-table th { color: var(--muted); font-weight: 600; font-size: 10.5px; }
   .cost-table td.num { font-family: var(--mono); }
   .cost-table tr.sum td { font-weight: 700; }
-  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
   .chart-title { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
   .chart-sub { font-size: 11px; color: var(--muted); margin: 0 0 8px; }
   .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 10.5px; color: var(--muted); }
@@ -287,8 +310,7 @@
     border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
     border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
-  .brand-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .brand-chip.active { color: #082f2c; } }
+  .brand-chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .chip-n { font-family: var(--mono); font-size: 10px; opacity: 0.75; margin-left: 4px; }
   .series-wrap { display: grid; gap: 8px; }
   .series-group { border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px 9px; }
@@ -322,7 +344,7 @@
   .calc-details summary { font-size: 12px; font-weight: 700; cursor: pointer; }
   .calc-body { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
   .calc-body code { font-family: var(--mono); font-size: 10.5px; color: var(--ink); background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
-  .legal { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 10.5px; color: var(--muted); line-height: 1.65; }
+  .legal { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 10.5px; color: var(--muted); line-height: 1.65; }
   .legal strong { color: var(--ink); font-size: 11px; }
   .subs-note { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10px; line-height: 1.55; color: var(--muted); }
 
@@ -378,9 +400,8 @@
   .brand-btn:active { opacity: 0.7; }
   .brand-mark {
     width: 21px; height: 21px; border-radius: 7px; background: var(--accent);
-    display: inline-grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; line-height: 1;
+    display: inline-grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--on-accent); line-height: 1;
   }
-  @media (prefers-color-scheme: dark) { .brand-mark { color: #082f2c; } }
   .brand-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
   .top-link {
     border: 1px solid var(--line); background: var(--surface); color: var(--muted);
@@ -390,29 +411,29 @@
   .top-link:active { opacity: 0.7; }
 
   .cover { display: grid; gap: 9px; }
-  .cover-hero { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 16px; }
+  .cover-hero { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 17px 17px; }
   .cover-hero .kicker { display: block; margin-bottom: 7px; }
   .cover-title { margin: 0 0 9px; font-size: 26px; line-height: 1.24; letter-spacing: -0.035em; font-weight: 800; }
   .cover-title .hl { color: var(--accent-ink); }
   .cover-sub { margin: 0 0 13px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
   .cover-sub b { color: var(--ink); font-weight: 700; }
   .cover-stats { display: flex; gap: 6px; margin-bottom: 13px; }
-  .cover-stat { flex: 1 1 0; min-width: 0; background: var(--surface-2); border-radius: 10px; padding: 7px 5px; text-align: center; }
+  .cover-stat { flex: 1 1 0; min-width: 0; background: var(--accent-tint); border-radius: 12px; padding: 8px 5px; text-align: center; }
   .cover-stat b { display: block; font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.03em; }
   .cover-stat span { display: block; margin-top: 1px; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
   .cover-cta {
-    width: 100%; border: 0; border-radius: 13px; background: var(--accent); color: #fff;
+    width: 100%; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent);
     font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.015em;
-    padding: 14px 12px; cursor: pointer; box-shadow: 0 6px 16px rgba(15, 118, 110, 0.18);
+    padding: 14px 12px; cursor: pointer; box-shadow: 0 6px 18px var(--accent-shadow);
+    transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
   }
-  .cover-cta:active { transform: translateY(1px); box-shadow: 0 3px 10px rgba(15, 118, 110, 0.16); }
-  @media (prefers-color-scheme: dark) { .cover-cta { color: #082f2c; } }
+  .cover-cta:active { transform: scale(0.98); box-shadow: 0 3px 10px var(--accent-shadow); }
   .cover-fine { margin: 8px 0 0; font-size: 10px; color: var(--muted); text-align: center; }
 
-  .cover-block { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 13px 12px; }
+  .cover-block { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 13px; }
   .cover-h2 { margin: 0 0 9px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.01em; }
   .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
-  .flow li { background: var(--surface-2); border-radius: 10px; padding: 7px 4px; text-align: center; }
+  .flow li { background: var(--accent-tint); border-radius: 12px; padding: 8px 4px; text-align: center; }
   .flow-n {
     display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%;
     background: var(--accent-soft); color: var(--accent-ink); font-family: var(--mono); font-size: 9.5px; font-weight: 800;
@@ -426,6 +447,28 @@
   .trust .ck { color: var(--accent); font-weight: 800; font-size: 11px; }
   .trust b { color: var(--ink); font-weight: 700; }
   .cover-legal { margin: 1px 0 0; font-size: 10px; line-height: 1.55; color: var(--muted); text-align: center; word-break: keep-all; }
+
+  /* ── 순차 등장 애니메이션: 커버 요소가 위에서 아래로 차례대로 떠오릅니다 ──
+     --d 에 순서별 지연(ms)을 주고, animation-fill-mode: backwards 로
+     지연 중에는 시작 상태(투명·아래)를 유지합니다. 끝나면 원래 스타일로 돌아가므로
+     버튼의 :active(scale) 같은 상태가 애니메이션에 가로채이지 않습니다. */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .rv { animation: fadeSlideUp 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: var(--d, 0ms); }
+
+  /* 위저드 단계 전환 시 가벼운 페이드 */
+  @keyframes stepFade {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .step-fade { animation: stepFade 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .step-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .btn, .cover-cta { transition: none !important; }
+  }
 
   @media (min-width: 760px) {
     .cover { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; gap: 10px; }
@@ -2205,19 +2248,31 @@ function focusStep(n) {
   } catch (e) { /* 스크롤을 못 옮겨도 화면은 이미 바뀌어 있습니다 */ }
 }
 
+// 마지막으로 그린 단계. 단계가 바뀔 때만 가벼운 페이드를 새로 재생합니다
+// (같은 단계에서 기기·옵션을 고를 때마다 화면 전체가 깜빡이지 않도록).
+let lastStepRendered = 0;
+
 function render() {
   syncMyPlan();
   const coverEl = document.getElementById("coverView");
   const view = document.getElementById("stepView");
   if (state.cover) {
+    // 커버는 다시 그릴 때마다(.rv 노드가 새로 생기므로) 순차 등장 애니메이션이 처음부터 재생됩니다.
     if (coverEl) coverEl.innerHTML = renderCover();
     if (view) view.innerHTML = "";
+    lastStepRendered = 0;
     setWizardVisible(false);
     clearHash();
   } else {
     if (coverEl) coverEl.innerHTML = "";
     setWizardVisible(true);
     if (view) view.innerHTML = renderWizard();
+    if (view && lastStepRendered !== state.step) {
+      view.classList.remove("step-fade");
+      void view.offsetWidth; /* 클래스를 다시 붙일 때 애니메이션이 재시작되도록 리플로우 */
+      view.classList.add("step-fade");
+    }
+    lastStepRendered = state.step;
     syncHash();
   }
 }
@@ -2235,30 +2290,30 @@ function renderCover() {
   return `
   <div class="cover">
     <section class="cover-hero">
-      <span class="kicker">DEVICE INSURANCE COMPARE · 2026.12</span>
-      <h1 class="cover-title">내 기기 보험,<br><span class="hl">같은 기준으로</span> 한 표에</h1>
-      <p class="cover-sub">스마트폰·태블릿·노트북·워치·카메라 등 제조사 케어·통신사 보험·서드파티 파손보험·구독클럽을, <b>내 구매·회선·보유 기간 조건</b>에 맞춰 총비용으로 무료 대조합니다. 특정 상품을 권하지 않습니다.</p>
-      <div class="cover-stats">
+      <span class="kicker rv" style="--d:0ms">DEVICE INSURANCE COMPARE · 2026.12</span>
+      <h1 class="cover-title rv" style="--d:0ms">내 기기 보험,<br><span class="hl">같은 기준으로</span> 한 표에</h1>
+      <p class="cover-sub rv" style="--d:110ms">스마트폰·태블릿·노트북·워치·카메라 등 제조사 케어·통신사 보험·서드파티 파손보험·구독클럽을, <b>내 구매·회선·보유 기간 조건</b>에 맞춰 총비용으로 무료 대조합니다. 특정 상품을 권하지 않습니다.</p>
+      <div class="cover-stats rv" style="--d:110ms">
         <div class="cover-stat"><b>${nModels}종</b><span>국내 정발 기종</span></div>
         <div class="cover-stat"><b>${nPlans}개</b><span>비교 상품</span></div>
         <div class="cover-stat"><b>0원</b><span>이용료</span></div>
       </div>
-      <button class="cover-cta" onclick="startWizard()">내 기기 보험 비교 시작하기 <span aria-hidden="true">→</span></button>
-      <p class="cover-fine">로그인 없이 바로 · 입력한 조건은 이 브라우저에만 저장됩니다</p>
+      <button class="cover-cta rv" style="--d:150ms" onclick="startWizard()">내 기기 보험 비교 시작하기 <span aria-hidden="true">→</span></button>
+      <p class="cover-fine rv" style="--d:170ms">로그인 없이 바로 · 입력한 조건은 이 브라우저에만 저장됩니다</p>
     </section>
 
     <section class="cover-block">
-      <h2 class="cover-h2">4단계면 끝납니다</h2>
+      <h2 class="cover-h2 rv" style="--d:190ms">4단계면 끝납니다</h2>
       <ol class="flow">
-        <li><span class="flow-n">1</span><span class="flow-t">기기 선택</span><em>스마트폰부터 드론까지</em></li>
-        <li><span class="flow-n">2</span><span class="flow-t">구매·회선 조건</span><em>자급제·통신사·해외직구, 보유 기간</em></li>
-        <li><span class="flow-n">3</span><span class="flow-t">가입 가능 상품</span><em>내 조건에서 가입되는 상품만</em></li>
-        <li><span class="flow-n">4</span><span class="flow-t">총비용 대조</span><em>보험료+자기부담, 손익분기</em></li>
+        <li class="rv" style="--d:200ms"><span class="flow-n">1</span><span class="flow-t">기기 선택</span><em>스마트폰부터 드론까지</em></li>
+        <li class="rv" style="--d:270ms"><span class="flow-n">2</span><span class="flow-t">구매·회선 조건</span><em>자급제·통신사·해외직구, 보유 기간</em></li>
+        <li class="rv" style="--d:340ms"><span class="flow-n">3</span><span class="flow-t">가입 가능 상품</span><em>내 조건에서 가입되는 상품만</em></li>
+        <li class="rv" style="--d:410ms"><span class="flow-n">4</span><span class="flow-t">총비용 대조</span><em>보험료+자기부담, 손익분기</em></li>
       </ol>
-      <p class="cover-tip">이미 가입한 상품이 있어도 현재 조건을 넣어 대안과 나란히 볼 수 있습니다.</p>
+      <p class="cover-tip rv" style="--d:470ms">이미 가입한 상품이 있어도 현재 조건을 넣어 대안과 나란히 볼 수 있습니다.</p>
     </section>
 
-    <section class="cover-block">
+    <section class="cover-block rv" style="--d:500ms">
       <h2 class="cover-h2">이렇게 만들었습니다</h2>
       <ul class="trust">
         <li><span class="ck" aria-hidden="true">✓</span><span><b>광고·제휴 수수료 없음</b> — 특정 상품을 위로 올리지 않습니다.</span></li>
@@ -2267,7 +2322,7 @@ function renderCover() {
       </ul>
     </section>
   </div>
-  <p class="cover-legal">보험 모집·중개·청약 대리가 아니며 제휴 수수료를 받지 않습니다 · 최종 업데이트 <span style="white-space:nowrap">2026-12-14</span></p>`;
+  <p class="cover-legal rv" style="--d:560ms">보험 모집·중개·청약 대리가 아니며 제휴 수수료를 받지 않습니다 · 최종 업데이트 <span style="white-space:nowrap">2026-12-14</span></p>`;
 }
 
 // 커버 화면과 위저드 화면의 표시를 전환합니다.
