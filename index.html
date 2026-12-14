@@ -286,7 +286,7 @@
   .subs-fact { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 10.5px; color: var(--muted); }
   .subs-fact b { display: block; font-size: 12px; color: var(--ink); font-family: var(--mono); margin-top: 1px; }
 
-  /* 실질비용 표 · 그래프 */
+  /* 실제 총부담 표 · 그래프 */
   .cost-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
   .cost-table th, .cost-table td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: right; }
   .cost-table th:first-child, .cost-table td:first-child { text-align: left; }
@@ -743,7 +743,10 @@
       <button class="mini-btn" onclick="downloadCsv()">로그 CSV 다운로드</button>
     </div>
     <div class="log-stats" id="logStats"></div>
-    <ul class="log-list" id="logList"></ul>
+    <details class="more" style="margin:6px 0 0;border:0;padding:0;background:transparent;">
+      <summary style="padding:8px 0;font-size:11.5px;">최근 조회 5건 보기</summary>
+      <ul class="log-list" id="logList"></ul>
+    </details>
   </div>
 
   <div class="legal" style="margin-top:4px;">
@@ -2459,7 +2462,7 @@ function stepSummary(n) {
     const opt = optimize(m, state);
     const best = opt.picked[0];
     return best
-      ? "최선: " + comboLabel(best) + " · 실질 " + fmtMan(best.net) + " (조합 " + opt.combos.length + "가지)"
+      ? "가장 가벼운 안: " + comboLabel(best)
       : "계산 가능한 조합 없음";
   }
   if (n === 5) {
@@ -3481,7 +3484,7 @@ function occFirstWin(list, m, st, baseList) {
 
 /* =========================================================
    실제 총부담 타임라인 — 그래프 데이터의 단일 출처
-   실질비용 = 출고가 + 보험·구독료 누적 − 잔존가 + 예상 수리 자기부담
+   실제 총부담 = 출고가 + 보험·구독료 누적 − 잔존가 + 예상 수리 자기부담
 
    가정(화면에도 그대로 표시):
    · 출고가는 구매 시점에 전액 지출로 봅니다.
@@ -3983,7 +3986,7 @@ function axisShort(p) {
   if (/무상보증/.test(n)) return "제조사 무상보증";
   return n.replace(/\s*\(.*\)\s*$/, "").slice(0, 20);
 }
-// 축 안에서 '하나만 든다면' 고를 상품 하나 — 조합 계산과 같은 점수(실질비용 + 보장 비중)로 고릅니다.
+// 축 안에서 '하나만 든다면' 고를 상품 하나 — 조합 계산과 같은 점수(실제 총부담 + 보장 비중)로 고릅니다.
 function axisPick(list, m, st) {
   const months = monthsOf(st);
   let best = null;
@@ -4223,7 +4226,7 @@ function comboWhyHTML(one, two, three, m, st) {
   const b5 = occTotalOf(two.list, m, st, 5);
   const dPrem = two.premium - one.premium;
   const dExp = one.expected - two.expected;      // +면 2개 조합이 예상 비용이 낮음
-  const dNet = one.net - two.net;                // +면 2개 조합이 실질비용이 낮음
+  const dNet = one.net - two.net;                // +면 2개 조합이 실제 총부담이 낮음
   const dOop5 = a5.oop - b5.oop;                 // +면 사고 5회에서 2개 조합이 덜 냄
   const bullets = [];
   // 1) 역할 분담
@@ -4389,7 +4392,7 @@ function renderStep4() {
       <tbody>${byExp.map(c => `<tr><td>${escapeHtml(comboLabel(c))}</td><td class="num">${fmtMan(c.expected)} <span style="color:var(--muted)">${byExp.indexOf(c) + 1}위</span></td><td class="num">${fmtMan(c.worst)} <span style="color:var(--muted)">${byWorst.indexOf(c) + 1}위</span></td></tr>`).join("")}</tbody>
     </table>
     <div class="tiny">${byExp[0] && byWorst[0] && byExp[0] !== byWorst[0]
-      ? "예상 비용은 " + escapeHtml(comboLabel(byExp[0])) + " 쪽이, 한 번 크게 다칠 때은 " + escapeHtml(comboLabel(byWorst[0])) + " 쪽이 낮게 계산됩니다. 사고가 드물면 앞쪽이, 잦으면 뒤쪽이 유리해집니다."
+      ? "예상 비용은 " + escapeHtml(comboLabel(byExp[0])) + " 쪽이, 한 번 크게 다칠 때는 " + escapeHtml(comboLabel(byWorst[0])) + " 쪽이 낮게 계산됩니다. 사고가 드물면 앞쪽이, 잦으면 뒤쪽이 유리해집니다."
       : "예상 비용 1위와 한 번 크게 다칠 때 1위가 같습니다 (" + escapeHtml(comboLabel(byExp[0] || opt.none)) + "). 사고가 잦아질 때 순위가 바뀌는지는 아래 사고 횟수별 표에서 확인할 수 있습니다."}</div>
   </div>`;
 
@@ -4554,7 +4557,7 @@ function renderStep4() {
     ];
     breakEven = `<div class="chart-card">
       <div class="chart-title">보조 비교 — 구독 vs 구독 없는 보험</div>
-      <div class="chart-sub">두 안의 실질 비용(잔존가 반영)이 교차하는 개월입니다. '보험 없음'과의 비교는 위의 월별 누적 지출 그래프에 있습니다.</div>
+      <div class="chart-sub">두 안의 실제 총부담이 교차하는 달이에요.</div>
       ${lineChart({ series: beSeries, xMax: months, h: 186, padR: 10, marks: marks, aria: "구독 vs 구독 없는 보험 손익분기" })}
       <div class="legend">
         <span><i class="sw" style="background:var(--warn)"></i>${escapeHtml(comboLabel(subCombo))}</span>
@@ -4609,10 +4612,10 @@ function renderStep4() {
     <div class="legend">
       <span><i class="sw" style="background:var(--accent-ink)"></i>보험·구독료</span>
       <span><i class="sw" style="background:var(--muted)"></i>수리 자기부담</span>
-      <span><i class="sw" style="background:var(--warn)"></i>잔존가 회수</span>
+      <span><i class="sw" style="background:var(--warn)"></i>중고가 회수</span>
       <span><i class="sw dash" style="--c:var(--none)"></i><b>보험 없음 지출</b></span>
     </div>
-    <div class="tiny">막대 위 숫자는 잔존가까지 반영한 실질 비용입니다. 점선보다 높게 쌓였더라도 잔존가 회수가 많으면 실질 비용은 낮을 수 있습니다.</div>
+    <div class="tiny">막대 위 숫자는 중고가까지 반영한 실제 총부담이에요.</div>
   </div>` : "";
 
   /* --- 실제 총부담 표 --- */
@@ -4621,7 +4624,7 @@ function renderStep4() {
     <div class="chart-title">실제 총부담 (${months}개월)</div>
     <div class="chart-sub">출고가는 공통이라 뺐어요.</div>
     <table class="cost-table">
-      <thead><tr><th>안</th><th>보험·구독료</th><th>수리 자기부담</th><th>잔존가 회수</th><th>실질비용</th></tr></thead>
+      <thead><tr><th>안</th><th>보험·구독료</th><th>수리 자기부담</th><th>중고가 회수</th><th>실제 총부담</th></tr></thead>
       <tbody>
         ${costRow(subCombo ? "구독 포함" : "보험 조합", subCombo || insCombo)}
         ${subCombo && insCombo ? costRow("구독 없이", insCombo) : ""}
@@ -4630,7 +4633,7 @@ function renderStep4() {
     </table>
   </div>`;
 
-  /* --- 계산 결과 카드 (실질비용 낮은 순) --- */
+  /* --- 계산 결과 카드 (실제 총부담 낮은 순) --- */
   const cards = opt.picked.slice(0, 3).map((c, idx) => {
     const letter = ["A", "B", "C"][idx] || String(idx + 1);
     const names = c.list.map(p => p.name).join(" + ");
@@ -4644,7 +4647,7 @@ function renderStep4() {
       <article class="res-card ${idx === 0 ? "fit" : ""}">
         <div class="res-head">
           <h3 class="res-name">계산 결과 ${letter} · ${c.list.length === 1 ? "단일 가입" : c.list.length + "개 조합"}</h3>
-          <span class="badge ${idx === 0 ? "ok" : ""}">실질비용 ${won(c.net)}</span>
+          <span class="badge ${idx === 0 ? "ok" : ""}">실제 총부담 ${won(c.net)}</span>
         </div>
         <p class="res-note"><strong>${escapeHtml(names)}</strong></p>
         <div class="kv">
@@ -4653,7 +4656,7 @@ function renderStep4() {
           <div><div class="kv-k">한 번 크게 다칠 때</div><div class="kv-v">${won(c.worst)}</div></div>
           <div><div class="kv-k">보험 없이 낼 금액 대비</div><div class="kv-v">${won(c.expected - opt.none.expected)}</div></div>
           <div><div class="kv-k">실제 총부담</div><div class="kv-v">${won(c.net)}</div></div>
-          <div><div class="kv-k">잔존가 회수</div><div class="kv-v">${c.tl.total.residual ? won(c.tl.total.residual) : "0원"}</div></div>
+          <div><div class="kv-k">중고가 회수</div><div class="kv-v">${c.tl.total.residual ? won(c.tl.total.residual) : "0원"}</div></div>
         </div>
         <table class="mini-table">
           <thead><tr><th>사고 종류</th><th>보장</th><th>이 조합의 자기부담</th></tr></thead>
