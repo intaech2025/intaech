@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>375px 미리보기</title>
+<title>미리보기</title>
 <style>
   html, body { margin: 0; padding: 0; background: #cfd6dd; }
-  iframe { border: 0; display: block; width: 375px; height: 940px; background: #fff; }
+  iframe { border: 0; display: block; background: #fff; }
 </style>
 </head>
 <body>
@@ -14,12 +14,15 @@
   var p = new URLSearchParams(location.search);
   var f = document.createElement("iframe");
   var h = p.get("hash") || "";
+  f.style.width = (p.get("w") || 375) + "px";
+  f.style.height = (p.get("h") || 940) + "px";
   f.src = "/intaech/?v=" + Date.now() + (h ? "#" + h : "");
   f.onload = function () {
     try {
       var w = f.contentWindow;
       if (p.get("js")) w.eval(p.get("js"));
       if (p.get("step")) w.goStep(Number(p.get("step")));
+      if (p.get("scroll")) setTimeout(function () { w.scrollTo(0, Number(p.get("scroll"))); }, 350);
     } catch (e) { document.title = "ERR " + e.message; }
   };
   document.body.appendChild(f);
