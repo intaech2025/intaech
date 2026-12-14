@@ -2105,12 +2105,12 @@ function renderWizard() {
   return h + `</div>`;
 }
 
-// 단계가 바뀌면 새로 열린 카드로 시선을 옮깁니다.
+// 단계가 바뀌면 진행 바 + 접힌 요약 + 새로 열린 카드가 함께 보이도록 시선을 옮깁니다.
 function focusStep(n) {
   try {
-    const el = document.getElementById("stepCard" + n);
-    if (!el || typeof el.getBoundingClientRect !== "function") return;
-    const y = Math.max(0, el.getBoundingClientRect().top + (window.pageYOffset || 0) - 10);
+    const anchor = document.querySelector(".prog") || document.getElementById("stepCard" + n);
+    if (!anchor || typeof anchor.getBoundingClientRect !== "function") return;
+    const y = Math.max(0, anchor.getBoundingClientRect().top + (window.pageYOffset || 0) - 8);
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.scrollTo(0, y);
     else window.scrollTo({ top: y, behavior: "smooth" });
   } catch (e) { /* 스크롤을 못 옮겨도 화면은 이미 바뀌어 있습니다 */ }
