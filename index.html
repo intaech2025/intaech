@@ -3584,11 +3584,7 @@ function barChart(items, opts) {
   const bi = opts && typeof opts.baseIndex === "number" ? opts.baseIndex : -1;
   if (bi >= 0 && items[bi]) {
     const by = Y(items[bi].premium + items[bi].repair);
-    const leftSide = bi >= items.length - 1;
-    const tx = leftSide ? padL + 1 : W - padR - 1;
-    const ty = Math.min(H - 40, by + 9.5);
-    baseLine = `<line x1="${padL}" x2="${W - padR}" y1="${by.toFixed(1)}" y2="${by.toFixed(1)}" style="stroke:var(--none);stroke-width:1.6;stroke-dasharray:6 3;stroke-opacity:.85"/>`
-      + `<text x="${tx}" y="${ty.toFixed(1)}" text-anchor="${leftSide ? "start" : "end"}" style="fill:var(--none);font-size:9px;font-weight:800;${TXT_HALO}">보험 없음 지출</text>`;
+    baseLine = `<line x1="${padL}" x2="${W - padR}" y1="${by.toFixed(1)}" y2="${by.toFixed(1)}" style="stroke:var(--none);stroke-width:1.8;stroke-dasharray:6 3;stroke-opacity:.9"/>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="기간 말 총액 구성">
     <line x1="${padL}" x2="${W - padR}" y1="${yZero.toFixed(1)}" y2="${yZero.toFixed(1)}" style="stroke:var(--line);stroke-width:0.9"/>
