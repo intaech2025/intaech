@@ -3053,9 +3053,14 @@ function renderStep3() {
               <div><div class="kv-k">자기부담금</div><div class="kv-v">${escapeHtml(p.ded)}</div></div>
               <div><div class="kv-k">분실·도난</div><div class="kv-v">${escapeHtml(p.loss)}</div></div>
             </div>
-            <p class="res-note">${escapeHtml(p.note)}${state.buy === "overseas" && p.apple ? " 해외직구도 활성화 60일 이내면 국내에서 유선으로 가입할 수 있습니다(애플 080-333-4000). 리퍼·교환은 국내 모델로 이루어집니다." : ""}</p>
-            ${state.buy === "overseas" && p.apple ? `<p class="res-note"><strong>해외직구 안내:</strong> 기기 활성화일부터 60일 이내에 국내에서 전화로 가입(설정 → 일반 → AppleCare 및 보증에서 가능 여부 확인). 수리·리퍼는 국내 모델로 교환될 수 있어요.</p>` : ""}
-            <div class="source-line">${escapeHtml(p.src)} · 확인일 ${escapeHtml(SRC.checked)}</div>
+            <details class="more" style="margin:8px 0 0;padding:0 12px;background:var(--surface-2);">
+              <summary style="padding:9px 0;font-size:11.5px;">상품 설명·출처 보기</summary>
+              <div class="calc-body">
+                <p>${escapeHtml(p.note)}${state.buy === "overseas" && p.apple ? " 해외직구도 활성화 60일 이내면 국내에서 유선으로 가입할 수 있습니다(애플 080-333-4000). 리퍼·교환은 국내 모델로 이루어집니다." : ""}</p>
+                ${state.buy === "overseas" && p.apple ? `<p><b>해외직구 안내</b> — 기기 활성화일부터 60일 이내에 국내에서 전화로 가입해요(설정 → 일반 → AppleCare 및 보증에서 확인). 수리·리퍼는 국내 모델로 교환될 수 있어요.</p>` : ""}
+                <p>${escapeHtml(p.src)} · 확인일 ${escapeHtml(SRC.checked)}</p>
+              </div>
+            </details>
             ${p.url ? `<a class="btn ${ok ? "primary" : ""}" href="${p.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${p.url}')">${escapeHtml(p.cta || "공식 페이지 확인")} ↗</a>` : ""}
             <div class="mine-row">
               <button class="mine-btn ${mine ? "on" : ""}" onclick="toggleMyPlan('${encArg(planKey(p))}')" aria-pressed="${mine ? "true" : "false"}">${mine ? "내 현재 조건 ✓ 해제" : "이미 가입한 상품으로 표시"}</button>
