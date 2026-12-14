@@ -3883,7 +3883,7 @@ function comboWhyHTML(one, two, three, m, st) {
   const bullets = [];
   // 1) 역할 분담
   if (extra.length) {
-    bullets.push(`<b>역할 분담</b> — 1개 단독(${escapeHtml(shortName(one.list[0]))})이(가) 받지 못하는 <b>${escapeHtml(extra.join("·"))}</b> 항목을 두 번째 상품이 채우는 구조입니다. 사고 종류별로 담당이 나뉘어, 그 종류의 자기부담이 수리비 전액에서 보험 자기부담금만큼으로 줄어듭니다.`);
+    bullets.push(`<b>역할 분담</b> — 1개 단독 조합이 받지 못하는 <b>${escapeHtml(extra.join("·"))}</b> 항목을 두 번째 상품이 채우는 구조입니다. 사고 종류별로 담당이 나뉘어, 그 종류의 자기부담이 수리비 전액에서 보험 자기부담금만큼으로 줄어듭니다.`);
   } else {
     bullets.push(`<b>보장이 겹칩니다</b> — 두 상품의 보장 범위가 같아서, 두 번째 상품이 새로 받아 주는 사고 종류가 없습니다. 그래서 보험료만 늘고 같은 사고에서 두 번 받을 수는 없습니다.`);
   }
@@ -4540,7 +4540,7 @@ function disposeWhy(m, st, out) {
     reason = "반납액은 중고 시세가 아니라 출고가 × 고정 비율(기준가의 " + Math.round(aiClubRate(m, term) * 100) + "%)로 정해집니다. 지금 참고 시세 " + won(mk.normal) + "보다 " + won(Math.abs(best.gross - mk.normal)) + (best.gross >= mk.normal ? " 높습니다" : " 낮습니다") + ". 폴더블처럼 시간이 지나면 가격이 빠른 기기는 반납 보장이 유리한 경우가 많습니다.";
   } else if (best.key === "repair") {
     const rq = repairQuote(m, st, out.deviceState);
-    reason = "파손 시세 " + won(mk.damaged) + "와 정상 시세 " + won(mk.normal) + "의 차이 " + won(mk.normal - mk.damaged) + "가 수리 자기부담 " + won(rq.pay) + "보다 커서, 고쳐서 파는 편이 " + won(best.net - (mk.damaged)) + " 더 남습니다.";
+    reason = "파손 시세(" + won(mk.damaged) + ")와 정상 시세(" + won(mk.normal) + ")의 차이 " + won(mk.normal - mk.damaged) + "이 수리 자기부담 " + won(rq.pay) + "보다 커서, 고쳐서 파는 편이 " + won(best.net - mk.damaged) + " 더 남습니다.";
   } else if (best.key === "asIs") {
     if (out.deviceState === "normal") {
       reason = "기기가 정상이라 수리 없이 그대로 파는 것이 가장 많이 남습니다. 즉시 매입은 편하지만 시장 시세보다 약 21% 낮게 잡힙니다.";
@@ -4552,7 +4552,7 @@ function disposeWhy(m, st, out) {
     reason = "바로 입금되는 것이 장점이지만, 시장 시세보다 낮게 잡히는 값입니다.";
   }
   return (second
-    ? "<b>" + best.label + "</b> 쪽이 <b>" + won(best.net) + "</b>으로 가장 유리합니다 — 다음 안(" + second.label + ")보다 <b>" + won(diff) + "</b> 많습니다. "
+    ? "<b>" + best.label + "</b> 쪽이 <b>" + won(best.net) + "</b>으로 가장 유리합니다 — 다음 안인 " + second.label + "보다 <b>" + won(diff) + "</b> 많습니다. "
     : "<b>" + best.label + "</b> 쪽이 <b>" + won(best.net) + "</b>으로 계산됩니다. ") + reason;
 }
 function s5TableHTML(out) {
@@ -4613,6 +4613,10 @@ function renderS5Out() {
     const o = document.getElementById("s5Out" + k);
     if (o) o.textContent = won(mk[k]);
   });
+  const sv = document.getElementById("s5Saved");
+  if (sv) sv.textContent = mk.custom
+    ? "직접 입력한 값" + (mk.at ? " · " + mk.at.slice(0, 16).replace("T", " ") + " 저장" : "")
+    : "참고 기준값 (직접 입력 전)";
 }
 function s5Slide(kind, v) {
   state.mkt[kind] = Math.max(0, Number(v) || 0);
@@ -4678,7 +4682,7 @@ function renderStep5() {
       ${priceBox("normal", "정상 (S/A급)", "생활 기스·배터리 정상")}
       ${priceBox("damaged", "파손·수리 필요", "액정 깨짐·배터리 노화 등")}
       <div class="tiny" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
-        <span>${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(mk.at.slice(0, 16).replace("T", " ")) + " 저장" : "") : "참고 기준값 (직접 입력 전)"}</span>
+        <span id="s5Saved">${mk.custom ? "직접 입력한 값" + (mk.at ? " · " + escapeHtml(mk.at.slice(0, 16).replace("T", " ")) + " 저장" : "") : "참고 기준값 (직접 입력 전)"}</span>
         <button class="mini-btn" onclick="s5Reset()">기준값으로 되돌리기</button>
       </div>
     </div>
