@@ -4976,10 +4976,11 @@ function manWon(v) {
   return won(v);
 }
 // 시세 한 줄: 값 + 거래 구간 + 출처·표본·기준일. 추정은 문장에서 바로 구분합니다.
-function usedMarketHTML(u) {
+function usedMarketHTML(u, custom) {
   if (!u || !u.m) return "";
+  const pre = custom ? "기준 " : "";
   if (u.basis !== "실측") {
-    return `<b>추정 ${manWon(u.m)}</b> · 근거 ${escapeHtml(u.note || "동급 실측값")}<br><span class="src-line">실측 시세가 확인되지 않아 추정값으로 시작합니다 · ${USED_MARKET.checked}</span>`;
+    return `<b>${pre}추정 ${manWon(u.m)}</b> · 근거 ${escapeHtml(u.note || "동급 실측값")}<br><span class="src-line">실측 시세가 확인되지 않아 추정값으로 시작합니다 · ${USED_MARKET.checked}</span>`;
   }
   const range = (u.lo && u.hi) ? ` · 거래 <b>${manWon(u.lo).replace(/ 원$/, "")}~${manWon(u.hi)}</b>` : "";
   const srcTxt = u.src + (u.n ? " " + u.n + "건" : "");
@@ -4987,7 +4988,7 @@ function usedMarketHTML(u) {
     ? `<a href="${u.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${u.url}')">${escapeHtml(srcTxt)}</a>`
     : escapeHtml(srcTxt);
   const meta = [u.cap, srcHtml, USED_MARKET.checked + " 기준"].filter(Boolean).join(" · ");
-  return `<b>실측 중간값 ${manWon(u.m)}</b>${range}<br><span class="src-line">${meta}</span>`;
+  return `<b>${pre}실측 중간값 ${manWon(u.m)}</b>${range}<br><span class="src-line">${meta}</span>`;
 }
 function marketOf(m, st) {
   const ref = marketRef(m, st);
@@ -5244,7 +5245,7 @@ function renderStep5() {
         <input type="number" class="price-num" id="s5Num${kind}" min="0" step="10000" value="${mk[kind]}" inputmode="numeric" aria-label="${name} 시세 직접 입력" oninput="s5Type('${kind}', this.value)">
         <span class="price-unit">원</span>
       </div>
-      <div class="price-ref">${kind === "normal" ? (usedMarketHTML(mk.ref.used) || "실측 시세가 없어 출고가 × 잔존율로 추정했습니다.") : `정상 시세 × ${Math.round(MKT_DAMAGED_RATIO * 100)}%로 시작합니다. 민팃 D급(파손)이 A급의 34%, 파손 매물 호가가 정상의 38~40%(2026-12-15 실측)라 수리 가능한 경증 파손 기준으로 잡았습니다.`}</div>
+      <div class="price-ref">${kind === "normal" ? (usedMarketHTML(mk.ref.used, mk.custom) || "실측 시세가 없어 출고가 × 잔존율로 추정했습니다.") : `정상 시세 × ${Math.round(MKT_DAMAGED_RATIO * 100)}%로 시작합니다. 민팃 D급(파손)이 A급의 34%, 파손 매물 호가가 정상의 38~40%(2026-12-15 실측)라 수리 가능한 경증 파손 기준으로 잡았습니다.`}</div>
     </div>`;
   const via = [
     { key: "best", label: "4번 계산 A" },
