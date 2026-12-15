@@ -761,7 +761,7 @@
   .duo-cell.win { background: var(--accent-tint); box-shadow: inset 0 0 0 1.5px var(--accent); }
   .duo-cell > span { font-size: 11.5px; font-weight: 800; color: var(--muted); }
   .duo-cell b { display: block; font-size: 23px; font-weight: 900; letter-spacing: -0.03em; margin-top: 6px; line-height: 1.2; }
-  .duo-cell b i { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .duo-cell b i { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-left: 3px; }
   .duo-cell em { display: block; font-style: normal; font-size: 11px; color: var(--muted); margin-top: 3px; }
   .duo-cell-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   /* ── 선택 카드: 누르면 파란 테두리·연한 배경 + 바로 아래 보장 내역 펼침 ── */
@@ -1013,15 +1013,15 @@ const CARRIER_GRADES = [
     ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
     basis: "파손·분실 각 최대 5회 + 스위치(기기 교체) 서비스",
     note: "폴드 전용에 스위치(교체) 서비스가 붙은 상품입니다. T world 목록 기준 월 14,000원." },
-  { carrier: "skt", grade: "i파손", name: "SKT T 올케어+6 i파손", cls: ["ios"], fee: 6900,
+  { carrier: "skt", grade: "i파손", name: "SKT T 올케어+6 i파손", cls: ["ios"], fee: 6900, notFor: ["iphone_duo"],
     ded: "손해액의 30% (최소 3만원)", loss: false, count: 5, cap: Infinity,
     basis: "파손 보상 최대 5회(회당 보험가액 한도) · 완전파손 80만원·자기부담 15만원",
     note: "출고가와 관계없이 아이폰 전체가 가입할 수 있는 파손 전용 상품입니다(아이폰 Duo 제외). 완전파손 80만원·자기부담 15만원, 리뉴폰 보상은 자기부담 20%입니다." },
-  { carrier: "skt", grade: "i일반", name: "SKT T 올케어+6 i일반", cls: ["ios"], fee: 8000,
+  { carrier: "skt", grade: "i일반", name: "SKT T 올케어+6 i일반", cls: ["ios"], fee: 8000, notFor: ["iphone_duo"],
     ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
     basis: "파손·분실 각 최대 5회 · 분실은 365일당 1회",
     note: "출고가 150만원 이하 아이폰용 분실+파손 상품입니다(아이폰 Duo 제외). 완전파손 80만원·자기부담 15만원, 리뉴폰 보상은 자기부담 20%입니다.", maxMsrp: 1500000 },
-  { carrier: "skt", grade: "i고급", name: "SKT T 올케어+6 i고급", cls: ["ios"], fee: 9800,
+  { carrier: "skt", grade: "i고급", name: "SKT T 올케어+6 i고급", cls: ["ios"], fee: 9800, notFor: ["iphone_duo"],
     ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
     basis: "파손·분실 각 최대 5회 · 분실은 365일당 1회",
     note: "출고가 150만원 초과 아이폰용 분실+파손 상품입니다(아이폰 Duo 제외). 완전파손 200만원·자기부담 60만원, 리뉴폰 보상은 자기부담 20%입니다.", minMsrp: 1500001 },
@@ -1209,6 +1209,7 @@ function expandCarrierGrades() {
         if (g.carrier !== car) return;
         if (g.cls.indexOf(cls) < 0) return;
         if (g.only && g.only.indexOf(m.id) < 0) return;
+        if (g.notFor && g.notFor.indexOf(m.id) >= 0) return;
         if (g.carrier === "kt" && /^i18/.test(g.grade) && keep.indexOf(m.id) < 0) return;
         m.plans.push(carrierGradePlan(m, g));
         after += 1;
@@ -4995,8 +4996,12 @@ function subComboHTML(m, st, opt) {
   const months = monthsOf(st);
   const one = opt.subOnly, two = opt.subPlus1, three = opt.subPlus2;
   if (!one && !two) return "";
+  // 구독만으로는 파손·분실 보상이 없는 상품(통신사 보상패스)이 많아, 그때는 보험이 붙은 구성을 먼저 보여 줍니다.
+  const subPays = covers(one ? one.list[0] : (two ? two.list.find(p => !p.isSubs) : null) || {}, "screen");
+  const defSel = subPays ? "sub1" : (two ? "sub2" : "sub1");
   const sel = (!one) ? (state.duoSel === "sub3" && three ? "sub3" : "sub2")
-    : (state.duoSel === "sub2" && two) ? "sub2" : (state.duoSel === "sub3" && three) ? "sub3" : "sub1";
+    : (state.duoSel === "sub2" && two) ? "sub2" : (state.duoSel === "sub3" && three) ? "sub3"
+    : (state.duoSel === "sub1" || !state.duoSel) ? (state.duoSel === "sub1" ? "sub1" : defSel) : "sub1";
   const cell = (key, label, combo) => {
     if (!combo) return `<div class="duo-cell"><span class="duo-cell-h">${label}</span><b>—</b><em>${key === "sub1" ? "이 상품은 보험 가입이 필수예요" : "조합 없음"}</em></div>`;
     const on = sel === key;
