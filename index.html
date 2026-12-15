@@ -2839,7 +2839,9 @@ function carrierClubPlan(m, st, club) {
     requiresInsurance: !!(club.key === "lgu_club" && term === 36),
     tag: club.status === "closed" ? "신규 가입 종료" : (club.status === "unverified" ? "요금 미확인" : ""),
     ok: c => subsInCalc(m, c) && c.buy === club.carrier,
-    why: club.carrier.toUpperCase() + "에서 개통·구매한 기기만 가입할 수 있습니다.",
+    why: (st.subs !== club.key)
+      ? "2단계 '통신사 AI 구독·보상패스'에서 이 조건을 고르면 함께 계산합니다."
+      : (club.carrier.toUpperCase() + "에서 개통·구매한 기기만 가입할 수 있습니다."),
     price: fee ? "월 " + fee.toLocaleString("ko-KR") + "원" : "월 0원 (보험 결합 조건)",
     ded: "보상 없음 — 반납 잔존가만 보장",
     hit: term + "개월 보장률 " + Math.round(rate * 100) + "% · 요금 " + (fee ? manShort(fee * term) : "0원"),
