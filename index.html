@@ -3525,8 +3525,9 @@ function carrierClubHTML(m) {
   const badge = club.status === "closed" ? `<span class="badge warn">${escapeHtml(club.statusLabel)}</span>`
     : club.status === "unverified" ? `<span class="badge warn">${escapeHtml(club.statusLabel)}</span>`
     : `<span class="badge ok">${escapeHtml(club.statusLabel)}</span>`;
+  const pillLabel = on ? "선택됨 ✓ 해제하려면 다시 누르세요" : (club.status === "closed" ? "기존 가입자 조건으로 대조" : "이 조건으로 대조");
   const pillBtn = club.calc
-    ? pill("subs", club.key, on ? club.name.slice(0, 12) + " 조건 ✓" : (club.status === "closed" ? "기존 가입자 조건으로 대조" : "이 조건으로 대조"))
+    ? pill("subs", club.key, pillLabel)
     : `<button class="pill disabled" disabled>요금 미확인 — 계산에서 제외</button>`;
   return `<div class="q-block">
       <div class="q-label">통신사 AI 구독·보상패스 <span class="badge">${escapeHtml(CARRIER_META[club.carrier].label)}에서 개통</span></div>
