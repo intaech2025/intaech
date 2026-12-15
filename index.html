@@ -5292,7 +5292,8 @@ function renderStep4() {
 
   /* ── 한 줄 결론: 가장 가벼운 안 + 월 얼마 + 총 얼마 + 이유 한 줄 ── */
   // 구독을 고른 상태에서는 '구독 + 보험' 조합 안에서 가장 가벼운 안을 보여 줍니다.
-  const subBest = subOn ? [opt.subOnly, opt.subPlus1, opt.subPlus2].filter(Boolean).sort((a, b) => a.net - b.net)[0] : null;
+  // 구독만 고르면 파손·분실 보상이 없는 경우가 많아, 보험이 붙은 조합을 먼저 보여 줍니다.
+  const subBest = subOn ? (opt.subPlus1 || opt.subOnly || opt.subPlus2 || null) : null;
   const best = subBest || opt.picked[0];
   const bestMonthly = Math.round(best.premium / months);
   const bestName = best.list.map(p => shortName(p)).join(" + ");
