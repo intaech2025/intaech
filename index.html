@@ -1049,14 +1049,14 @@ const CARRIER_GRADES = [
     note: "파손(화재·침수·완파)만 보장하는 가장 저렴한 등급입니다. 보험료 2,100원 + 서비스료 3,800원 = 월 5,900원." },
   { carrier: "kt", grade: "폴드8", name: "KT 365 폰케어 폴드8", cls: ["fold"], fee: 11500,
     only: ["galaxy_fold8"],
-    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: Infinity, unknown: true,
-    basis: "폴더블8 전용 상품(최대 72개월) · 최대 가입금액 공개값 미확인",
-    note: "갤럭시 Z 폴드8·폴드8 울트라 전용 상품입니다. 보험료 6,090원 + 서비스료 5,410원 = 월 11,500원. 최대 보험가입금액은 상품표에서 확인하지 못했습니다." },
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: 2500000, restore: 1, capEst: true,
+    basis: "최대 가입금액 250만원 추정치(공식표 미기재) · 출고가와 낮은 금액, 소진 시 1회 복원",
+    note: "갤럭시 Z 폴드8·폴드8 울트라 전용 상품입니다. 보험료 6,090원 + 서비스료 5,410원 = 월 11,500원(최대 72개월). 최대 보험가입금액은 상품표에 없어 추정치 250만원을 넣었습니다 — 같은 폴드 계열 기존 등급(폴드)의 250만원과 서비스 구성(서비스료 5,410원)이 같고 월 보험료는 오히려 낮아(8,590→6,090원) 한도를 낮출 근거가 없습니다. 가입 전 KT 상품표에서 확인이 필요합니다." },
   { carrier: "kt", grade: "플립8", name: "KT 365 폰케어 플립8", cls: ["flip"], fee: 8000,
     only: ["galaxy_flip8"],
-    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: Infinity, unknown: true,
-    basis: "폴더블8 전용 상품(최대 72개월) · 최대 가입금액 공개값 미확인",
-    note: "갤럭시 Z 플립8 전용 상품입니다. 보험료 4,200원 + 서비스료 3,800원 = 월 8,000원. 최대 보험가입금액은 상품표에서 확인하지 못했습니다." },
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: 2000000, restore: 1, capEst: true,
+    basis: "최대 가입금액 200만원 추정치(공식표 미기재) · 출고가와 낮은 금액, 소진 시 1회 복원",
+    note: "갤럭시 Z 플립8 전용 상품입니다. 보험료 4,200원 + 서비스료 3,800원 = 월 8,000원(최대 72개월). 최대 보험가입금액은 상품표에 없어 추정치 200만원을 넣었습니다 — 플립8 출고가(168.3만원)는 기존 표에서 출고가 100만원 이상 구간(VVIP)의 최대 200만원이 적용되는 자리이고, 전용 상품의 서비스료가 폴더블 전용(5,410원)이 아닌 일반 서비스(3,800원)라 폴드 등급이 아닌 VVIP 한도를 준용했습니다. 가입 전 KT 상품표에서 확인이 필요합니다." },
 
   /* --- KT 폰케어 i18 (모집 2026-09-18~12-31, KT 휴대폰보험 보상센터) --- */
   { carrier: "kt", grade: "i18 파손", name: "KT 폰케어 i18 파손", cls: ["ios"], fee: 7000,
@@ -2739,8 +2739,10 @@ function aiClubPlan(m, st) {
     coverDamage: true,          // 파손 보상은 구독에 포함(자기부담 25%)
     coverBattery: false,
     tag: closed ? (SUB_CLUB.statusChecked + " 기준 신규 가입 종료") : "신규 가입 가능",
-    ok: c => subsInCalc(m, c) && c.buy === "unlocked" && c.age !== "over60",
-    why: !m.subsEligible
+    ok: c => subsInCalc(m, c) && c.subs === "ai_club" && c.buy === "unlocked" && c.age !== "over60",
+    why: st.subs !== "ai_club"
+      ? "2단계 'AI 구독클럽'에서 이 조건을 고르면 함께 계산합니다."
+      : !m.subsEligible
       ? "현재 구독클럽 대상 기종이 아닙니다 (대상: " + (SUB_CLUB.targets || []).map(t => t.modelName).join("·") + ")"
       : (closed
         ? "신규 가입은 종료됐지만, 이미 가입한 약정 조건을 같은 기준으로 대조할 수 있습니다. 자급제 구매 이력이 있는 기기만 대상입니다."
@@ -2768,14 +2770,17 @@ function aiClubPlan(m, st) {
    ========================================================= */
 const CARRIER_CLUB = {
   skt: {
-    key: "skt_club", carrier: "skt",
+    key: "skt_club", carrier: "skt", buyMode: "carrier",
     name: "New 갤럭시 AI 구독클럽 with T나는 폰교체",
-    fee: 5000, terms: [24], rateByTerm: { 24: 0.5 },
-    status: "unverified", calc: false,
-    statusLabel: "요금·가입 기간 공식 페이지 확인 못함",
-    period: "",
-    note: "S26 울트라 월 5,000원·24개월 조건으로 안내된 상품이고 폴더블8도 운영합니다. T world 상품 페이지가 이 브라우저에서 열리지 않아 공식 요금표·잔존 보장률을 직접 확인하지 못했습니다. 가입 전 T world에서 확인이 필요해 계산에는 넣지 않았습니다.",
-    url: "https://m.tworld.co.kr/product/callplan?prod_id=MA00000057",
+    fee: 5000, terms: [24], rateByTerm: {},
+    residualMode: "market_bonus", residualBonus: 200000,
+    status: "closed", calc: true,
+    statusLabel: "신규 가입 종료 · 기존 가입자 조건",
+    period: "갤럭시 S26 울트라 2026-03-06~06-30 · 폴더블8 2026-08-04~10-31",
+    note: "T world 상품 페이지(MA00000057 S26 · MA00000058 폴더블8)에서 직접 확인했습니다. 이용요금은 S26 울트라와 폴더블8 모두 월 5,000원(부가세 포함)이고, 24개월까지 청구된 뒤 27개월에 자동 해지됩니다. 잔존가를 출고가 비율로 보장하는 상품이 아닙니다 — 24개월 유지, 가입 25~27개월 차 삼성전자 신규 휴대폰으로 기기변경, 기존 폰을 T 안심보상(민팃 감정) D등급 이상으로 반납, 이 세 조건을 모두 채워야 OK캐쉬백 20만 포인트가 지급됩니다. 반납 기기의 매입가는 민팃 감정가로 별도 지급됩니다. S26 프로그램은 S26 울트라만, 폴더블8 프로그램은 폴드8·폴드8 울트라·플립8만 대상이며 자급제폰도 SKT 개통 61일 이내면 가입됩니다. 두 프로그램 모두 신규 가입 기간이 끝나 지금은 기존 가입자 조건으로만 대조할 수 있습니다.",
+    calcNote: "계산에서는 반납 시 매입가를 같은 중고 잔존율 가정(24개월 40%)으로 두고 OK캐쉬백 20만 포인트를 더했습니다. 출고가 비율 보장이 아니므로 시세가 오르면 유리해지고, 세 조건을 못 채우면 20만 포인트는 받지 못합니다.",
+    url: "https://www.tworld.co.kr/web/product/callplan/MA00000057",
+    urlByModel: { galaxy_fold8: "https://www.tworld.co.kr/web/product/callplan/MA00000058", galaxy_flip8: "https://www.tworld.co.kr/web/product/callplan/MA00000058" },
     cta: "T world 상품 페이지",
     targets: ["galaxy_s26", "galaxy_fold8", "galaxy_flip8"]
   },
@@ -2808,12 +2813,33 @@ const CARRIER_CLUB = {
 };
 function carrierClubFor(m, st) {
   if (!m || m.cat !== "스마트폰") return null;
-  const buy = st && st.buy;
-  if (buy !== "skt" && buy !== "kt" && buy !== "lgu") return null;   // 통신사에서 개통·구매한 경우만
-  const club = CARRIER_CLUB[buy];
+  if (st && st.buy === "overseas") return null;      // 해외직구 단말은 통신사 프로그램 가입 불가
+  let club = null;
+  ["skt", "kt", "lgu"].forEach(k => {
+    const c = CARRIER_CLUB[k];
+    if (!c || club) return;
+    // buyMode "carrier": 그 통신사 회선이면 가입 대상(자급제 구매 + 통신사 개통 포함).
+    // 그 밖: 그 통신사에서 개통·구매한 경우만.
+    const hit = c.buyMode === "carrier" ? (st && st.carrier === c.carrier) : (st && st.buy === c.carrier);
+    if (hit) club = c;
+  });
   if (!club) return null;
   if ((club.targets || []).indexOf(m.id) < 0) return null;
   return club;
+}
+// 구독 상품의 반납 잔존가 표기 — 고정 비율 보장 / 매입가+포인트 구조를 구분합니다.
+function carrierClubRate(club, term) {
+  const r = club && club.rateByTerm ? club.rateByTerm[String(term)] : undefined;
+  return r == null ? null : r;
+}
+function carrierClubResidualText(club, term) {
+  const r = carrierClubRate(club, term);
+  if (r != null) return "출고가의 " + Math.round(r * 100) + "%";
+  if (club && club.residualMode === "market_bonus") return "매입가 + OK캐쉬백 " + manShort(club.residualBonus || 0);
+  return "—";
+}
+function carrierClubUrl(club, m) {
+  return (club && club.urlByModel && club.urlByModel[m && m.id]) || (club && club.url) || "";
 }
 function carrierClubTerm(club, st) {
   const want = Number(st && st.subsTerm);
@@ -2827,30 +2853,35 @@ function carrierClubFee(club, m, term) {
 function carrierClubPlan(m, st, club) {
   const term = carrierClubTerm(club, st);
   const fee = carrierClubFee(club, m, term);
-  const rate = club.rateByTerm[String(term)] || 0.5;
+  const rate = carrierClubRate(club, term);
+  const bonus = club.residualMode === "market_bonus" ? (club.residualBonus || 0) : 0;
+  const ratePart = rate != null ? " " + Math.round(rate * 100) + "% 보상" : " · 반납 시 OK캐쉬백 " + manShort(bonus);
   return P({
-    name: club.name + " (" + term + "개월 " + Math.round(rate * 100) + "% 보상)",
+    name: club.name + " (" + term + "개월" + ratePart + ")",
     isSubs: true,
     subsKind: club.key,
     subsTerm: term,
     residualRate: rate,
+    residualBonus: bonus,
     coverDamage: false,          // 반납 보장 상품 — 파손·분실 보상은 없습니다.
     coverBattery: false,
     // LG U+ 36개월 30%형은 폰안심패스·폰교체패스 가입이 필수라 단독으로는 존재할 수 없습니다.
     requiresInsurance: !!(club.key === "lgu_club" && term === 36),
     tag: club.status === "closed" ? "신규 가입 종료" : (club.status === "unverified" ? "요금 미확인" : ""),
-    ok: c => subsInCalc(m, c) && c.buy === club.carrier,
+    ok: c => club.calc !== false && c.subs === club.key && (club.buyMode === "carrier" ? c.carrier === club.carrier : c.buy === club.carrier),
     why: (st.subs !== club.key)
       ? "2단계 '통신사 AI 구독·보상패스'에서 이 조건을 고르면 함께 계산합니다."
-      : (club.carrier.toUpperCase() + "에서 개통·구매한 기기만 가입할 수 있습니다."),
+      : (club.buyMode === "carrier"
+        ? club.carrier.toUpperCase() + " 회선으로 개통한 기기만 가입할 수 있습니다(자급제 구매 후 개통 포함, 개통 61일 이내)."
+        : (club.carrier.toUpperCase() + "에서 개통·구매한 기기만 가입할 수 있습니다.")),
     price: fee ? "월 " + fee.toLocaleString("ko-KR") + "원" : "월 0원 (보험 결합 조건)",
     ded: "보상 없음 — 반납 잔존가만 보장",
-    hit: term + "개월 보장률 " + Math.round(rate * 100) + "% · 요금 " + (fee ? manShort(fee * term) : "0원"),
+    hit: term + "개월 " + carrierClubResidualText(club, term) + " · 요금 " + (fee ? manShort(fee * term) : "0원"),
     loss: "미포함 (폰케어 보험을 따로 들어야 합니다)",
     limit: { count: 0, cap: Infinity, basis: "파손·분실 보상 없음(반납 잔존가 보장 상품)" },
-    note: club.note,
+    note: club.note + (club.calcNote ? " " + club.calcNote : ""),
     src: "출처: " + (club.url.indexOf("lguplus") >= 0 ? "LG유플러스 보상패스 안내" : club.url.indexOf("ktphonechange") >= 0 ? "KT닷컴 245 폰체인지 상품 설명" : "SKT T world 상품 안내") + " (2026-12-15 확인)",
-    url: club.url,
+    url: carrierClubUrl(club, m),
     cta: club.cta,
     checked: "2026-12-15"
   });
@@ -2882,6 +2913,7 @@ function monthsOf(st) {
   if (st.subs === "ai_club") return Number(st.subsTerm) || 24;
   if (st.subs === "kt_club") return 24;
   if (st.subs === "lgu_club") return Number(st.subsTerm) === 36 ? 36 : 24;
+  if (st.subs === "skt_club") return 24;
   return Number(st.hold) || 24;
 }
 
@@ -2962,7 +2994,7 @@ function restoreMyPlan() {
     if (kind === "ai_club") state.buy = "unlocked";
     else if (kind === "kt_club") state.buy = "kt";
     else if (kind === "lgu_club") state.buy = "lgu";
-    else if (kind === "skt_club") state.buy = "skt";
+    else if (kind === "skt_club") state.carrier = "skt";
   }
 }
 // 3단계 상품 카드: 누르면 그 카드만 선택 상태가 되고, 카드 안 '상품 설명·출처'가 바로 펼쳐집니다.
@@ -2990,7 +3022,7 @@ function toggleMyPlan(k) {
       state.subsTerm = term;
       state.hold = term;
       if (kind === "ai_club") state.buy = "unlocked";
-      else if (club) state.buy = club.carrier;
+      else if (club) { if (club.buyMode === "carrier") state.carrier = club.carrier; else state.buy = club.carrier; }
     }
   }
   syncMyPlan();
@@ -3532,7 +3564,7 @@ function carrierClubHTML(m) {
   }
   const term = carrierClubTerm(club, state);
   const fee = carrierClubFee(club, m, term);
-  const rate = club.rateByTerm[String(term)] || 0.5;
+  const resTxt = carrierClubResidualText(club, term);
   const on = state.subs === club.key;
   const badge = club.status === "closed" ? `<span class="badge warn">${escapeHtml(club.statusLabel)}</span>`
     : club.status === "unverified" ? `<span class="badge warn">${escapeHtml(club.statusLabel)}</span>`
@@ -3546,18 +3578,18 @@ function carrierClubHTML(m) {
       <div class="subs-box">
         <div class="subs-head">${escapeHtml(club.name)} ${badge}</div>
         ${(club.terms || []).length > 1 ? `<div class="pill-row" style="margin-top:8px;">
-          ${club.terms.map(tm => `<button class="pill ${term === tm ? "active" : ""}" onclick="setCarrierClubTerm(${tm})">${tm}개월 ${Math.round((club.rateByTerm[String(tm)] || 0.5) * 100)}%</button>`).join("")}
+          ${club.terms.map(tm => `<button class="pill ${term === tm ? "active" : ""}" onclick="setCarrierClubTerm(${tm})">${tm}개월 ${carrierClubResidualText(club, tm)}</button>`).join("")}
         </div>` : ""}
         <div class="subs-facts">
           <div class="subs-fact">월 이용료<b>${fee ? won(fee) : "0원"}</b></div>
-          <div class="subs-fact">반납 보장<b>출고가의 ${Math.round(rate * 100)}%</b></div>
+          <div class="subs-fact">반납 보장<b>${escapeHtml(resTxt)}</b></div>
           <div class="subs-fact">보장 내용<b>파손·분실 없음</b></div>
           <div class="subs-fact">약정<b>${term}개월</b></div>
         </div>
         <div class="pill-row" style="margin-top:8px;">${pillBtn}</div>
         <div class="tiny" style="margin-top:8px;">${escapeHtml(club.note)}</div>
         ${club.period ? `<div class="subs-note">신규 가입 기간: ${escapeHtml(club.period)}</div>` : ""}
-        <a class="btn" style="margin-top:8px;" href="${club.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(club.cta || "공식 페이지")} ↗</a>
+        <a class="btn" style="margin-top:8px;" href="${carrierClubUrl(club, m)}" target="_blank" rel="noopener noreferrer">${escapeHtml(club.cta || "공식 페이지")} ↗</a>
       </div>
       <div class="tiny">통신사 AI 구독클럽은 반납 잔존가만 보장하고 파손·분실은 보상하지 않아, 폰케어 보험과 <b>함께</b> 들 수 있습니다(같은 사고는 한 곳에서만 보상). 삼성닷컴 자급제 구독클럽과는 중복 가입할 수 없습니다.</div>
     </div>`;
@@ -4300,6 +4332,16 @@ function resaleRateAt(months) {
   }
   return pts[pts.length - 1][1];
 }
+/* 구독·반납 보장 상품의 처분 시점 회수액
+   · 고정 비율 상품(삼성 AI 구독클럽·KT 245 폰체인지·LG U+ 보상패스): 출고가 × 보장률
+   · 비율 보장이 없는 상품(SKT T나는 폰교체): 반납 시 매입가(중고 잔존율 가정) + OK캐쉬백 고정 포인트 */
+function subscriptionResidualWon(subPlan, m, months) {
+  const msrp = msrpOf(m);
+  if (!subPlan) return Math.round(msrp * resaleRateAt(months));
+  if (subPlan.residualRate != null) return Math.round(msrp * subPlan.residualRate);
+  if (subPlan.residualBonus) return Math.round(msrp * resaleRateAt(months)) + subPlan.residualBonus;
+  return Math.round(msrp * aiClubRate(m, months));
+}
 function planCashflow(p, months, st) {
   const arr = new Array(months + 1).fill(0);
   if (!p) return arr;
@@ -4326,9 +4368,7 @@ function buildTimeline(combo, m, st) {
   const premiumTotal = list.reduce((s, p) => s + (costWon(p, months, st) || 0), 0);
   const expected = combo && typeof combo.expected === "number" ? combo.expected : premiumTotal;
   const repairTotal = Math.max(0, Math.round(expected - premiumTotal));
-  const residual = subPlan
-    ? Math.round(msrp * (subPlan.residualRate != null ? subPlan.residualRate : aiClubRate(m, months)))
-    : Math.round(msrp * resaleRateAt(months));
+  const residual = subPlan ? subscriptionResidualWon(subPlan, m, months) : Math.round(msrp * resaleRateAt(months));
   const points = [];
   let premCum = 0;
   for (let i = 0; i <= months; i++) {
@@ -4645,6 +4685,11 @@ function calcDetails(st) {
       <div class="tbl-scroll" style="margin:2px 0 4px;"><table class="cost-table" style="min-width:0;"><thead><tr><th>${escapeHtml(m.name)} 상품</th><th style="text-align:left;">계산에 쓴 보상 한도</th></tr></thead><tbody>${limRows}</tbody></table></div>
       <p><strong>5) 한 번 크게 다칠 때</strong> = 보험료 합계 + 가장 큰 사고 1건의 본인 부담(배터리 제외, 1사고당 한도 반영).</p>
       <p><strong>6) 실제 총부담</strong> = 출고가 + 보험·구독료 누적 − 잔존가 + 예상 수리 자기부담. 잔존가는 처분(반납·중고 판매) 시점에 한 번만 반영하고, 구독 미선택 시 중고 잔존율은 구독 보장률과 같은 궤적(${Math.round(resaleRateAt(12) * 100)}%·${Math.round(resaleRateAt(24) * 100)}%·${Math.round(resaleRateAt(36) * 100)}%)을 가정했습니다.</p>
+      ${(() => {
+        const sp = subsInCalc(m, st) ? subsPlan(m, st) : null;
+        if (!sp || sp.residualRate != null || !sp.residualBonus) return "";
+        return `<p><strong>6-1) 구독 반납 잔존가</strong>: ${escapeHtml(sp.name)}는 출고가 비율 보장이 아니라 반납 시 매입가 + OK캐쉬백 ${fmtMan(sp.residualBonus)} 구조입니다. 매입가는 위 중고 잔존율 가정(${Math.round(resaleRateAt(monthsOf(st)) * 100)}%)을 그대로 썼습니다. OK캐쉬백은 24개월 유지·기기변경 시점·반납 등급 조건을 모두 체울 때만 지급됩니다.</p>`;
+      })()}
       <p>확률·수리비·잔존가는 공개 통계와 공식 요금표를 보수적으로 다듬은 가정값이며, 실제 사고·수리·시세와 다를 수 있습니다. 한도가 ‘표기 없음’인 상품은 공개 자료로 확인하지 못해 횟수·금액 제한이 없는 것으로 놓고 계산했으니, 가입 전 약관에서 확인해 주세요.</p>
     </div>
   </details>`;
@@ -4654,12 +4699,23 @@ const NOTICE_TEXT = "이 서비스는 보험 모집·중개·대리가 아니며
 /* ---------------- 이미 가입한 사람의 '내 현재 조건 vs 대안' ----------------
    이미 든 상품을 현재 조건으로 두고, 조건에 맞는 다른 조합 중 예상 비용이
    가장 낮은 안과 같은 기간·같은 기준으로 비교합니다. 표는 접기 안에. */
+// 기간별 요금 상품의 현재 선택 요금(이미 가입한 상품 비교용)
+function subsClosedLine(p) {
+  if (!p || !p.isSubs) return "";
+  const kind = p.subsKind || "ai_club";
+  if (kind === "ai_club") {
+    return aiClubOpen() ? "" : SUB_CLUB.statusChecked + " 기준 신규 가입이 끝난 프로그램이라, 가입한 약정 기간으로 계산했어요.";
+  }
+  const club = CARRIER_CLUB[kind.replace("_club", "")];
+  if (!club || club.status !== "closed") return "";
+  return "2026-12-15 확인 기준 신규 가입이 끝난 프로그램" + (club.period ? "(" + club.period + ")" : "") + "이라, 가입한 약정 기간으로 계산했어요.";
+}
 function myCompareCard(m, st) {
   const mine = myPlanOf(m, st);
   if (!mine) return "";
   const isSubs = !!mine.isSubs;
   const stMine = isSubs
-    ? Object.assign({}, st, { subs: "ai_club", subsTerm: String(st.myPlanTerm || st.subsTerm || "24") })
+    ? Object.assign({}, st, { subs: mine.subsKind || "ai_club", subsTerm: String(st.myPlanTerm || st.subsTerm || "24") })
     : st;
   const months = monthsOf(stMine);
   const priceKnown = costWon(mine, months, stMine) != null;
@@ -4715,7 +4771,7 @@ function myCompareCard(m, st) {
           </tbody>
         </table>
         ${alt ? `<p class="cmp-note">대안 조합: ${escapeHtml(alt.list.map(p => p.name).join(" + "))}</p>` : ""}
-        ${isSubs && !aiClubOpen() ? `<p class="cmp-note">${escapeHtml(SUB_CLUB.statusChecked)} 기준 신규 가입이 끝난 프로그램이라, 가입한 약정 기간으로 계산했어요.</p>` : ""}
+        ${isSubs && subsClosedLine(mine) ? `<p class="cmp-note">${escapeHtml(subsClosedLine(mine))}</p>` : ""}
         <p class="cmp-note">차액 = 내 조건 − 대안. 마이너스(−)면 대안이 그만큼 낮아요. 보장 범위·약정은 상품마다 달라요.</p>
       </div>
     </details>
@@ -6085,15 +6141,29 @@ function step5Paths(m, st) {
   const clubNow = carrierClubFor(m, st);
   if ((m.subsEligible || clubNow) && msrpOf(m) > 0) {
     const term = clubNow ? carrierClubTerm(clubNow, st) : (Number(st.subsTerm) || 24);
-    const rate = clubNow ? (clubNow.rateByTerm[String(term)] || 0.5) : aiClubRate(m, term);
-    const gross = roundMan(msrpOf(m) * rate);
+    const rate = clubNow ? carrierClubRate(clubNow, term) : aiClubRate(m, term);
+    const bonus = clubNow && clubNow.residualMode === "market_bonus" ? (clubNow.residualBonus || 0) : 0;
+    const clubSub = subsInCalc(m, st) ? "" : " · 기존 가입자 기준";
     const rq = ds === "screen" ? repairQuote(m, st, ds) : null;
-    const net = rq ? Math.max(0, gross - rq.pay) : gross;
-    list.push({
-      key: "return", label: (clubNow ? "통신사 구독 반납" : "구독클럽 반납") + (rq ? " (수리 후)" : ""), sub: term + "개월형 · 기준가의 " + Math.round(rate * 100) + "%" + (subsInCalc(m, st) ? "" : " · 기존 가입자 기준"),
-      gross: gross, cost: rq ? rq.pay : 0, net: net, valid: !rq || gross > rq.pay,
-      note: "반납액은 시세가 아니라 삼성닷컴 기준가(출고가) × 고정 비율입니다. 외관·전원·계정 3조건을 통과해야 하고 약정 종료월 포함 2개월 안에 민팃 ATM에서 반납해야 합니다. 강화유리·프레임 파손은 거절되어 수리 자기부담을 뺐습니다. 남은 이용료가 있으면 정산됩니다."
-    });
+    if (bonus) {
+      // SKT T나는 폰교체: 출고가 비율 보장이 아니라 T 안심보상(민팃 감정) 매입가 + OK캐쉬백 20만 포인트
+      const buyIn = inst > 0 ? inst : roundMan(asIs * MKT_INSTANT_FACTOR);
+      const gross = buyIn + bonus;
+      list.push({
+        key: "return", label: "통신사 구독 반납 (T 안심보상)" + (rq ? " (수리 후)" : ""),
+        sub: term + "개월형 · 민팃 감정 매입가 + OK캐쉬백 " + manShort(bonus) + clubSub,
+        gross: gross, cost: rq ? rq.pay : 0, net: rq ? Math.max(0, gross - rq.pay) : gross, valid: !rq || gross > rq.pay,
+        note: "반납액은 출고가 비율이 아니라 민팃 감정 매입가 + OK캐쉬백 20만 포인트입니다. 매입가는 위 민팃 매입가와 같은 값을 썼습니다. OK캐쉬백은 24개월 유지·가입 25~27개월 차 삼성 신규폰 기기변경·D등급 이상 반납을 모두 채워야 지급되고, 다른 폰을 반납하면 받지 못합니다. 납부한 이용요금은 환불되지 않습니다."
+      });
+    } else {
+      const gross = roundMan(msrpOf(m) * rate);
+      const net = rq ? Math.max(0, gross - rq.pay) : gross;
+      list.push({
+        key: "return", label: (clubNow ? "통신사 구독 반납" : "구독클럽 반납") + (rq ? " (수리 후)" : ""), sub: term + "개월형 · 기준가의 " + Math.round(rate * 100) + "%" + clubSub,
+        gross: gross, cost: rq ? rq.pay : 0, net: net, valid: !rq || gross > rq.pay,
+        note: "반납액은 시세가 아니라 삼성닷컴 기준가(출고가) × 고정 비율입니다. 외관·전원·계정 3조건을 통과해야 하고 약정 종료월 포함 2개월 안에 민팃 ATM에서 반납해야 합니다. 강화유리·프레임 파손은 거절되어 수리 자기부담을 뺐습니다. 남은 이용료가 있으면 정산됩니다."
+      });
+    }
   }
   const best = list.filter(p => p.valid && p.net > 0).sort((a, b) => b.net - a.net)[0] || null;
   return { paths: list, best: best, months: months, market: mk, deviceState: ds };
@@ -6111,8 +6181,13 @@ function disposeWhy(m, st, out) {
   let reason = "";
   if (best.key === "return") {
     const term = Number(st.subsTerm) || 24;
-    const rrate = carrierClubFor(m, st) ? (carrierClubFor(m, st).rateByTerm[String(term)] || 0.5) : aiClubRate(m, term);
-    reason = "반납액은 중고 시세가 아니라 출고가 × 고정 비율(기준가의 " + Math.round(rrate * 100) + "%)로 정해집니다. 지금 참고 시세 " + won(mk.normal) + "보다 " + won(Math.abs(best.gross - mk.normal)) + (best.gross >= mk.normal ? " 높습니다" : " 낮습니다") + ". 폴더블처럼 시간이 지나면 가격이 빠른 기기는 반납 보장이 유리한 경우가 많습니다.";
+    const clubNow = carrierClubFor(m, st);
+    const rrate = clubNow ? carrierClubRate(clubNow, term) : aiClubRate(m, term);
+    if (clubNow && clubNow.residualMode === "market_bonus") {
+      reason = "SKT T나는 폰교체는 출고가 비율 보장이 아니라 민팃 감정 매입가 + OK캐쉬백 " + manShort(clubNow.residualBonus || 0) + " 구조입니다. 지금 참고 시세 " + won(mk.normal) + "와 비교하면 OK캐쉬백만큼 유리하고, 매입가는 시세를 따라갑니다. 다만 24개월 유지·25~27개월 차 기기변경·D등급 이상 반납을 못 채우면 포인트는 나오지 않습니다.";
+    } else {
+      reason = "반납액은 중고 시세가 아니라 출고가 × 고정 비율(기준가의 " + (rrate == null ? 50 : Math.round(rrate * 100)) + "%)로 정해집니다. 지금 참고 시세 " + won(mk.normal) + "보다 " + won(Math.abs(best.gross - mk.normal)) + (best.gross >= mk.normal ? " 높습니다" : " 낮습니다") + ". 폴더블처럼 시간이 지나면 가격이 빠른 기기는 반납 보장이 유리한 경우가 많습니다.";
+    }
   } else if (best.key === "repair") {
     const rq = repairQuote(m, st, out.deviceState);
     reason = "파손 시세(" + won(mk.damaged) + ")와 정상 시세(" + won(mk.normal) + ")의 차이 " + won(mk.normal - mk.damaged) + "이 수리 자기부담 " + won(rq.pay) + "보다 커서, 고쳐서 파는 편이 " + won(best.net - mk.damaged) + " 더 남습니다.";
