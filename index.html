@@ -4688,7 +4688,7 @@ function calcDetails(st) {
       ${(() => {
         const sp = subsInCalc(m, st) ? subsPlan(m, st) : null;
         if (!sp || sp.residualRate != null || !sp.residualBonus) return "";
-        return `<p><strong>6-1) 구독 반납 잔존가</strong>: ${escapeHtml(sp.name)}는 출고가 비율 보장이 아니라 반납 시 매입가 + OK캐쉬백 ${fmtMan(sp.residualBonus)} 구조입니다. 매입가는 위 중고 잔존율 가정(${Math.round(resaleRateAt(monthsOf(st)) * 100)}%)을 그대로 썼습니다. OK캐쉬백은 24개월 유지·기기변경 시점·반납 등급 조건을 모두 체울 때만 지급됩니다.</p>`;
+        return `<p><strong>6-1) 구독 반납 잔존가</strong>: ${escapeHtml(sp.name)}는 출고가 비율 보장이 아니라 반납 시 매입가 + OK캐쉬백 ${fmtMan(sp.residualBonus)} 구조입니다. 매입가는 위 중고 잔존율 가정(${Math.round(resaleRateAt(monthsOf(st)) * 100)}%)을 그대로 썼습니다. OK캐쉬백은 24개월 유지·기기변경 시점·반납 등급 조건을 모두 채워야 지급됩니다.</p>`;
       })()}
       <p>확률·수리비·잔존가는 공개 통계와 공식 요금표를 보수적으로 다듬은 가정값이며, 실제 사고·수리·시세와 다를 수 있습니다. 한도가 ‘표기 없음’인 상품은 공개 자료로 확인하지 못해 횟수·금액 제한이 없는 것으로 놓고 계산했으니, 가입 전 약관에서 확인해 주세요.</p>
     </div>
