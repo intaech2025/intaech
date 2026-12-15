@@ -3125,7 +3125,7 @@ function stepSummary(n) {
     const opt = optimize(m, state);
     const best = opt.picked[0];
     return best
-      ? "가장 가벼운 안: " + comboLabel(best)
+      ? "가장 저렴한 안: " + comboLabel(best)
       : "계산 가능한 조합 없음";
   }
   if (n === 5) {
@@ -4739,8 +4739,8 @@ function myCompareCard(m, st) {
   const dNet = alt && priceKnown ? Math.round(mineCombo.net - alt.net) : null;
   const head = !priceKnown ? "요금이 공개되지 않아 계산할 수 없어요"
     : !alt ? "비교할 대안이 없어요"
-    : dNet > 0 ? `대안이 ${won(Math.abs(dNet))} 더 가벼워요`
-    : dNet < 0 ? `지금 조건이 ${won(-dNet)} 더 가벼워요`
+    : dNet > 0 ? `대안이 ${won(Math.abs(dNet))} 더 저렴해요`
+    : dNet < 0 ? `지금 조건이 ${won(-dNet)} 더 저렴해요`
     : "두 안이 사실상 같아요";
 
   const cell = v => (priceKnown ? won(v) : "요금 미공개");
@@ -4949,7 +4949,7 @@ function axisCardHTML(m, st, row, ctx) {
   const p = b.list[0];
   const months = ctx.months;
   const isBest = ctx.liveN > 1 && b.net === ctx.minNet;
-  const flag = sel ? `<span class="sel-flag">선택 ✓</span>` : (isBest ? `<span class="badge ok">가장 가벼움</span>` : "");
+  const flag = sel ? `<span class="sel-flag">선택 ✓</span>` : (isBest ? `<span class="badge ok">최저가</span>` : "");
   return `<article class="axis3-card pickable${sel ? " is-sel" : ""}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="${escapeHtml(def.label)} 카드 선택" onclick="setPick('axisSel','${def.key}')" onkeydown="pickKeys(event)">
       <div class="axis3-top">
         <span class="axis3-name">${def.label}<small>${escapeHtml(axisShort(p))}</small></span>
@@ -4960,7 +4960,7 @@ function axisCardHTML(m, st, row, ctx) {
       <div class="axis3-reco">${escapeHtml(axisRecoText(def.key, b))}</div>
     </article>`;
 }
-// 지금 선택된 축 — 직접 고른 축이 아직 유효하면 그대로, 아니면 가장 가벼운(추천) 축을 기본으로 켭니다.
+// 지금 선택된 축 — 직접 고른 축이 아직 유효하면 그대로, 아니면 가장 저렴한 축을 기본으로 켭니다.
 function axisPickKey(rows) {
   const live = rows.filter(r => r.best);
   if (!live.length) return "";
@@ -5041,7 +5041,7 @@ function caseCardHTML(opt) {
   return `<details class="more">
     <summary>가능한 조합 ${total}가지를 모두 계산했어요</summary>
     <div class="calc-body">
-      <p>조건에 맞는 상품 중 계산 후보 ${n}개로 만들 수 있는 조합 ${total}가지를 전부 계산하고(같은 통신사 등급끼리는 한 조합에 넣지 않음), 조합 크기별로 가장 가벼운 안 하나씩만 위에 올렸습니다.</p>
+      <p>조건에 맞는 상품 중 계산 후보 ${n}개로 만들 수 있는 조합 ${total}가지를 전부 계산하고(같은 통신사 등급끼리는 한 조합에 넣지 않음), 조합 크기별로 가장 저렴한 안 하나씩만 위에 올렸습니다.</p>
       <div class="case-grid">
         <div class="case-cell"><b>${c1}건</b><span>1개만</span></div>
         <div class="case-cell"><b>${c2}건</b><span>2개 같이</span></div>
@@ -5126,7 +5126,7 @@ function duoCardHTML(m, st, opt) {
   const months = monthsOf(st);
   const pair = subOn ? bestIns(2) : comboPickSize(opt, 2);
   const three = subOn ? bestIns(3) : comboPickSize(opt, 3);
-  const dNet = pair ? one.net - pair.net : 0;          // +면 두 개가 더 가벼움
+  const dNet = pair ? one.net - pair.net : 0;          // +면 두 개가 더 저렴함
   let crossN = null;
   if (pair) {
     for (let n = 1; n <= 10; n++) {
@@ -5138,7 +5138,7 @@ function duoCardHTML(m, st, opt) {
   const nuance = !pair ? "" : (crossN
     ? `파손이 ${crossN}번 넘게 나면 두 개가 유리해요`
     : "사고가 잦아도 두 개가 유리해지진 않아요");
-  // 선택값: 직접 고른 구성이 아직 계산 가능하면 그대로, 아니면 더 가벼운(추천) 구성.
+  // 선택값: 직접 고른 구성이 아직 계산 가능하면 그대로, 아니면 더 저렴한 구성.
   const defSel = pair && dNet > 0 ? "two" : "one";
   const sel = (state.duoSel === "two" && pair) ? "two" : (state.duoSel === "one" ? "one" : defSel);
   const cell = (c, label, key) => {
@@ -5360,8 +5360,8 @@ function renderStep4() {
   if (!subCombo && subsInCalc(m, state)) subCombo = subsHypo(m, state);
   const insCombo = opt.bestNoSub;
 
-  /* ── 한 줄 결론: 가장 가벼운 안 + 월 얼마 + 총 얼마 + 이유 한 줄 ── */
-  // 구독을 고른 상태에서는 '구독 + 보험' 조합 안에서 가장 가벼운 안을 보여 줍니다.
+  /* ── 한 줄 결론: 가장 저렴한 안 + 월 얼마 + 총 얼마 + 이유 한 줄 ── */
+  // 구독을 고른 상태에서는 '구독 + 보험' 조합 안에서 가장 저렴한 안을 보여 줍니다.
   // 구독만 고르면 파손·분실 보상이 없는 경우가 많아, 보험이 붙은 조합을 먼저 보여 줍니다.
   const subBest = subOn ? (opt.subPlus1 || opt.subOnly || opt.subPlus2 || null) : null;
   const best = subBest || opt.picked[0];
@@ -5373,7 +5373,7 @@ function renderStep4() {
     : firstWin ? `파손 ${firstWin}번 넘으면 보험이 이득이에요`
     : "사고가 아주 드물면 보험료가 아까울 수 있어요";
   const hero = `<section class="hero">
-      <div class="hero-k">${subBest ? "구독 + 가장 가벼운 보험 조합" : "이 조건에서 가장 가벼운 보험"}</div>
+      <div class="hero-k">${subBest ? "구독 + 최저가 보험 조합" : "이 조건에서 가장 저렴한 보험"}</div>
       <div class="hero-name">${escapeHtml(bestName)}</div>
       <div class="hero-big">월 ${won(bestMonthly)}</div>
       <div class="hero-total">${months}개월 실제 총부담 <b>${won(best.net)}</b><em>기기값 + 보험 + 수리 − 중고가</em></div>
