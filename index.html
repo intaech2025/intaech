@@ -738,6 +738,25 @@
   .duo-line b { color: var(--accent-ink); }
   .duo-nuance { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
   .duo-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .grade-list { margin-top: 10px; border-top: 1px solid var(--line); }
+  .grade-row { padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .grade-row.off { opacity: .62; }
+  .grade-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .grade-top b { font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .grade-top span { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+  .grade-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; word-break: keep-all; }
+  .grade-why { font-size: 10.5px; color: var(--bad); margin-top: 2px; line-height: 1.45; word-break: keep-all; }
+  .grade-mine { margin-top: 5px; }
+  .grade-row.is-sel { background: var(--accent-tint); border-radius: 10px; padding: 9px 8px; }
+  .duo-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .duo-3 .duo-cell b { font-size: 19px; }
+  @media (max-width: 560px) {
+    .duo-3 { grid-template-columns: 1fr; gap: 8px; }
+    .duo-3 .duo-cell { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; }
+    .duo-3 .duo-cell-h { grid-column: 1; }
+    .duo-3 .duo-cell b { grid-column: 2; grid-row: 1; margin: 0; text-align: right; font-size: 20px; }
+    .duo-3 .duo-cell em { grid-column: 1 / -1; margin-top: 2px; }
+  }
   .duo-cell { background: var(--surface-2); border-radius: 16px; padding: 14px 12px; }
   .duo-cell.win { background: var(--accent-tint); box-shadow: inset 0 0 0 1.5px var(--accent); }
   .duo-cell > span { font-size: 11.5px; font-weight: 800; color: var(--muted); }
@@ -933,6 +952,271 @@ const URLS = {
   lenovoPremium: "https://www.lenovo.com/kr/ko/services/support-services/premium-care/",
   surface: "https://www.microsoft.com/ko-kr/surface/business/warranty-protection-plans-and-support"
 };
+
+/* =========================================================
+   통신사 단말보험 등급표 — 2026-12-15 각 사 공식 페이지에서 직접 확인
+   · SKT : T world 부가서비스 T 올케어+6 상품 목록(요금·가입 대상)
+   · KT  : KT닷컴 KT 365 폰케어 상품표(ItemCode 1604) · KT 휴대폰보험 보상센터 폰케어 i18
+   · LG U+: LG유플러스 폰안심패스 상세 정보(Z020250801) 등급표
+   한 회선에는 같은 통신사 등급 하나만 가입됩니다(등급 간 배타).
+   그래서 등급마다 excl="carrier:통신사" 를 달아 조합 계산에서 두 등급이
+   한 조합에 들어가지 않게 합니다. 확인하지 못한 값은 note 에 '미확인'으로 적었습니다.
+   ========================================================= */
+const CARRIER_META = {
+  skt: {
+    label: "SKT", age: "61일",
+    src: "출처: SKT T world 부가서비스 T 올케어+6 상품 목록·요금 (2026-12-15 확인)",
+    url: "https://m.tworld.co.kr/product/mobileplan-add/list?tag=TAG0000075",
+    cta: "T world T 올케어+6 확인"
+  },
+  kt: {
+    label: "KT", age: "60일",
+    src: "출처: KT닷컴 KT 365 폰케어 상품표(ItemCode 1604) · KT 휴대폰보험 보상센터 폰케어 i18 (2026-12-15 확인)",
+    url: "https://product.kt.com/wDic/productDetail.do?ItemCode=1604",
+    cta: "KT 365 폰케어 확인"
+  },
+  lgu: {
+    label: "LG U+", age: "60일",
+    src: "출처: LG유플러스 폰안심패스 상세 정보(Z020250801) 등급표 (2026-12-15 확인)",
+    url: "https://www.lguplus.com/mobile/plan/addon/addon-phonecare/Z020250801",
+    cta: "LG U+ 폰안심패스 확인"
+  }
+};
+// cls: ios(아이폰) · bar(폴드·플립 제외 안드로이드) · fold · flip
+const CARRIER_GRADES = [
+  /* --- SKT T 올케어+6 (T world 목록 요금, 2026-12-15) --- */
+  { carrier: "skt", grade: "파손", name: "SKT T 올케어+6 파손", cls: ["bar"], fee: 6500,
+    ded: "손해액의 25% (최소 3만원)", loss: false, count: 5, cap: Infinity,
+    basis: "파손 보상 최대 5회(회당 보험가액 한도) · 완전파손 80만원·자기부담 15만원",
+    note: "폴드·플립을 뺀 안드로이드 파손 전용 상품입니다. 분실·도난은 보장하지 않습니다. 완전파손 보상을 받으면 남은 횟수와 무관하게 그 자리에서 해지됩니다." },
+  { carrier: "skt", grade: "파손F", name: "SKT T 올케어+6 파손F", cls: ["fold", "flip"], fee: 9100,
+    ded: "손해액의 35% (최소 3만원)", loss: false, count: 5, cap: Infinity,
+    basis: "파손 보상 최대 5회(회당 보험가액 한도) · 완전파손 120만원·자기부담 35만원",
+    note: "갤럭시 Z 폴드·플립 전용 파손 상품입니다. 폴더블은 자기부담률이 35%로 다른 등급보다 높고, 완전파손 보상을 받으면 남은 횟수와 무관하게 해지됩니다." },
+  { carrier: "skt", grade: "일반", name: "SKT T 올케어+6 일반", cls: ["bar"], fee: 7100,
+    ded: "손해액의 25% (최소 3만원)", loss: true, count: 5, cap: Infinity,
+    basis: "파손·분실 각 최대 5회(회당 보험가액 한도) · 분실은 365일당 1회",
+    note: "출고가 100만원 이하(폴드·플립 제외) 안드로이드용 분실+파손 상품입니다. 분실은 365일당 1회·최대 5회, 리뉴폰 보상은 자기부담 15%입니다.", maxMsrp: 1000000 },
+  { carrier: "skt", grade: "고급", name: "SKT T 올케어+6 고급", cls: ["bar"], fee: 9000,
+    ded: "손해액의 25% (최소 3만원)", loss: true, count: 5, cap: Infinity,
+    basis: "파손·분실 각 최대 5회(회당 보험가액 한도) · 분실은 365일당 1회",
+    note: "출고가 100만원 초과(폴드·플립 제외) 안드로이드용 분실+파손 상품입니다. 분실은 365일당 1회·최대 5회, 리뉴폰 보상은 자기부담 15%입니다.", minMsrp: 1000001 },
+  { carrier: "skt", grade: "폴드", name: "SKT T 올케어+6 폴드", cls: ["fold"], fee: 12400,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
+    basis: "파손·분실 각 최대 5회(회당 보험가액 한도) · 분실은 365일당 1회",
+    note: "갤럭시 Z 폴드 전용 분실+파손 상품입니다. 보험료 8,550원 + 플러스 서비스 3,850원 = 월 12,400원. 리뉴폰 보상은 자기부담 20%입니다." },
+  { carrier: "skt", grade: "플립", name: "SKT T 올케어+6 플립", cls: ["flip"], fee: 9800,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
+    basis: "파손·분실 각 최대 5회(회당 보험가액 한도) · 분실은 365일당 1회",
+    note: "갤럭시 Z 플립 전용 분실+파손 상품입니다. 보험료 5,950원 + 플러스 서비스 3,850원 = 월 9,800원. 리뉴폰 보상은 자기부담 20%입니다." },
+  { carrier: "skt", grade: "스위치 폴드", name: "SKT T 올케어+6 스위치 폴드", cls: ["fold"], fee: 14000,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
+    basis: "파손·분실 각 최대 5회 + 스위치(기기 교체) 서비스",
+    note: "폴드 전용에 스위치(교체) 서비스가 붙은 상품입니다. T world 목록 기준 월 14,000원." },
+  { carrier: "skt", grade: "i파손", name: "SKT T 올케어+6 i파손", cls: ["ios"], fee: 6900,
+    ded: "손해액의 30% (최소 3만원)", loss: false, count: 5, cap: Infinity,
+    basis: "파손 보상 최대 5회(회당 보험가액 한도) · 완전파손 80만원·자기부담 15만원",
+    note: "출고가와 관계없이 아이폰 전체가 가입할 수 있는 파손 전용 상품입니다(아이폰 Duo 제외). 완전파손 80만원·자기부담 15만원, 리뉴폰 보상은 자기부담 20%입니다." },
+  { carrier: "skt", grade: "i일반", name: "SKT T 올케어+6 i일반", cls: ["ios"], fee: 8000,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
+    basis: "파손·분실 각 최대 5회 · 분실은 365일당 1회",
+    note: "출고가 150만원 이하 아이폰용 분실+파손 상품입니다(아이폰 Duo 제외). 완전파손 80만원·자기부담 15만원, 리뉴폰 보상은 자기부담 20%입니다.", maxMsrp: 1500000 },
+  { carrier: "skt", grade: "i고급", name: "SKT T 올케어+6 i고급", cls: ["ios"], fee: 9800,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: 5, cap: Infinity,
+    basis: "파손·분실 각 최대 5회 · 분실은 365일당 1회",
+    note: "출고가 150만원 초과 아이폰용 분실+파손 상품입니다(아이폰 Duo 제외). 완전파손 200만원·자기부담 60만원, 리뉴폰 보상은 자기부담 20%입니다.", minMsrp: 1500001 },
+
+  /* --- KT 365 폰케어 (KT닷컴 상품표 ItemCode 1604, 2026-12-15) --- */
+  { carrier: "kt", grade: "폴드", name: "KT 365 폰케어 폴드", cls: ["fold"], fee: 14000,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: 2500000, restore: 1,
+    basis: "가입금액 250만원(출고가와 낮은 금액), 소진 시 1회 복원 · 한도 내 횟수 제한 없음",
+    note: "갤럭시 폴드 전용 등급입니다. 보험료 8,590원 + 서비스료 5,410원 = 월 14,000원." },
+  { carrier: "kt", grade: "VVIP", name: "KT 365 폰케어 VVIP", cls: ["bar", "ios"], fee: 10500,
+    ded: "손해액의 25% (아이폰 30%, 최소 3만원)", loss: true, count: Infinity, cap: 2000000, restore: 1,
+    basis: "가입금액 200만원(리퍼 보상 시 70만원), 소진 시 1회 복원",
+    note: "출고가 100만원 이상이면 가입할 수 있는 등급입니다. 보험료 6,700원 + 서비스료 3,800원 = 월 10,500원.", minMsrp: 1000000 },
+  { carrier: "kt", grade: "고급", name: "KT 365 폰케어 고급", cls: ["bar", "ios"], fee: 7500,
+    ded: "손해액의 25% (아이폰 30%, 최소 3만원)", loss: true, count: Infinity, cap: 1300000, restore: 1,
+    basis: "가입금액 130만원(리퍼 보상 시 35만원), 소진 시 1회 복원",
+    note: "출고가 60만원 이상이면 가입할 수 있는 등급입니다(상한 없음). 보험료 3,700원 + 서비스료 3,800원 = 월 7,500원.", minMsrp: 600000 },
+  { carrier: "kt", grade: "일반", name: "KT 365 폰케어 일반", cls: ["bar", "ios"], fee: 6500,
+    ded: "손해액의 25% (아이폰 30%, 최소 3만원)", loss: true, count: Infinity, cap: 700000, restore: 1,
+    basis: "가입금액 70만원(리퍼 보상 시 35만원), 소진 시 1회 복원",
+    note: "출고가 제한 없이 가입할 수 있는 분실+파손 등급입니다. 보험료 2,700원 + 서비스료 3,800원 = 월 6,500원." },
+  { carrier: "kt", grade: "파손", name: "KT 365 폰케어 파손", cls: ["bar", "ios"], fee: 5900,
+    ded: "손해액의 25% (아이폰 30%, 최소 3만원)", loss: false, count: Infinity, cap: 800000, restore: 1,
+    basis: "가입금액 80만원(리퍼 보상 시 65만원), 소진 시 1회 복원",
+    note: "파손(화재·침수·완파)만 보장하는 가장 저렴한 등급입니다. 보험료 2,100원 + 서비스료 3,800원 = 월 5,900원." },
+  { carrier: "kt", grade: "폴드8", name: "KT 365 폰케어 폴드8", cls: ["fold"], fee: 11500,
+    only: ["galaxy_fold8"],
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: Infinity, unknown: true,
+    basis: "폴더블8 전용 상품(최대 72개월) · 최대 가입금액 공개값 미확인",
+    note: "갤럭시 Z 폴드8·폴드8 울트라 전용 상품입니다. 보험료 6,090원 + 서비스료 5,410원 = 월 11,500원. 최대 보험가입금액은 상품표에서 확인하지 못했습니다." },
+  { carrier: "kt", grade: "플립8", name: "KT 365 폰케어 플립8", cls: ["flip"], fee: 8000,
+    only: ["galaxy_flip8"],
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: Infinity, unknown: true,
+    basis: "폴더블8 전용 상품(최대 72개월) · 최대 가입금액 공개값 미확인",
+    note: "갤럭시 Z 플립8 전용 상품입니다. 보험료 4,200원 + 서비스료 3,800원 = 월 8,000원. 최대 보험가입금액은 상품표에서 확인하지 못했습니다." },
+
+  /* --- KT 폰케어 i18 (모집 2026-09-18~12-31, KT 휴대폰보험 보상센터) --- */
+  { carrier: "kt", grade: "i18 파손", name: "KT 폰케어 i18 파손", cls: ["ios"], fee: 7000,
+    only: ["iphone_18pm", "iphone_18p", "iphone_duo"],
+    ded: "전면·후면 4만 / 기타(내부액정·리퍼) 12만", loss: false, count: Infinity, cap: 1000000, restore: 1,
+    basis: "가입금액 100만원(출고가와 낮은 금액), 소진 시 1회 복원 · 한도 내 횟수 제한 없음",
+    note: "아이폰18 Pro·Pro Max·Duo 파손형입니다. 보험료 3,200원 + 서비스료 3,800원 = 월 7,000원. 모집 기간 2026-09-18~12-31." },
+  { carrier: "kt", grade: "i18 플러스", name: "KT 폰케어 i18 플러스", cls: ["ios"], fee: 11000,
+    only: ["iphone_18pm", "iphone_18p"],
+    ded: "분실·도난 40만 / 전면·후면 4만 / 기타 12만", loss: true, count: Infinity, cap: 2300000, restore: 1,
+    basis: "가입금액 230만원(출고가와 낮은 금액), 소진 시 1회 복원 · 전손 최대 2회",
+    note: "아이폰18 Pro·Pro Max 분실+파손형입니다. 보험료 7,200원 + 서비스료 3,800원 = 월 11,000원. 아이폰 Duo는 플러스형 가입 대상이 아닙니다." },
+
+  /* --- LG U+ 폰안심패스 (Z020250801 상세 정보, 2026-12-15) --- */
+  { carrier: "lgu", grade: "폴더블", name: "LG U+ 폰안심패스 폴더블", cls: ["fold", "flip"], fee: 10500,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: 3000000,
+    basis: "보험가입금액 300만원(출고가와 낮은 금액) · 파손 1건당 한도 없음",
+    note: "폴드·플립용 분실+파손 등급입니다. 보험료 7,500원 + 폰안심패스 서비스 3,000원 = 월 10,500원. 가입 기간 36개월." },
+  { carrier: "lgu", grade: "폴더블 파손", name: "LG U+ 폰안심패스 폴더블 파손", cls: ["fold", "flip"], fee: 9500,
+    ded: "손해액의 30% (최소 3만원)", loss: false, count: Infinity, cap: 1000000,
+    basis: "보험가입금액 100만원 · 파손 1건당 한도 없음",
+    note: "폴드·플립용 파손 전용 등급입니다. 보험료 6,500원 + 서비스 3,000원 = 월 9,500원." },
+  { carrier: "lgu", grade: "고급", name: "LG U+ 폰안심패스 고급", cls: ["bar"], fee: 8700,
+    ded: "손해액의 25% (최소 3만원)", loss: true, count: Infinity, cap: 3000000,
+    basis: "보험가입금액 300만원(출고가와 낮은 금액)",
+    note: "출고가 100만원 초과 안드로이드용 분실+파손 등급입니다.", minMsrp: 1000001 },
+  { carrier: "lgu", grade: "일반", name: "LG U+ 폰안심패스 일반", cls: ["bar"], fee: 6600,
+    ded: "손해액의 25% (최소 3만원)", loss: true, count: Infinity, cap: 1000000,
+    basis: "보험가입금액 100만원",
+    note: "출고가 50만원 초과~100만원 이하 안드로이드용 분실+파손 등급입니다.", minMsrp: 500001, maxMsrp: 1000000 },
+  { carrier: "lgu", grade: "라이트", name: "LG U+ 폰안심패스 라이트", cls: ["bar"], fee: 5100,
+    ded: "손해액의 20% (최소 3만원)", loss: true, count: Infinity, cap: 500000,
+    basis: "보험가입금액 50만원",
+    note: "출고가 50만원 이하 안드로이드용 분실+파손 등급입니다.", maxMsrp: 500000 },
+  { carrier: "lgu", grade: "파손 고급", name: "LG U+ 폰안심패스 파손 고급", cls: ["bar"], fee: 6200,
+    ded: "손해액의 25% (최소 3만원)", loss: false, count: Infinity, cap: 800000,
+    basis: "보험가입금액 80만원",
+    note: "출고가 100만원 초과 안드로이드용 파손 전용 등급입니다.", minMsrp: 1000001 },
+  { carrier: "lgu", grade: "파손 일반", name: "LG U+ 폰안심패스 파손 일반", cls: ["bar"], fee: 4900,
+    ded: "손해액의 25% (최소 3만원)", loss: false, count: Infinity, cap: 400000,
+    basis: "보험가입금액 40만원",
+    note: "출고가 100만원 이하 안드로이드용 파손 전용 등급입니다. LG U+에서 가장 저렴한 파손 상품입니다.", maxMsrp: 1000000 },
+  { carrier: "lgu", grade: "I고급", name: "LG U+ 폰안심패스 I고급", cls: ["ios"], fee: 10000,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: 3000000, capPer: 750000,
+    basis: "보험가입금액 300만원 · 파손 1건당 보상한도 75만원",
+    note: "출고가 150만원 초과 아이폰용 분실+파손 등급입니다. 자기부담금은 수리비와 파손 1건당 한도(75만원) 중 낮은 금액 기준으로 계산합니다.", minMsrp: 1500001 },
+  { carrier: "lgu", grade: "I일반", name: "LG U+ 폰안심패스 I일반", cls: ["ios"], fee: 8000,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: 1500000, capPer: 550000,
+    basis: "보험가입금액 150만원 · 파손 1건당 보상한도 55만원",
+    note: "출고가 100만원 초과~150만원 이하 아이폰용 분실+파손 등급입니다.", minMsrp: 1000001, maxMsrp: 1500000 },
+  { carrier: "lgu", grade: "I라이트", name: "LG U+ 폰안심패스 I라이트", cls: ["ios"], fee: 5700,
+    ded: "손해액의 30% (최소 3만원)", loss: true, count: Infinity, cap: 1000000, capPer: 450000,
+    basis: "보험가입금액 100만원 · 파손 1건당 보상한도 45만원",
+    note: "출고가 100만원 이하 아이폰용 분실+파손 등급입니다.", maxMsrp: 1000000 },
+  { carrier: "lgu", grade: "I파손 고급", name: "LG U+ 폰안심패스 I파손 고급", cls: ["ios"], fee: 5000,
+    ded: "손해액의 30% (최소 3만원)", loss: false, count: Infinity, cap: 700000, capPer: 700000,
+    basis: "보험가입금액 70만원 · 파손 1건당 보상한도 70만원",
+    note: "출고가 100만원 초과 아이폰용 파손 전용 등급입니다.", minMsrp: 1000001 },
+  { carrier: "lgu", grade: "I파손 일반", name: "LG U+ 폰안심패스 I파손 일반", cls: ["ios"], fee: 4800,
+    ded: "손해액의 30% (최소 3만원)", loss: false, count: Infinity, cap: 400000, capPer: 400000,
+    basis: "보험가입금액 40만원 · 파손 1건당 보상한도 40만원",
+    note: "출고가 100만원 이하 아이폰용 파손 전용 등급입니다. LG U+에서 가장 저렴한 아이폰 파손 상품입니다.", maxMsrp: 1000000 }
+];
+
+function deviceClass(m) {
+  if (!m || m.cat !== "스마트폰") return "other";
+  if (m.brand === "애플") return "ios";
+  const n = String(m.name || "");
+  if (/폴드/.test(n)) return "fold";
+  if (/플립/.test(n)) return "flip";
+  if (m.brand === "삼성") return "bar";
+  return "other";
+}
+function manShort(w) {
+  if (!w) return "";
+  return Math.round(Number(w) / 10000).toLocaleString("ko-KR") + "만원";
+}
+function carrierTierText(g) {
+  const over = w => String(w).slice(-2) === "01";   // 1000001 = 100만원 초과
+  const floor = w => over(w) ? manShort(w - 1) + " 초과" : manShort(w) + " 이상";
+  if (g.minMsrp && g.maxMsrp) return "출고가 " + floor(g.minMsrp) + "~" + manShort(g.maxMsrp);
+  if (g.minMsrp) return "출고가 " + floor(g.minMsrp);
+  if (g.maxMsrp) return "출고가 " + manShort(g.maxMsrp) + " 이하";
+  return "";
+}
+function gradeTierOk(g, m) {
+  if (!g.minMsrp && !g.maxMsrp) return true;
+  const price = (typeof msrpOf === "function" ? msrpOf(m) : 0) || (m && m.msrp) || 0;
+  if (!price) return true;            // 출고가 미확인이면 등급 판정을 보류합니다.
+  if (g.minMsrp && price < g.minMsrp) return false;
+  if (g.maxMsrp && price > g.maxMsrp) return false;
+  return true;
+}
+function carrierGradePlan(m, g) {
+  const meta = CARRIER_META[g.carrier];
+  const tier = carrierTierText(g);
+  const why = meta.label + " 회선 개통·등록 후 " + meta.age + " 이내" +
+    (tier ? " + " + tier + " 기기" : "") + " 조건이 필요합니다.";
+  return P({
+    name: g.name,
+    grade: g.grade,
+    carrierKey: g.carrier,
+    excl: "carrier:" + g.carrier,
+    ok: c => c.carrier === g.carrier && c.age !== "over60" && gradeTierOk(g, m),
+    why: why,
+    price: "월 " + Number(g.fee).toLocaleString("ko-KR") + "원",
+    ded: g.ded,
+    hit: "24개월 약 " + manShort(g.fee * 24) + " (자기부담 별도)",
+    loss: g.loss ? "포함 (분실·도난)" : "미포함",
+    limit: {
+      count: g.count, cap: g.cap == null ? Infinity : g.cap, restore: g.restore || 0,
+      capPer: g.capPer == null ? Infinity : g.capPer, unknown: !!g.unknown,
+      basis: g.basis
+    },
+    note: g.note,
+    src: meta.src, url: meta.url, cta: meta.cta, checked: "2026-12-15"
+  });
+}
+// 기존 인라인 데이터의 통신사 카드(등급이 한 문자열에 뭉쳐 있던 카드)를 찾습니다.
+function isLegacyCarrierPlan(p) {
+  const n = String((p && p.name) || "");
+  if (/Duo/.test(n)) return false;                       // 아이폰 듀오 전용 상품은 그대로 둡니다.
+  return /^(SKT T 올케어\+6|KT 폰케어 i18|KT 365 폰케어_|KT 365 폰케어 VVIP|LG U\+ 폰안심패스)/.test(n);
+}
+function legacyCarrierOf(p) {
+  const n = String((p && p.name) || "");
+  if (/^SKT/.test(n)) return "skt";
+  if (/^KT/.test(n)) return "kt";
+  if (/^LG U\+/.test(n)) return "lgu";
+  return "";
+}
+// 스마트폰에서 통신사 카드가 있던 자리를 등급별 카드로 바꿉니다.
+// (태블릿·웨어러블의 패드/교체 패스 카드는 그대로 둡니다.)
+function expandCarrierGrades() {
+  let before = 0, after = 0;
+  MODELS.forEach(m => {
+    if (m.cat !== "스마트폰") return;
+    if (m.brand !== "애플" && m.brand !== "삼성") return;
+    const legacy = m.plans.filter(isLegacyCarrierPlan);
+    if (!legacy.length) return;
+    before += legacy.length;
+    // 통신 3사 모두 국내 정발 스마트폰을 팔고, 단말보험은 그 회선 기준으로 가입합니다.
+    // 기존 카드에 있던 회선사만 남기면 등급 비교가 반쪽이 되어 3사 등급을 모두 펼칩니다.
+    const carriers = ["skt", "kt", "lgu"];
+    m.plans = m.plans.filter(p => !isLegacyCarrierPlan(p));
+    const cls = deviceClass(m);
+    const keep = ["iphone_duo", "iphone_18pm", "iphone_18p"];
+    carriers.forEach(car => {
+      CARRIER_GRADES.forEach(g => {
+        if (g.carrier !== car) return;
+        if (g.cls.indexOf(cls) < 0) return;
+        if (g.only && g.only.indexOf(m.id) < 0) return;
+        if (g.carrier === "kt" && /^i18/.test(g.grade) && keep.indexOf(m.id) < 0) return;
+        m.plans.push(carrierGradePlan(m, g));
+        after += 1;
+      });
+    });
+  });
+  return { before: before, after: after };
+}
 
 /* --- 상품 카드 생성 헬퍼 --------------------------------- */
 function P(o) {
@@ -1235,10 +1519,10 @@ M("iphone_duo", "스마트폰", "아이폰 듀오 (iPhone Duo)", "폴더블 · �
     P({
       name: "SKT T 아이폰파손 Duo", ok: c => c.buy === "skt" && c.age === "d30",
       why: "SKT 직개통 전용 (자급제 불가 · 개통/등록 30일 이내)",
-      price: "월 17,000원 (24개월 40.8만)", ded: "커버 2.9만 / 외부 4만 / 리퍼 34만",
+      price: "월 15,200원 (보험료 11,570 + 서비스 3,630)", ded: "커버 2.9만 / 외부 4만 / 리퍼 34만",
       hit: "2년 예상 부담 748,000원 (리퍼 1회)", loss: "미포함",
       limit: { count: Infinity, cap: Infinity, basis: "파손 수리 횟수 제한 없음(회당 보험가액 한도)" },
-      note: "자급제 불가. SKT 회선 자급제는 T올케어+6 i파손F(월 15,200원·정률 30%) 별도 확인.",
+      note: "T world T 올케어+6 i파손F(월 15,200원·자기부담 30%) 상품입니다. 자급제 아이폰 듀오도 SKT 회선이면 가입할 수 있습니다(2026-12-15 확인).",
       src: SRC.skt, url: URLS.skt, cta: "T world 공식 확인"
     }),
     P({
@@ -2125,8 +2409,10 @@ function aiClubRate(m, term) {
 function aiClubOpen() { return SUB_CLUB.status === "open"; }
 // 구독을 이번 계산에 넣을지: 가입 가능 상태면 구매 방식 선택, 종료 상태면 '기존 가입자 비교' 토글
 function subsInCalc(m, st) {
-  if (!m || !m.subsEligible) return false;
-  return st.subs === "ai_club";
+  if (!m) return false;
+  if (st.subs === "ai_club") return !!m.subsEligible;
+  const club = carrierClubFor(m, st);
+  return !!(club && st.subs === club.key && club.calc !== false);
 }
 // 구입 방식 선택지: 비갤럭시는 숨김, 대상 아닌 갤럭시는 비활성, 대상 기기는 (종료 상태면) 안내 카드
 function subsUi(m) {
@@ -2300,6 +2586,9 @@ MODELS.forEach(m => {
   m.watchFor = "insurance";
 });
 
+// 통신사 단말보험을 기종별 등급 카드로 펼칩니다(2026-12-15 공식 등급표).
+const CARRIER_EXPANSION = expandCarrierGrades();
+
 /* 전수 조사(data/domestic-models.json) 결과가 들어오면 true 로 바꾸면
    국내 정식 발매 + 보험 확인 기종만 트리에 남고 나머지는 자동으로 빠집니다. */
 const SURVEY_COMPLETE = false;
@@ -2414,6 +2703,7 @@ function normalizeCond(m) {
     : k === "optional" ? ["unlocked", "cellular", "overseas"]
     : ["unlocked", "market", "overseas"];
   if (!m.subsEligible && state.subs === "ai_club") state.subs = "none";
+  if (state.subs !== "none" && state.subs !== "ai_club" && !carrierClubFor(m, state)) state.subs = "none";
   if (valid.indexOf(state.buy) < 0) state.buy = "unlocked";
   if (k === "none") state.carrier = "none";
   else if (k === "optional") {
@@ -2442,8 +2732,11 @@ function aiClubPlan(m, st) {
   return P({
     name: "삼성 AI 구독클럽 " + label,
     isSubs: true,
+    subsKind: "ai_club",
     subsTerm: term,
     residualRate: rate,
+    coverDamage: true,          // 파손 보상은 구독에 포함(자기부담 25%)
+    coverBattery: false,
     tag: closed ? (SUB_CLUB.statusChecked + " 기준 신규 가입 종료") : "신규 가입 가능",
     ok: c => subsInCalc(m, c) && c.buy === "unlocked" && c.age !== "over60",
     why: !m.subsEligible
@@ -2463,9 +2756,120 @@ function aiClubPlan(m, st) {
   });
 }
 
+/* =========================================================
+   통신사 AI 구독·보상패스 — 2026-12-15 공식 페이지 확인
+   · SKT  New 갤럭시 AI 구독클럽 with T나는 폰교체 (T world MA00000057/58)
+   · KT   New 갤럭시 AI 구독클럽 with 245 폰체인지 → 245 폰체인지 자체 조건
+          (KT닷컴 상품 설명, 월 9,900원·24개월·반납 시 출고가 최대 50% 보장)
+   · LG U+ New 갤럭시 AI 구독클럽 with 보상패스 (S26 · 폴드8/플립8)
+   삼성닷컴 자급제 구독클럽과 달리, 통신사 프로그램은 그 통신사에서 개통·구매해야
+   가입할 수 있고 반납 보장률·요금이 통신사마다 다릅니다.
+   ========================================================= */
+const CARRIER_CLUB = {
+  skt: {
+    key: "skt_club", carrier: "skt",
+    name: "New 갤럭시 AI 구독클럽 with T나는 폰교체",
+    fee: 5000, terms: [24], rateByTerm: { 24: 0.5 },
+    status: "unverified", calc: false,
+    statusLabel: "요금·가입 기간 공식 페이지 확인 못함",
+    period: "",
+    note: "S26 울트라 월 5,000원·24개월 조건으로 안내된 상품이고 폴더블8도 운영합니다. T world 상품 페이지가 이 브라우저에서 열리지 않아 공식 요금표·잔존 보장률을 직접 확인하지 못했습니다. 가입 전 T world에서 확인이 필요해 계산에는 넣지 않았습니다.",
+    url: "https://m.tworld.co.kr/product/callplan?prod_id=MA00000057",
+    cta: "T world 상품 페이지",
+    targets: ["galaxy_s26", "galaxy_fold8", "galaxy_flip8"]
+  },
+  kt: {
+    key: "kt_club", carrier: "kt",
+    name: "New 갤럭시 AI 구독클럽 with 245 폰체인지",
+    fee: 9900, terms: [24], rateByTerm: { 24: 0.5 },
+    status: "open", calc: true,
+    statusLabel: "가입 기간 제한 표기 없음 (2026-12-15 확인)",
+    period: "",
+    note: "245 폰체인지는 KT닷컴 상품 설명 기준 월 9,900원(부가세 포함)·24개월이고, 24개월 뒤 반납하고 KT에서 기기변경하면 가입 당시 출고가의 최대 50%(폰 교체를 이용했으면 20%)를 포인트로 보장합니다. 파손·분실 보상은 포함되지 않아 폰케어 보험과 따로 들어야 합니다. AI 구독클럽 결합 프로모션(4,000원 할인)은 통화로 공유받은 내용이며 공식 조합 페이지는 확인하지 못했습니다.",
+    url: "https://www.ktphonechange.com",
+    cta: "KT 245 폰체인지 안내",
+    targets: ["galaxy_s26", "galaxy_fold8", "galaxy_flip8"]
+  },
+  lgu: {
+    key: "lgu_club", carrier: "lgu",
+    name: "New 갤럭시 AI 구독클럽 with 보상패스",
+    feeByTerm: { 24: null, 36: 0 },
+    feeByModel: { galaxy_s26: 4000, galaxy_fold8: 6000, galaxy_flip8: 5000 },
+    terms: [24, 36], rateByTerm: { 24: 0.5, 36: 0.3 },
+    status: "closed", calc: true,
+    statusLabel: "신규 가입 종료 · 기존 가입자 조건",
+    period: "S26 2026-02-27~05-30 · 폴드8/플립8 2026-08-04~10-31",
+    note: "S26은 24개월 50% 보상 월 4,000원, 36개월 30% 보상은 폰안심패스·폰교체패스 가입을 조건으로 무료입니다. 폴드8·플립8은 24개월 50%가 월 6,000원(폴드)·5,000원(플립), 36개월 30%가 무료입니다. 신규 가입 기간이 끝나 지금은 기존 가입자 조건으로만 대조할 수 있습니다.",
+    url: "https://www.lguplus.com/benefit-uplus/used-phone-compensation/B300000035",
+    cta: "LG U+ 보상패스 안내",
+    targets: ["galaxy_s26", "galaxy_fold8", "galaxy_flip8"]
+  }
+};
+function carrierClubFor(m, st) {
+  if (!m || m.cat !== "스마트폰") return null;
+  const buy = st && st.buy;
+  if (buy !== "skt" && buy !== "kt" && buy !== "lgu") return null;   // 통신사에서 개통·구매한 경우만
+  const club = CARRIER_CLUB[buy];
+  if (!club) return null;
+  if ((club.targets || []).indexOf(m.id) < 0) return null;
+  return club;
+}
+function carrierClubTerm(club, st) {
+  const want = Number(st && st.subsTerm);
+  return (club.terms || [24]).indexOf(want) >= 0 ? want : club.terms[0];
+}
+function carrierClubFee(club, m, term) {
+  if (club.feeByTerm && club.feeByTerm[String(term)] != null) return club.feeByTerm[String(term)];
+  if (club.feeByModel && club.feeByModel[m.id] != null) return club.feeByModel[m.id];
+  return Number(club.fee) || 0;
+}
+function carrierClubPlan(m, st, club) {
+  const term = carrierClubTerm(club, st);
+  const fee = carrierClubFee(club, m, term);
+  const rate = club.rateByTerm[String(term)] || 0.5;
+  return P({
+    name: club.name + " (" + term + "개월 " + Math.round(rate * 100) + "% 보상)",
+    isSubs: true,
+    subsKind: club.key,
+    subsTerm: term,
+    residualRate: rate,
+    coverDamage: false,          // 반납 보장 상품 — 파손·분실 보상은 없습니다.
+    coverBattery: false,
+    // LG U+ 36개월 30%형은 폰안심패스·폰교체패스 가입이 필수라 단독으로는 존재할 수 없습니다.
+    requiresInsurance: !!(club.key === "lgu_club" && term === 36),
+    tag: club.status === "closed" ? "신규 가입 종료" : (club.status === "unverified" ? "요금 미확인" : ""),
+    ok: c => subsInCalc(m, c) && c.buy === club.carrier,
+    why: club.carrier.toUpperCase() + "에서 개통·구매한 기기만 가입할 수 있습니다.",
+    price: fee ? "월 " + fee.toLocaleString("ko-KR") + "원" : "월 0원 (보험 결합 조건)",
+    ded: "보상 없음 — 반납 잔존가만 보장",
+    hit: term + "개월 보장률 " + Math.round(rate * 100) + "% · 요금 " + (fee ? manShort(fee * term) : "0원"),
+    loss: "미포함 (폰케어 보험을 따로 들어야 합니다)",
+    limit: { count: 0, cap: Infinity, basis: "파손·분실 보상 없음(반납 잔존가 보장 상품)" },
+    note: club.note,
+    src: "출처: " + (club.url.indexOf("lguplus") >= 0 ? "LG유플러스 보상패스 안내" : club.url.indexOf("ktphonechange") >= 0 ? "KT닷컴 245 폰체인지 상품 설명" : "SKT T world 상품 안내") + " (2026-12-15 확인)",
+    url: club.url,
+    cta: club.cta,
+    checked: "2026-12-15"
+  });
+}
+// 지금 조건에서 쓸 수 있는 구독 상품(삼성닷컴 자급제 클럽 또는 통신사 클럽)
+function subsPlan(m, st) {
+  if (!m) return null;
+  if (st.subs === "ai_club" && m.subsEligible) return aiClubPlan(m, st);
+  const club = carrierClubFor(m, st);
+  if (club && st.subs === club.key) return carrierClubPlan(m, st, club);
+  return null;
+}
+function subsRateOf(m, st) {
+  const sp = subsPlan(m, st);
+  return (sp && sp.residualRate != null) ? sp.residualRate : aiClubRate(m, Number(st.subsTerm) || 24);
+}
+
 // STEP 2에서 고른 구매 방식이 실제로 적용될 때의 기간(개월)
 function monthsOf(st) {
   if (st.subs === "ai_club") return Number(st.subsTerm) || 24;
+  if (st.subs === "kt_club") return 24;
+  if (st.subs === "lgu_club") return Number(st.subsTerm) === 36 ? 36 : 24;
   return Number(st.hold) || 24;
 }
 
@@ -2494,6 +2898,11 @@ function capBasisText(m) {
   if (m.capBasis === "일부추정") return "기본 용량은 " + (m.capSrc || "공식가") + ", 상위 용량은 같은 계열의 공식 단차로 계산했어요.";
   return "용량별 공식가가 공개되지 않아 같은 계열 표준 단차(회당 +15만~30만 원)로 계산했어요.";
 }
+function setCarrierClubTerm(term) {
+  state.subsTerm = String(term);
+  state.hold = String(term);
+  render();
+}
 function setCap(c) {
   const m = currentModel();
   if (!m) return;
@@ -2507,7 +2916,7 @@ function setCap(c) {
 const MINE_STORE = "di_my_plans";
 function planKey(p) {
   if (!p) return "";
-  return p.isSubs ? "subs:ai_club" : "plan:" + String(p.name || "");
+  return p.isSubs ? "subs:" + (p.subsKind || "ai_club") : "plan:" + String(p.name || "");
 }
 function loadMyPlans() {
   try {
@@ -2534,10 +2943,14 @@ function myPlanOf(m, st) {
 function restoreMyPlan() {
   syncMyPlan();
   if (state.myPlanKey.indexOf("subs:") === 0) {
-    state.subs = "ai_club";
+    const kind = state.myPlanKey.slice(5) || "ai_club";
+    state.subs = kind;
     state.subsTerm = String(state.myPlanTerm || "24");
     state.hold = state.subsTerm;
-    state.buy = "unlocked";
+    if (kind === "ai_club") state.buy = "unlocked";
+    else if (kind === "kt_club") state.buy = "kt";
+    else if (kind === "lgu_club") state.buy = "lgu";
+    else if (kind === "skt_club") state.buy = "skt";
   }
 }
 // 3단계 상품 카드: 누르면 그 카드만 선택 상태가 되고, 카드 안 '상품 설명·출처'가 바로 펼쳐집니다.
@@ -2552,13 +2965,21 @@ function toggleMyPlan(k) {
   let key = "";
   try { key = decodeURIComponent(String(k || "")); } catch (e) { key = String(k || ""); }
   const isSubs = key.indexOf("subs:") === 0;
+  const kind = isSubs ? (key.slice(5) || "ai_club") : "";
   if (state.myPlanKey === key) {
     delete state.myPlans[state.modelId];
-    if (isSubs && state.subs === "ai_club") state.subs = "none";
+    if (isSubs && state.subs === kind) state.subs = "none";
   } else {
-    const term = String(state.subsTerm || "24");
+    const club = isSubs && kind !== "ai_club" ? CARRIER_CLUB[kind.replace("_club", "")] : null;
+    const term = club ? String(club.terms[0]) : String(state.subsTerm || "24");
     state.myPlans[state.modelId] = { key: key, term: isSubs ? term : "" };
-    if (isSubs) { state.subs = "ai_club"; state.subsTerm = term; state.buy = "unlocked"; state.hold = term; }
+    if (isSubs) {
+      state.subs = kind;
+      state.subsTerm = term;
+      state.hold = term;
+      if (kind === "ai_club") state.buy = "unlocked";
+      else if (club) state.buy = club.carrier;
+    }
   }
   syncMyPlan();
   saveMyPlans();
@@ -2570,6 +2991,8 @@ function encArg(s) { return encodeURIComponent(String(s == null ? "" : s)).repla
 function planList(m, st) {
   const list = m.plans.slice();
   if (m.subsEligible) list.push(aiClubPlan(m, Object.assign({}, st, { subsTerm: st.subsTerm || "24" })));
+  const club = carrierClubFor(m, st);
+  if (club) list.push(carrierClubPlan(m, st, club));
   return list;
 }
 function plansFor(m, st) { return planList(m, st).filter(p => planOk(p, st)); }
@@ -3081,6 +3504,52 @@ function renderStep1() {
   `;
 }
 
+/* STEP 2 — 통신사 AI 구독·보상패스 안내
+   삼성닷컴 자급제 구독클럽과 통신사 프로그램은 가입 경로가 다릅니다.
+   통신사에서 개통·구매한 경우에만 그 통신사 프로그램을 고를 수 있습니다. */
+function carrierClubHTML(m) {
+  const club = carrierClubFor(m, state);
+  const buyCarrier = (state.buy === "skt" || state.buy === "kt" || state.buy === "lgu");
+  if (!club) {
+    if (!buyCarrier || m.cat !== "스마트폰") return "";
+    const iphone = deviceClass(m) === "ios";
+    return `<div class="q-block">
+      <div class="q-label">통신사 AI 구독·보상패스</div>
+      <div class="tiny">${escapeHtml(m.name)}은(는) 2026-12-15 기준으로 확인한 통신사 AI 구독클럽 대상 기종(갤럭시 S26·Z 폴드8·플립8)이 아닙니다.${iphone ? " 아이폰은 KT <b>폰체인지_i18</b>(월 5,000원)·<b>폰체인지_iDuo</b>(월 6,500원) 같은 반납 보장 프로그램이 있습니다(통화로 공유받은 조건, 공식 페이지 확인 필요)." : ""}</div>
+    </div>`;
+  }
+  const term = carrierClubTerm(club, state);
+  const fee = carrierClubFee(club, m, term);
+  const rate = club.rateByTerm[String(term)] || 0.5;
+  const on = state.subs === club.key;
+  const badge = club.status === "closed" ? `<span class="badge warn">${escapeHtml(club.statusLabel)}</span>`
+    : club.status === "unverified" ? `<span class="badge warn">${escapeHtml(club.statusLabel)}</span>`
+    : `<span class="badge ok">${escapeHtml(club.statusLabel)}</span>`;
+  const pillBtn = club.calc
+    ? pill("subs", club.key, on ? club.name.slice(0, 12) + " 조건 ✓" : (club.status === "closed" ? "기존 가입자 조건으로 대조" : "이 조건으로 대조"))
+    : `<button class="pill disabled" disabled>요금 미확인 — 계산에서 제외</button>`;
+  return `<div class="q-block">
+      <div class="q-label">통신사 AI 구독·보상패스 <span class="badge">${escapeHtml(CARRIER_META[club.carrier].label)}에서 개통</span></div>
+      <div class="subs-box">
+        <div class="subs-head">${escapeHtml(club.name)} ${badge}</div>
+        ${(club.terms || []).length > 1 ? `<div class="pill-row" style="margin-top:8px;">
+          ${club.terms.map(tm => `<button class="pill ${term === tm ? "active" : ""}" onclick="setCarrierClubTerm(${tm})">${tm}개월 ${Math.round((club.rateByTerm[String(tm)] || 0.5) * 100)}%</button>`).join("")}
+        </div>` : ""}
+        <div class="subs-facts">
+          <div class="subs-fact">월 이용료<b>${fee ? won(fee) : "0원"}</b></div>
+          <div class="subs-fact">반납 보장<b>출고가의 ${Math.round(rate * 100)}%</b></div>
+          <div class="subs-fact">보장 내용<b>파손·분실 없음</b></div>
+          <div class="subs-fact">약정<b>${term}개월</b></div>
+        </div>
+        <div class="pill-row" style="margin-top:8px;">${pillBtn}</div>
+        <div class="tiny" style="margin-top:8px;">${escapeHtml(club.note)}</div>
+        ${club.period ? `<div class="subs-note">신규 가입 기간: ${escapeHtml(club.period)}</div>` : ""}
+        <a class="btn" style="margin-top:8px;" href="${club.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(club.cta || "공식 페이지")} ↗</a>
+      </div>
+      <div class="tiny">통신사 AI 구독클럽은 반납 잔존가만 보장하고 파손·분실은 보상하지 않아, 폰케어 보험과 <b>함께</b> 들 수 있습니다(같은 사고는 한 곳에서만 보상). 삼성닷컴 자급제 구독클럽과는 중복 가입할 수 없습니다.</div>
+    </div>`;
+}
+
 function renderStep2() {
   const m = currentModel();
   const su = subsUi(m);
@@ -3168,6 +3637,7 @@ function renderStep2() {
         ? "회선 없이 쓰면 ‘회선 없음’을 고르세요."
         : "개통한 통신사 기준으로 상품이 달라져요."}</div>
     </div>` : ""}
+    ${carrierClubHTML(m)}
     <div class="q-block">
       <div class="q-label">${k === "phone" ? "구매·개통 후 경과일" : "구매 후 경과일"}</div>
       <div class="pill-row">
@@ -3186,6 +3656,40 @@ function renderStep2() {
       <div class="step-links"><button class="link-btn" onclick="goStep(1)">← 기기 다시 고르기</button></div>
     </div>
   `;
+}
+
+/* 3단계 — 통신사 보험은 등급이 여러 개라 카드 하나로 묶고, 등급을 줄로 펼칩니다.
+   (등급이 늘어도 3단계가 길어지지 않게 하려는 정리입니다. 등급별 요금·자기부담·조건은 그대로 보입니다.) */
+function carrierGroupHTML(exclKey, plans) {
+  const car = String(exclKey || "").replace("carrier:", "");
+  const meta = CARRIER_META[car] || { label: car, src: "", url: "", cta: "공식 페이지" };
+  const sorted = plans.slice().sort((a, b) => (planOk(b, state) ? 1 : 0) - (planOk(a, state) ? 1 : 0));
+  const okN = sorted.filter(p => planOk(p, state)).length;
+  return `<article class="res-card ${okN ? "fit" : "disabled"}">
+    <div class="res-head">
+      <h3 class="res-name">${escapeHtml(meta.label)} 단말보험 · 등급 ${sorted.length}개</h3>
+      <span class="res-badges"><span class="badge ${okN ? "ok" : "no"}">${okN ? okN + "개 가입 가능" : "조건 미충족"}</span></span>
+    </div>
+    <p class="res-note">한 회선에는 이 가운데 <b>등급 하나만</b> 가입할 수 있어요(등급끼리 중복 가입 불가). 줄을 누르면 그 등급이 선택되고, '내 조건으로 표시'를 누르면 이미 가입한 등급으로 대조합니다.</p>
+    <div class="grade-list">
+      ${sorted.map(p => {
+        const ok = planOk(p, state);
+        const why = planWhy(p, state);
+        const key = planKey(p);
+        const mine = state.myPlanKey === key;
+        const sel = state.planSel === key;
+        return `<div class="grade-row ${ok ? "" : "off"}${sel ? " is-sel" : ""}" role="button" tabindex="0" onclick="pickPlanCard(event, '${encArg(key)}')" onkeydown="pickKeys(event)">
+          <div class="grade-top"><b>${escapeHtml(p.grade || p.name)}</b><span>${escapeHtml(p.price)}</span></div>
+          <div class="grade-sub">${escapeHtml(p.name)} · 자기부담 ${escapeHtml(p.ded)} · ${escapeHtml(p.loss)}${p.tag ? " · " + escapeHtml(p.tag) : ""}</div>
+          ${!ok && why ? `<div class="grade-why">제외: ${escapeHtml(why)}</div>` : ""}
+          ${p.note ? `<div class="grade-sub">${escapeHtml(p.note)}</div>` : ""}
+          <div class="grade-mine"><button class="mine-btn ${mine ? "on" : ""}" onclick="toggleMyPlan('${encArg(key)}')" aria-pressed="${mine ? "true" : "false"}">${mine ? "내 조건 ✓ 해제" : "내 조건으로 표시"}</button></div>
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="tiny" style="margin-top:8px;">${escapeHtml(Array.from(new Set(sorted.map(p => p.src).filter(Boolean))).join(" · "))} · 확인일 2026-12-15</div>
+    ${meta.url ? `<a class="btn" href="${meta.url}" target="_blank" rel="noopener noreferrer" onclick="return openExternal(event, '${meta.url}')">${escapeHtml(meta.cta)} ↗</a>` : ""}
+  </article>`;
 }
 
 function renderStep3() {
@@ -3238,7 +3742,7 @@ function renderStep3() {
     </div>
     <div class="cmp-note" style="margin:-4px 0 10px;">이미 가입했으면 카드에서 <b>'이미 가입한 상품으로 표시'</b>를 눌러 주세요. 이 브라우저에만 저장돼요.</div>
     <div class="res-list">
-      ${sorted.map(p => {
+      ${sorted.filter(p => !/^carrier:/.test(p.excl || "")).map(p => {
         const ok = planOk(p, state);
         const why = planWhy(p, state);
         const mine = state.myPlanKey === planKey(p);
@@ -3277,6 +3781,14 @@ function renderStep3() {
           </article>
         `;
       }).join("")}
+      ${(() => {
+        const groups = {}, order = [];
+        sorted.filter(p => /^carrier:/.test(p.excl || "")).forEach(p => {
+          if (!groups[p.excl]) { groups[p.excl] = []; order.push(p.excl); }
+          groups[p.excl].push(p);
+        });
+        return order.map(k => carrierGroupHTML(k, groups[k])).join("");
+      })()}
     </div>
     <div class="step-foot">
       ${(matched.length >= 1 || state.myPlanKey)
@@ -3380,6 +3892,12 @@ function planKind(p) {
 }
 // 사고 종류별 보장 여부 (상품명·자기부담·비고에서 추정)
 function covers(p, peril) {
+  // 구독·반납 보장 상품은 보험과 보장 범위가 다릅니다(파손만 담는 클럽 / 보장 없는 보상패스).
+  if (p && p.isSubs) {
+    if (peril === "loss") return lossCovered(p);
+    if (peril === "battery") return !!p.coverBattery;
+    return p.coverDamage !== false;
+  }
   const kind = planKind(p);
   const txt = (p.note || "") + " " + (p.loss || "") + " " + (p.name || "");
   if (kind === "other") return false;
@@ -3634,12 +4152,45 @@ function allCombos(arr) {
   }
   return out;
 }
+// 같은 통신사 등급은 한 회선에 하나만 가입됩니다(등급 간 배타).
+// excl 이 같은 상품 두 개가 한 조합에 들어가면 그 조합은 만들지 않습니다.
+function comboAllowed(list) {
+  const seen = {};
+  for (let i = 0; i < (list || []).length; i++) {
+    const g = list[i] && list[i].excl;
+    if (!g) continue;
+    if (seen[g]) return false;
+    seen[g] = true;
+  }
+  return true;
+}
+// 조합 계산에 쓸 후보를 줄입니다. 등급이 여러 개면 같은 축(같은 excl)에서는
+// 혼자 들었을 때 실제 총부담이 낮은 3개만 남겨 계산량과 화면 길이를 줄입니다.
+function comboPool(plans, m, st) {
+  const groups = {}, order = [];
+  (plans || []).forEach(p => {
+    const key = p.excl || ("plan:" + (p.name || ""));
+    if (!groups[key]) { groups[key] = []; order.push(key); }
+    groups[key].push(p);
+  });
+  const out = [];
+  order.forEach(key => {
+    const arr = groups[key];
+    if (arr.length <= 3) { arr.forEach(p => out.push(p)); return; }
+    const scored = arr.map(p => {
+      const e = evaluateCombo([p], m, st);
+      return { p: p, score: e.expected };
+    }).sort((a, b) => a.score - b.score);
+    scored.slice(0, 3).forEach(x => out.push(x.p));
+  });
+  return out;
+}
 /* =========================================================
    STEP 4: 조합별 예상 비용 — 계산 · 타임라인 · 그래프
    ========================================================= */
 function optimize(m, st) {
-  const plans = optPlans(m, st);
-  const combos = allCombos(plans).map(c => evaluateCombo(c, m, st));
+  const plans = comboPool(optPlans(m, st), m, st);
+  const combos = allCombos(plans).filter(comboAllowed).map(c => evaluateCombo(c, m, st));
   const none = evaluateCombo([], m, st);
   [...combos, none].forEach(c => {
     c.tl = buildTimeline(c, m, st);
@@ -3656,10 +4207,20 @@ function optimize(m, st) {
   picked.sort((a, b) => a.net - b.net);           // 실제 총부담 낮은 순
   const withSub = combos.filter(c => c.list.some(p => p.isSubs)).sort((a, b) => a.net - b.net);
   const noSub = combos.filter(c => !c.list.some(p => p.isSubs)).sort((a, b) => a.net - b.net);
+  // 구독을 고른 경우: 구독 단독 / 구독+보험 1개 / 구독+보험 2개를 각각 계산해
+  // 1개·2개·3개 비교에 실제로 올립니다.
+  const subPl = plans.find(p => p.isSubs) || null;
+  const pickBest = arr => arr.slice().sort((a, b) => (a.net - b.net) || (a.expected - b.expected))[0] || null;
+  const subOnly = (subPl && !subPl.requiresInsurance)
+    ? (withSub.find(c => c.list.length === 1) || evaluateCombo([subPl], m, st))
+    : null;
+  if (subOnly && subOnly.tl == null) { subOnly.tl = buildTimeline(subOnly, m, st); subOnly.net = subOnly.tl.total.net; }
+  const subPlus1 = subPl ? pickBest(withSub.filter(c => c.list.length === 2)) : null;
+  const subPlus2 = subPl ? pickBest(withSub.filter(c => c.list.length === 3)) : null;
   // 조합 크기별 경우의 수(1개 단독 N건 · 2개 조합 N(N−1)/2건 …)를 화면에 그대로 보여 줍니다.
   const sizeCount = {};
   combos.forEach(c => { const k = c.list.length; sizeCount[k] = (sizeCount[k] || 0) + 1; });
-  return { picked, none, plans, combos, bySize, sizeCount, bestSub: withSub[0] || null, bestNoSub: noSub[0] || null };
+  return { picked, none, plans, combos, bySize, sizeCount, bestSub: withSub[0] || null, bestNoSub: noSub[0] || null, subOnly: subOnly, subPlus1: subPlus1, subPlus2: subPlus2 };
 }
 
 // 구독을 고르지 않은 상태에서도 '구독을 골랐다면'을 같은 기준으로 계산해 비교합니다.
@@ -3753,7 +4314,7 @@ function buildTimeline(combo, m, st) {
   const expected = combo && typeof combo.expected === "number" ? combo.expected : premiumTotal;
   const repairTotal = Math.max(0, Math.round(expected - premiumTotal));
   const residual = subPlan
-    ? Math.round(msrp * aiClubRate(m, months))
+    ? Math.round(msrp * (subPlan.residualRate != null ? subPlan.residualRate : aiClubRate(m, months)))
     : Math.round(msrp * resaleRateAt(months));
   const points = [];
   let premCum = 0;
@@ -3807,7 +4368,7 @@ function crossMonth(aNets, bNets) {
   return cp ? cp.x : null;
 }
 function shortName(p) {
-  if (p.isSubs) return "구독클럽";
+  if (p.isSubs) return p.subsKind && p.subsKind !== "ai_club" ? "통신사 구독" : "구독클럽";
   const n = p.name || "";
   if (/AppleCare/.test(n)) return "AppleCare+";
   if (/카카오/.test(n)) return "카카오손보";
@@ -4065,7 +4626,7 @@ function calcDetails(st) {
     <summary>이 결과는 어떻게 계산했나요 (계산식·가정 공개)</summary>
     <div class="calc-body">
       <p><strong>1) 예상 보험·수리비</strong> = 보험료 합계 + Σ(사고 종류별 기대 사고 횟수 × 그 사고의 본인 부담). 같은 사고로 보험금을 두 번 받을 수 없으므로 조합 안에서 <em>사고마다 가장 많이 물어 주는 상품 하나</em>만 씁니다.</p>
-      <p><strong>2) 조합 전수 계산</strong>: 조건에 부합하는 상품 N개의 모든 조합(2^N − 1가지)을 계산해, 조합 개수별로 예상 비용이 가장 낮은 조합을 하나씩 보여 줍니다.</p>
+      <p><strong>2) 조합 전수 계산</strong>: 조건에 부합하는 상품 N개의 모든 조합(2^N − 1가지)을 계산해, 조합 개수별로 예상 비용이 가장 낮은 조합을 하나씩 보여 줍니다. <b>통신사 보험은 한 회선에 등급 하나만</b> 가입되므로(등급 간 배타) 같은 통신사 등급 두 개가 한 조합에 들어가지 않습니다. 등급이 많은 통신사는 혼자 들었을 때 예상 비용이 낮은 후보 일부만 조합 계산에 넣고, 등급 전체는 3번 상품 단계에 그대로 표시합니다.</p>
       <p><strong>3) 사고 확률 가정</strong> (보유 기간 동안 1회 이상, 코드 상수 EXP_P): ${expLine}. 기간 보정은 ${monthsOf(st)}/24 = ${f.toFixed(2)}배입니다.</p>
       <p><strong>4) 보상 횟수·금액 한도</strong>: 상품 데이터(요금표·약관 요약)에 적힌 한도를 넘는 사고는 <em>그 사고 수리비 전액을 본인 부담</em>으로 계산합니다. 0회부터 5회+까지 사고마다 한도 잔여 횟수·금액을 차감하며 계산하고, 5회+ 열은 5회로 계산했습니다. 1사고당 한도(예: 여행자보험 1개당 20만원)는 한 건마다 적용합니다.</p>
       <div class="tbl-scroll" style="margin:2px 0 4px;"><table class="cost-table" style="min-width:0;"><thead><tr><th>${escapeHtml(m.name)} 상품</th><th style="text-align:left;">계산에 쓴 보상 한도</th></tr></thead><tbody>${limRows}</tbody></table></div>
@@ -4096,7 +4657,7 @@ function myCompareCard(m, st) {
   const others = optPlans(m, stMine).filter(p => planKey(p) !== planKey(mine));
   let alt = null;
   if (others.length) {
-    const pool = allCombos(others).map(c => {
+    const pool = allCombos(others).filter(comboAllowed).map(c => {
       const e = evaluateCombo(c, m, stMine);
       e.tl = buildTimeline(e, m, stMine);
       e.net = e.tl.total.net;
@@ -4187,7 +4748,7 @@ function axisOf(p) {
 function axisShort(p) {
   const n = String((p && p.name) || "");
   if (!n) return "-";
-  if (p.isSubs) return "구독클럽";
+  if (p.isSubs) return p.subsKind && p.subsKind !== "ai_club" ? "통신사 구독" : "구독클럽";
   if (/AppleCare/.test(n)) return "AppleCare+";
   if (/카카오/.test(n)) return "카카오손보";
   if (/케어플러스/.test(n)) return /After 60/.test(n) ? "케어플러스 After 60" : "삼성 케어플러스";
@@ -4411,7 +4972,7 @@ function caseCardHTML(opt) {
   return `<details class="more">
     <summary>가능한 조합 ${total}가지를 모두 계산했어요</summary>
     <div class="calc-body">
-      <p>조건에 맞는 상품 ${n}개로 만들 수 있는 조합 ${total}가지를 전부 계산하고, 조합 크기별로 가장 가벼운 안 하나씩만 위에 올렸습니다.</p>
+      <p>조건에 맞는 상품 중 계산 후보 ${n}개로 만들 수 있는 조합 ${total}가지를 전부 계산하고(같은 통신사 등급끼리는 한 조합에 넣지 않음), 조합 크기별로 가장 가벼운 안 하나씩만 위에 올렸습니다.</p>
       <div class="case-grid">
         <div class="case-cell"><b>${c1}건</b><span>1개만</span></div>
         <div class="case-cell"><b>${c2}건</b><span>2개 같이</span></div>
@@ -4423,12 +4984,75 @@ function caseCardHTML(opt) {
   </details>`;
 }
 
+/* 구독을 고른 상태의 1개·2개·3개 비교 — 구독 단독 / 구독+보험 1개 / 구독+보험 2개
+   구독(반납 보장)과 보험은 역할이 달라 함께 들 수 있습니다. 다만 같은 사고로
+   두 곳에서 두 번 받을 수는 없어서, 조합 계산은 사고마다 한 곳만 계산합니다. */
+function subComboHTML(m, st, opt) {
+  if (!subsInCalc(m, st)) return "";
+  const months = monthsOf(st);
+  const one = opt.subOnly, two = opt.subPlus1, three = opt.subPlus2;
+  if (!one && !two) return "";
+  const sel = (!one) ? (state.duoSel === "sub3" && three ? "sub3" : "sub2")
+    : (state.duoSel === "sub2" && two) ? "sub2" : (state.duoSel === "sub3" && three) ? "sub3" : "sub1";
+  const cell = (key, label, combo) => {
+    if (!combo) return `<div class="duo-cell"><span class="duo-cell-h">${label}</span><b>—</b><em>${key === "sub1" ? "이 상품은 보험 가입이 필수예요" : "조합 없음"}</em></div>`;
+    const on = sel === key;
+    return `<div class="duo-cell pickable${on ? " is-sel" : ""}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${label} 선택" onclick="setPick('duoSel','${key}')" onkeydown="pickKeys(event)">
+      <span class="duo-cell-h">${label}${on ? '<i class="sel-flag">선택 ✓</i>' : ""}</span>
+      <b>${won(Math.round(combo.premium / months))}<i>/월</i></b>
+      <em>${months}개월 총 ${won(combo.net)}</em>
+    </div>`;
+  };
+  const chosen = sel === "sub3" && three ? three : sel === "sub2" && two ? two : (one || two);
+  const extras = chosen.list.filter(p => !p.isSubs);
+  const d12 = (two && one) ? Math.round(two.net - one.net) : null;
+  const head = !one ? "이 구독 상품은 폰안심패스 같은 보험과 함께 가입해야 해요"
+    : !two ? "구독만으로 계산됐어요 — 같이 들 수 있는 보험이 없습니다"
+    : d12 <= 0 ? "구독에 보험을 하나 더해도 총부담이 늘지 않아요"
+    : `보험을 하나 더 들면 ${months}개월에 ${won(d12)} 더 들어요`;
+  const prod = (p) => {
+    const w = costWon(p, months, st);
+    const a = claimAllowance(p, months, st);
+    const cnt = a.count === 0 ? "보상 없음" : (a.count === Infinity ? "파손 무제한" : "파손 " + a.count + "회");
+    return `<li><b>${escapeHtml(p.name)}</b> — ${w == null ? "요금 미공개" : "월 " + won(Math.round(w / months))} · ${cnt} · 자기부담 ${escapeHtml(p.ded || "확인 필요")}</li>`;
+  };
+  return `<section class="sec">
+    <h2 class="sec-h">AI 구독, 보험 몇 개 더?</h2>
+    <p class="sec-sub">구독은 구매 방식이고, 파손·분실 보험은 따로 더 들 수 있어요. 카드를 누르면 구성이 펼쳐져요.</p>
+    <div class="duo-card">
+      <p class="duo-line">${escapeHtml(head)}</p>
+      <div class="duo-3">${cell("sub1", "구독만", one)}${cell("sub2", "구독 + 보험 1개", two)}${cell("sub3", "구독 + 보험 2개", three)}</div>
+      <div class="sel-panel">
+        <div class="sel-panel-h"><span>${escapeHtml(sel === "sub3" ? "구독 + 보험 2개" : sel === "sub2" ? "구독 + 보험 1개" : "구독만")} 구성</span><span class="sel-flag lg">${chosen.list.length}개</span></div>
+        <p class="sel-panel-sub">${escapeHtml(chosen.list.map(p => p.name).join(" + "))}</p>
+        <div class="sel-kv">
+          <div><div class="sel-kv-k">월 보험·구독료</div><div class="sel-kv-v on">${won(Math.round(chosen.premium / months))}</div></div>
+          <div><div class="sel-kv-k">${months}개월 총액</div><div class="sel-kv-v">${won(chosen.premium)}</div></div>
+          <div><div class="sel-kv-k">실제 총부담</div><div class="sel-kv-v">${won(chosen.net)}</div></div>
+          <div><div class="sel-kv-k">한 번 크게 다칠 때</div><div class="sel-kv-v">${won(chosen.worst)}</div></div>
+        </div>
+        <div class="sel-panel-sub" style="margin-top:12px;font-weight:800;color:var(--ink);">구성 상품</div>
+        <ul class="sel-why">${chosen.list.map(prod).join("")}</ul>
+        ${three ? `<p class="tiny">보험을 2개 더 들면 ${months}개월에 1개 대비 <b>${won(Math.max(0, Math.round(three.net - (two ? two.net : (one ? one.net : three.net)))))}</b> 더 듭니다. 같은 사고는 한 곳에서만 보상되므로, 보장이 겹치는 상품을 더 넣으면 보험료만 늘어납니다.</p>` : ""}
+        <p class="tiny">같은 사고로 두 곳에서 두 번 받을 수는 없어, 계산은 사고마다 가장 많이 물어 주는 한 곳만 씁니다. 구독의 반납 보장과 보험 보상은 서로 다른 사건(반납·수리)에 붙습니다.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
 function duoCardHTML(m, st, opt) {
-  const one = comboPickSize(opt, 1);
+  const subOn = subsInCalc(m, st);
+  // 구독을 고른 상태에서는 '보험만' 들 때의 조합을 따로 비교합니다(구독은 위 카드에서 다룹니다).
+  const insCombos = (opt.combos || []).filter(c => !c.list.some(p => p.isSubs));
+  const bestIns = k => {
+    const pool = insCombos.filter(c => c.list.length === k).sort((a, b) => (a.net - b.net) || (a.expected - b.expected));
+    return pool[0] || null;
+  };
+  const one = subOn ? bestIns(1) : comboPickSize(opt, 1);
   if (!one) return "";
   const months = monthsOf(st);
-  const pair = comboPickSize(opt, 2);
-  const three = comboPickSize(opt, 3);
+  const pair = subOn ? bestIns(2) : comboPickSize(opt, 2);
+  const three = subOn ? bestIns(3) : comboPickSize(opt, 3);
   const dNet = pair ? one.net - pair.net : 0;          // +면 두 개가 더 가벼움
   let crossN = null;
   if (pair) {
@@ -4455,8 +5079,8 @@ function duoCardHTML(m, st, opt) {
     </div>`;
   };
   return `<section class="sec">
-    <h2 class="sec-h">하나? 두 개?</h2>
-    <p class="sec-sub">카드를 누르면 그 구성의 보장 내용이 아래에 펼쳐져요.</p>
+    <h2 class="sec-h">${subOn ? "보험만 들 때 — 하나? 두 개?" : "하나? 두 개?"}</h2>
+    <p class="sec-sub">${subOn ? "구독과 별개로 보험만 들 때의 조합이에요. 카드를 누르면 보장 내용이 펼쳐져요." : "카드를 누르면 그 구성의 보장 내용이 아래에 펼쳐져요."}</p>
     <div class="duo-card">
       <p class="duo-line">${head}</p>
       ${nuance ? `<p class="duo-nuance">${nuance}</p>` : ""}
@@ -4664,7 +5288,9 @@ function renderStep4() {
   const insCombo = opt.bestNoSub;
 
   /* ── 한 줄 결론: 가장 가벼운 안 + 월 얼마 + 총 얼마 + 이유 한 줄 ── */
-  const best = opt.picked[0];
+  // 구독을 고른 상태에서는 '구독 + 보험' 조합 안에서 가장 가벼운 안을 보여 줍니다.
+  const subBest = subOn ? [opt.subOnly, opt.subPlus1, opt.subPlus2].filter(Boolean).sort((a, b) => a.net - b.net)[0] : null;
+  const best = subBest || opt.picked[0];
   const bestMonthly = Math.round(best.premium / months);
   const bestName = best.list.map(p => shortName(p)).join(" + ");
   const firstWin = occFirstWin(best.list, m, state, []);
@@ -4673,7 +5299,7 @@ function renderStep4() {
     : firstWin ? `파손 ${firstWin}번 넘으면 보험이 이득이에요`
     : "사고가 아주 드물면 보험료가 아까울 수 있어요";
   const hero = `<section class="hero">
-      <div class="hero-k">이 조건에서 가장 가벼운 보험</div>
+      <div class="hero-k">${subBest ? "구독 + 가장 가벼운 보험 조합" : "이 조건에서 가장 가벼운 보험"}</div>
       <div class="hero-name">${escapeHtml(bestName)}</div>
       <div class="hero-big">월 ${won(bestMonthly)}</div>
       <div class="hero-total">${months}개월 실제 총부담 <b>${won(best.net)}</b><em>기기값 + 보험 + 수리 − 중고가</em></div>
@@ -4974,6 +5600,7 @@ function renderStep4() {
     ${hero}
     ${myCompareCard(m, state)}
     ${axisCompareHTML(m, state)}
+    ${subComboHTML(m, state, opt)}
     ${duoCardHTML(m, state, opt)}
     <section class="sec">
       <h2 class="sec-h">보험 없이 쓸 때랑 비교</h2>
@@ -5437,14 +6064,15 @@ function step5Paths(m, st) {
     gross: inst, cost: 0, net: inst, valid: inst > 0,
     note: instNote
   });
-  if (m.subsEligible && msrpOf(m) > 0) {
-    const term = Number(st.subsTerm) || 24;
-    const rate = aiClubRate(m, term);
+  const clubNow = carrierClubFor(m, st);
+  if ((m.subsEligible || clubNow) && msrpOf(m) > 0) {
+    const term = clubNow ? carrierClubTerm(clubNow, st) : (Number(st.subsTerm) || 24);
+    const rate = clubNow ? (clubNow.rateByTerm[String(term)] || 0.5) : aiClubRate(m, term);
     const gross = roundMan(msrpOf(m) * rate);
     const rq = ds === "screen" ? repairQuote(m, st, ds) : null;
     const net = rq ? Math.max(0, gross - rq.pay) : gross;
     list.push({
-      key: "return", label: "구독클럽 반납" + (rq ? " (수리 후)" : ""), sub: term + "개월형 · 기준가의 " + Math.round(rate * 100) + "%" + (subsInCalc(m, st) ? "" : " · 기존 가입자 기준"),
+      key: "return", label: (clubNow ? "통신사 구독 반납" : "구독클럽 반납") + (rq ? " (수리 후)" : ""), sub: term + "개월형 · 기준가의 " + Math.round(rate * 100) + "%" + (subsInCalc(m, st) ? "" : " · 기존 가입자 기준"),
       gross: gross, cost: rq ? rq.pay : 0, net: net, valid: !rq || gross > rq.pay,
       note: "반납액은 시세가 아니라 삼성닷컴 기준가(출고가) × 고정 비율입니다. 외관·전원·계정 3조건을 통과해야 하고 약정 종료월 포함 2개월 안에 민팃 ATM에서 반납해야 합니다. 강화유리·프레임 파손은 거절되어 수리 자기부담을 뺐습니다. 남은 이용료가 있으면 정산됩니다."
     });
@@ -5465,7 +6093,8 @@ function disposeWhy(m, st, out) {
   let reason = "";
   if (best.key === "return") {
     const term = Number(st.subsTerm) || 24;
-    reason = "반납액은 중고 시세가 아니라 출고가 × 고정 비율(기준가의 " + Math.round(aiClubRate(m, term) * 100) + "%)로 정해집니다. 지금 참고 시세 " + won(mk.normal) + "보다 " + won(Math.abs(best.gross - mk.normal)) + (best.gross >= mk.normal ? " 높습니다" : " 낮습니다") + ". 폴더블처럼 시간이 지나면 가격이 빠른 기기는 반납 보장이 유리한 경우가 많습니다.";
+    const rrate = carrierClubFor(m, st) ? (carrierClubFor(m, st).rateByTerm[String(term)] || 0.5) : aiClubRate(m, term);
+    reason = "반납액은 중고 시세가 아니라 출고가 × 고정 비율(기준가의 " + Math.round(rrate * 100) + "%)로 정해집니다. 지금 참고 시세 " + won(mk.normal) + "보다 " + won(Math.abs(best.gross - mk.normal)) + (best.gross >= mk.normal ? " 높습니다" : " 낮습니다") + ". 폴더블처럼 시간이 지나면 가격이 빠른 기기는 반납 보장이 유리한 경우가 많습니다.";
   } else if (best.key === "repair") {
     const rq = repairQuote(m, st, out.deviceState);
     reason = "파손 시세(" + won(mk.damaged) + ")와 정상 시세(" + won(mk.normal) + ")의 차이 " + won(mk.normal - mk.damaged) + "이 수리 자기부담 " + won(rq.pay) + "보다 커서, 고쳐서 파는 편이 " + won(best.net - mk.damaged) + " 더 남습니다.";
@@ -5799,6 +6428,10 @@ function setCond(key, val) {
   // 구독클럽은 자급제 구매에서만 신청할 수 있습니다.
   if (key === "buy" && val !== "unlocked") state.subs = "none";
   if (key === "subs" && val === "ai_club") { state.buy = "unlocked"; state.hold = state.subsTerm; }
+  if (key === "subs" && (val === "kt_club" || val === "lgu_club")) {
+    if (val === "kt_club") state.subsTerm = "24";
+    state.hold = state.subsTerm;
+  }
   if (key === "subsTerm" && state.subs === "ai_club") state.hold = val;
   if (key === "hold" && state.subs === "ai_club") state.subsTerm = val;
   if (key === "buy" || key === "carrier") normalizeCond(currentModel());
@@ -5810,6 +6443,7 @@ function selectModel(id) {
   const m = MODELS.find(x => x.id === id);
   normalizeCond(m);
   if (m && !m.subsEligible) state.subs = "none";     // 구독 대상 기기가 아니면 구독 선택 해제
+  if (m && state.subs !== "none" && state.subs !== "ai_club" && !carrierClubFor(m, state)) state.subs = "none";
   if (m) { state.cat = m.cat; state.brand = m.brand; state.series = m.series; syncSeriesOpen(); }
   const fromStep1 = state.step === 1;
   if (fromStep1) state.step = 2;                     // 기종을 고르면 다음 질문이 바로 열립니다.
