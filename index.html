@@ -3623,7 +3623,7 @@ function renderStep2() {
         ${buyOptions(m).map(o => pill("buy", o[0], o[1])).join("")}
       </div>
       <div class="tiny">${buyHint}</div>
-      ${subsOn ? `<div class="tiny">구독클럽은 삼성닷컴·패밀리몰 <strong>자급제 구매</strong> 시에만 신청할 수 있어 구매 경로를 자급제로 맞춰 두었습니다.</div>` : ""}
+      ${subsOn ? `<div class="tiny">삼성닷컴 AI 구독클럽은 삼성닷컴·패밀리몰 <strong>자급제 구매</strong> 시에만 신청할 수 있어 구매 경로를 자급제로 맞춰 두었습니다. 통신사에서 개통해 사면 그 통신사의 AI 구독클럽·보상패스(SKT·KT·LG U+)를 쓰며, 구매 경로를 통신사 개통으로 바꾸면 조건이 나옵니다.</div>` : ""}
     </div>
     ${carrierShown(m, state) ? `<div class="q-block">
       <div class="q-label">${k === "phone" ? "현재 사용 중인 회선" : "개통할 회선"}</div>
