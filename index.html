@@ -2863,6 +2863,15 @@ function subsPlan(m, st) {
   if (club && st.subs === club.key) return carrierClubPlan(m, st, club);
   return null;
 }
+// 화면에 쓰는 구독 이름 — 삼성닷컴 클럽과 통신사 클럽을 구분해 표기합니다.
+function subsLabel(m, st) {
+  if (!subsInCalc(m, st)) return "";
+  const sp = subsPlan(m, st);
+  if (!sp) return "AI 구독클럽";
+  const base = String(sp.name || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (sp.subsKind === "ai_club") return base;   // 이름에 이미 '2년형' 등이 들어 있습니다.
+  return base + " " + sp.subsTerm + "개월";
+}
 function subsRateOf(m, st) {
   const sp = subsPlan(m, st);
   return (sp && sp.residualRate != null) ? sp.residualRate : aiClubRate(m, Number(st.subsTerm) || 24);
@@ -3742,7 +3751,7 @@ function renderStep3() {
     ${tabletGuide}
     <div class="summary-strip">
       <strong>${escapeHtml(m.name)}</strong> · ${escapeHtml(m.repair)}<br>
-      <span style="color:var(--muted);">입력 조건: ${condText(m, state)}${subsInCalc(m, state) ? " · AI 구독클럽 " + ({ 12: "1년형", 24: "2년형", 36: "3년형" }[Number(state.subsTerm)] || "") : ""} → 공식 상품표 조건 부합 <strong style="color:var(--accent-ink);">${matched.length}건</strong> / 전체 ${allPlans.length}건</span>
+      <span style="color:var(--muted);">입력 조건: ${condText(m, state)}${subsInCalc(m, state) ? " · " + subsLabel(m, state) : ""} → 공식 상품표 조건 부합 <strong style="color:var(--accent-ink);">${matched.length}건</strong> / 전체 ${allPlans.length}건</span>
     </div>
     <div class="cmp-note" style="margin:-4px 0 10px;">이미 가입했으면 카드에서 <b>'이미 가입한 상품으로 표시'</b>를 눌러 주세요. 이 브라우저에만 저장돼요.</div>
     <div class="res-list">
@@ -5237,7 +5246,7 @@ function renderStep4() {
       <div class="q-block">
         <div class="q-label">몇 년 쓰실 계획인가요?</div>
         ${subOn
-          ? `<div class="tiny" style="margin-top:0;">AI 구독클럽 약정 ${months}개월로 계산해요.</div>`
+          ? `<div class="tiny" style="margin-top:0;">${escapeHtml(subsLabel(m, state))} 약정 ${months}개월로 계산해요.</div>`
           : `<div class="pill-row">${pill("hold", "12", "1년")}${pill("hold", "24", "2년")}${pill("hold", "36", "3년")}</div>`}
       </div>
       <div class="q-block">
@@ -5256,7 +5265,7 @@ function renderStep4() {
 
   const head = `<div class="sumline">
       <b>${escapeHtml(m.name)}</b>
-      <span>출고가 ${msrpOf(m) ? won(msrpOf(m)) + (m.msrpEst ? " (참고값)" : "") : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${subOn ? " · AI 구독클럽 " + ({ 12: "1년형", 24: "2년형", 36: "3년형" }[Number(state.subsTerm)] || "") : ""}</span>
+      <span>출고가 ${msrpOf(m) ? won(msrpOf(m)) + (m.msrpEst ? " (참고값)" : "") : "미확인"} · ${months}개월 · ${escapeHtml(condText(m, state))}${subOn ? " · " + subsLabel(m, state) : ""}</span>
     </div>`;
 
   const footLinks = (back, backLabel) => `<div class="step-foot">
