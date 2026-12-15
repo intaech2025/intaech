@@ -5337,7 +5337,7 @@ function renderStep4() {
       <p class="res-note">${escapeHtml(reason)}</p>
       ${allPlansTable(m, state, months)}
       <div class="legal" style="margin-top:10px;">${NOTICE_TEXT}</div>
-      ${footLinks(3, "3번 상품 결과")}
+      ${footLinks(3, "이전(상품 목록)")}
     </div>`;
 
   if (!msrpOf(m)) return noCalc("출고가·보험료가 공개되지 않은 기종이라 예상 비용 계산에서 제외했습니다. 아래 전 상품 목록에서 조건과 사유를 확인하세요.");
@@ -5350,7 +5350,7 @@ function renderStep4() {
         <p class="res-note">이 기종은 <strong>보험 대기 품목</strong>입니다. 국내 정식 발매 기종이지만 현재 가입 가능한 보험이 확인되지 않아 비용 비교(4번 대조)를 하지 않습니다. 보험이 출시되면 해당 범주로 옮겨 비교할 수 있습니다.</p>
         ${allPlansTable(m, state, months)}
         <div class="legal" style="margin-top:10px;">${NOTICE_TEXT}</div>
-        ${footLinks(3, "3번 상품 결과")}
+        ${footLinks(3, "이전(상품 목록)")}
       </div>`;
   }
   const opt = optimize(m, state);
@@ -5721,7 +5721,7 @@ function renderStep4() {
       </div>
     </details>
     ${step5CTA()}
-    ${footLinks(3, "3번 상품 결과")}
+    ${footLinks(3, "이전(상품 목록)")}
   `;
 }
 /* =========================================================
@@ -6420,7 +6420,7 @@ function renderStep5() {
     </details>
     <div class="step-foot">
       <div class="step-links">
-        <button class="link-btn" onclick="goStep(4)">← 4번 비용 대조</button>
+        <button class="link-btn" onclick="goStep(4)">← 이전(보험 비교)</button>
         <button class="link-btn" onclick="goStep(2)">조건 수정</button>
         <button class="link-btn" onclick="goStep(1)">처음부터</button>
       </div>
